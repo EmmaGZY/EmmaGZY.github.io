@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artifact 2: Artificial Intelligence, Year by Year — Emma Gao</title>
+  <meta name="description" content="An interactive visual timeline with one AI milestone for every year from 1945 to 2026, including the two AI winters, the hardware behind deep learning and a parallel timeline of AI in marketing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a href="../index.html" class="brand">Emma Gao<span>.</span></a>
+      <ul>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#value">Value</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#artifacts">Artifacts</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="art-hero">
+    <div class="wrap">
+      <a href="../index.html#artifacts" class="back">← Back to all artifacts</a>
+      <span class="eyebrow" style="display:block">Artifact 02 · AI History · Data Storytelling</span>
+      <h1>Artificial Intelligence, Year by Year</h1>
+      <p class="lead">An interactive visual timeline with one milestone for every year from 1945 to 2026: the breakthroughs, the two AI winters, the hardware and cloud computing behind deep learning, and what it all means for marketing.</p>
+      <div class="actions" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:1.8rem">
+        <a href="#timeline" class="btn btn-primary">Explore the timeline ↓</a>
+        <a href="#process" class="btn btn-ghost">See how I built it</a>
+      </div>
+      <div class="summary-strip">
+        <div><small>Format</small><strong>Interactive visual timeline</strong></div>
+        <div><small>Coverage</small><strong>1945–2026 · 94 entries</strong></div>
+        <div><small>Method</small><strong>Research &amp; data storytelling</strong></div>
+        <div><small>Program</small><strong>MS in AI, IWU</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap art-layout">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#description">Description</a></li>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#timeline">The timeline</a></li>
+        <li><a href="#tools">Tools &amp; technologies</a></li>
+        <li><a href="#value">Value proposition</a></li>
+        <li><a href="#unique">Unique value</a></li>
+        <li><a href="#relevance">Relevance</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section class="block" id="introduction">
+        <h2><span class="n">01</span>Introduction</h2>
+        <p>In marketing, AI often gets talked about as if it arrived with ChatGPT in 2022. Working with marketing data every day, I wanted a clearer picture of where today's tools actually came from, and why the field moved in bursts instead of a straight line.</p>
+        <p>For a course in my MS in Artificial Intelligence program, I researched the history of AI and turned it into <strong>Artificial Intelligence, Year by Year</strong>: a visual timeline that gives every year from 1945 to 2026 its own milestone, with a parallel track showing how marketing has used AI along the way.</p>
+      </section>
+
+      <section class="block" id="description">
+        <h2><span class="n">02</span>Description</h2>
+        <p>The timeline tells the story of AI in one scrollable, filterable page. It includes:</p>
+        <ul>
+          <li><strong>82 years, 94 entries:</strong> one milestone for every year from 1945 to 2026, plus 12 entries on AI in marketing</li>
+          <li><strong>Nine eras:</strong> from the post-war foundations to generative AI and agents, with the two AI winters explained (what caused them, what they cost, and the takeaway)</li>
+          <li><strong>Six categories:</strong> breakthroughs, hardware and cloud, companies and products, setbacks, funding and policy, and marketing, each one filterable</li>
+          <li><strong>The big ideas behind it:</strong> symbolic AI versus neural networks, why computing power drives progress, and the difference between narrow AI and AGI</li>
+          <li><strong>A marketing lens:</strong> from the first banner ad to AI agents that shop for customers, and what that means for marketers now</li>
+        </ul>
+      </section>
+
+      <section class="block" id="objective">
+        <h2><span class="n">03</span>Objective</h2>
+        <p>I created this artifact to build a solid understanding of how AI developed and to practice explaining it clearly. My goals were to:</p>
+        <ul>
+          <li>Research AI's history from course sources and check each milestone against them</li>
+          <li>Organize 80+ years of events into a structure people can scan in minutes</li>
+          <li>Explain technical ideas, like backpropagation or training compute, in plain language</li>
+          <li>Connect the history to my own field by showing how marketing has used AI</li>
+        </ul>
+        <div class="callout">AI progress didn't come in a straight line. It came in waves of hype, collapse and comeback, and each comeback waited on better hardware and more data.</div>
+      </section>
+
+      <section class="block" id="process">
+        <h2><span class="n">04</span>Process</h2>
+        <p>I built the timeline in five steps, moving from research to structure to design:</p>
+
+        <div class="timeline">
+          <div class="step">
+            <span class="v">Step 1</span>
+            <h3>Start from the course sources</h3>
+            <div class="row"><b>What</b><span>Worked through the course video on the history of AI, the IEEE Computer Society article on AI's evolution, and Our World in Data's brief history of AI.</span></div>
+            <div class="row fix"><b>Why</b><span>These gave me the backbone of the story: the major breakthroughs, the people behind them and the data on computing power.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 2</span>
+            <h3>One milestone for every year</h3>
+            <div class="row"><b>What</b><span>Gave each year from 1945 to 2026 exactly one entry, with a short title and a one-sentence explanation.</span></div>
+            <div class="row fix"><b>Why</b><span>Covering every year, including the quiet ones, shows what was happening during the AI winters instead of skipping from one headline to the next.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 3</span>
+            <h3>Organize into eras and categories</h3>
+            <div class="row"><b>What</b><span>Grouped the years into nine eras, tagged each entry with one of six categories, and flagged the key moments. Added an era band sized to each era's length.</span></div>
+            <div class="row fix"><b>Why</b><span>An 82-year list is hard to read. Eras, categories and filters let a reader see the shape of the story first, then zoom in.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 4</span>
+            <h3>Explain the "why," not just the "what"</h3>
+            <div class="row"><b>What</b><span>Added explainers for both AI winters, the three ideas that explain the timeline, and a list of major players.</span></div>
+            <div class="row fix"><b>Why</b><span>Dates alone don't explain why AI stalled twice and then took off. The explainers connect the events to their causes: hype, hardware and data.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 5</span>
+            <h3>Add the marketing lens and check the facts</h3>
+            <div class="row"><b>What</b><span>Built a parallel marketing timeline and four takeaways for marketers, then reviewed every event against the sources and edited the content and design.</span></div>
+            <div class="row fix"><b>Why</b><span>The marketing track ties the history to my field. Checking against sources mattered because I used AI to help with research and drafting.</span></div>
+          </div>
+        </div>
+        <p><strong>AI use:</strong> Claude (Anthropic) helped research events, summarize the course sources and draft the layout. I reviewed the events against the sources and edited the content and design.</p>
+      </section>
+
+      <section class="block" id="timeline">
+        <h2><span class="n">05</span>The timeline</h2>
+        <p>The full timeline is below. Use the era band to jump to a period, or the filters to show only the categories you care about.</p>
+
+        <div class="tl">
+          <div class="tl-stats">
+            <div><strong>82 years</strong><span>One entry for every year, 1945–2026</span></div>
+            <div><strong>2 winters</strong><span>1974–80 and 1987–93, when funding and faith collapsed</span></div>
+            <div><strong>20 → 6 mo</strong><span>Doubling time of AI training compute, before vs. after ~2010</span></div>
+            <div><strong>5,000,000×</strong><span>More training compute in PaLM (2022) than AlexNet (2012)</span></div>
+          </div>
+
+          <h3 class="tl-h">The shape of the story</h3>
+          <p class="tl-note">Each band is an era, sized to its length. Hatched bands are AI winters. Below them are the two schools of thought: symbolic AI (hand-written rules) and connectionism (neural networks that learn from data). Select a band to jump to it.</p>
+          <div class="eraband-scroll">
+            <div class="eraband" id="eraband"></div>
+            <div class="schools" id="schools"></div>
+            <div class="axis" id="axis"></div>
+          </div>
+
+          <div class="tl-controls" role="group" aria-label="Filter the timeline">
+            <span class="lbl">Show</span>
+            <div class="filters" id="filters"></div>
+            <span class="count" id="count" aria-live="polite"></span>
+          </div>
+          <div class="decades" id="decades" aria-label="Jump to decade"></div>
+
+          <div id="eras"></div>
+
+          <div class="tl-section" id="tl-marketing">
+            <h3 class="tl-h">AI in marketing: the parallel timeline</h3>
+            <p class="tl-note">Marketing has used AI longer than most people think. Recommendation engines, ad auctions and audience targeting were early commercial uses of machine learning. Today the same technology personalizes digital menu boards and shops on behalf of customers.</p>
+            <div class="entries" id="mkt"></div>
+          </div>
+
+          <div class="tl-section">
+            <h3 class="tl-h">What it means for marketers now</h3>
+            <div class="takeaways">
+              <div><span>01</span><h4>Personalization moves into the store</h4><p>Menus and screens now change by daypart, weather and traffic. The bottleneck is clean product data and well-organized content, not the algorithm.</p></div>
+              <div><span>02</span><h4>Creative scales, governance matters</h4><p>Generative AI can produce endless ad variants. Brands that win, like Coca-Cola, set guardrails on which assets and styles AI may use.</p></div>
+              <div><span>03</span><h4>Test with real customers first</h4><p>McDonald's AI drive-thru test showed that accuracy problems become public fast. Pilot, measure and keep a human fallback.</p></div>
+              <div><span>04</span><h4>Your next customer may be an AI agent</h4><p>As agents shop for people, product information has to be accurate and machine-readable to be found and chosen.</p></div>
+            </div>
+          </div>
+
+          <div class="tl-section">
+            <h3 class="tl-h">Three ideas that explain the timeline</h3>
+            <div class="ideas">
+              <div>
+                <h4>Symbolic AI vs. connectionism</h4>
+                <p>Symbolic AI has experts write rules and logic; it dominated from 1956 to the 1990s. Connectionism lets neural networks learn from examples; it stalled in 1969 and won decisively in 2012 with GPUs and big data.</p>
+              </div>
+              <div>
+                <h4>Compute is the engine</h4>
+                <p>Training compute, along with algorithms and data, drives AI capability. Its growth sped up sharply around 2010.</p>
+                <div class="dbl">
+                  <div><small>1950–2010</small><div class="bar"><i style="width:100%"></i></div><b>doubles every ~20 months</b></div>
+                  <div><small>2010–2022</small><div class="bar"><i style="width:30%"></i></div><b>every ~6 months</b></div>
+                </div>
+              </div>
+              <div>
+                <h4>Narrow AI vs. AGI</h4>
+                <p>Every system here is narrow AI: strong at specific tasks. Artificial general intelligence would match people across most tasks. It does not exist yet, and forecasts of when it might arrive vary widely.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-section">
+            <h3 class="tl-h">Major players</h3>
+            <div class="players">
+              <div><b>Alan Turing</b><span>Posed the Turing Test (1950)</span></div>
+              <div><b>John McCarthy &amp; Marvin Minsky</b><span>Named the field; founded the MIT AI Lab</span></div>
+              <div><b>Frank Rosenblatt</b><span>Built the Perceptron (1958)</span></div>
+              <div><b>Hinton, LeCun &amp; Bengio</b><span>Kept neural networks alive through the winters</span></div>
+              <div><b>Fei-Fei Li</b><span>Created ImageNet (2009)</span></div>
+              <div><b>Demis Hassabis</b><span>DeepMind; AlphaGo, AlphaFold, 2024 Nobel</span></div>
+              <div><b>IBM</b><span>Checkers (1959), Deep Blue (1997), Watson (2011)</span></div>
+              <div><b>NVIDIA</b><span>GPUs and CUDA became the hardware of deep learning</span></div>
+              <div><b>Amazon</b><span>Recommendations (1998) and AWS cloud (2006)</span></div>
+              <div><b>Google &amp; DeepMind</b><span>Transformer, AlphaGo, Gemini, AI-run ads</span></div>
+              <div><b>OpenAI &amp; Microsoft</b><span>GPT series and ChatGPT</span></div>
+              <div><b>Meta, Anthropic &amp; DeepSeek</b><span>Llama, Claude, low-cost R1</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tip" id="tip" role="tooltip" hidden></div>
+      </section>
+
+      <section class="block" id="tools">
+        <h2><span class="n">06</span>Tools &amp; technologies</h2>
+        <div class="chips">
+          <div class="chip"><b>Research</b>Course video, IEEE CS, Our World in Data</div>
+          <div class="chip"><b>AI assistant</b>Claude (research &amp; layout drafts)</div>
+          <div class="chip"><b>Method</b>Source review &amp; fact-checking</div>
+          <div class="chip"><b>Design</b>Visual timeline, era band, filters</div>
+          <div class="chip"><b>Build</b>HTML, CSS, JavaScript</div>
+          <div class="chip"><b>Portfolio</b>GitHub Pages</div>
+        </div>
+      </section>
+
+      <section class="block" id="value">
+        <h2><span class="n">07</span>Value proposition</h2>
+        <p>This artifact shows that I can research a large, technical topic, check it against sources, and turn it into something a non-technical audience can understand in a few minutes. Where my first artifact was about building an AI tool, this one is about understanding the field: where the ideas came from, why they worked or failed, and what drove each jump forward.</p>
+        <p>It's the same skill I use with data at work: take a lot of raw information, find the structure in it, and present it so people can act on it.</p>
+      </section>
+
+      <section class="block" id="unique">
+        <h2><span class="n">08</span>Unique value</h2>
+        <p>Most AI histories stop at the technology. Mine adds a marketing track, because that's the world I work in. Two of its entries are about McDonald's, the brand whose digital menu boards my team supports: the 2019 purchase of Dynamic Yield to make drive-thru menus change with time, weather and traffic, and the 2024 end of its AI drive-thru test. Seeing those events next to the history of the field helps me explain to marketing teams what AI can do today, and what still depends on clean data and careful testing.</p>
+      </section>
+
+      <section class="block" id="relevance">
+        <h2><span class="n">09</span>Relevance</h2>
+        <p>Every marketing team is now being asked what AI means for them. Knowing the history makes it easier to answer with perspective instead of hype. The skills behind this project apply directly to marketing and data work:</p>
+        <ul>
+          <li>Researching a fast-moving topic and checking claims against reliable sources</li>
+          <li>Data storytelling: turning a large set of facts into a clear visual narrative</li>
+          <li>Explaining AI concepts in plain language for business audiences</li>
+          <li>Using AI tools responsibly, with human review and clear disclosure</li>
+        </ul>
+        <p>The same approach could support an AI briefing for a marketing team, onboarding material for new analysts, or a client presentation on where AI in marketing is heading.</p>
+      </section>
+
+      <section class="block" id="references">
+        <h2><span class="n">10</span>References</h2>
+        <ul class="refs">
+          <li>Putchuon. (2024, May 30). <em>The entire history of artificial intelligence (Last 100 years)</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=mSd9nmPM7Vg" target="_blank" rel="noopener">youtube.com/watch?v=mSd9nmPM7Vg</a></li>
+          <li>Bhat, A. K. (2025, March 11). The evolution of AI: From foundations to future prospects. <em>IEEE Computer Society.</em> <a href="https://www.computer.org" target="_blank" rel="noopener">computer.org</a></li>
+          <li>Roser, M. (2022). The brief history of artificial intelligence. <em>Our World in Data.</em> <a href="https://ourworldindata.org/brief-history-of-ai" target="_blank" rel="noopener">ourworldindata.org/brief-history-of-ai</a></li>
+          <li>McDonald's Corporation. (2019, March 25). McDonald's to acquire Dynamic Yield. corporate.mcdonalds.com; CNBC (2019, March 25) on the deal's value.</li>
+          <li>The Coca-Cola Company. (2023, March 20). Coca-Cola invites digital artists to "Create Real Magic" using new AI platform. coca-colacompany.com</li>
+          <li>Associated Press. (2024, June 18). McDonald's is ending its test run of AI-powered drive-thrus with IBM. bostonglobe.com</li>
+          <li>Search Engine Land. (2026). Google outlines AI-powered, agent-driven future for shopping and ads in 2026. searchengineland.com</li>
+          <li>Other entries draw on standard histories of the field. Compute figures come from Our World in Data, based on Sevilla et al. (2022).</li>
+          <li>Indiana Wesleyan University, MS in Artificial Intelligence: course materials.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Emma Gao</span>
+      <a href="../index.html">← Back to portfolio home</a>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var CATS = {
+    b: { label: 'Breakthroughs', tag: 'Breakthrough' },
+    h: { label: 'Hardware & cloud', tag: 'Hardware' },
+    i: { label: 'Companies & products', tag: 'Industry' },
+    p: { label: 'Funding, awards & policy', tag: 'Policy' },
+    s: { label: 'Setbacks & winters', tag: 'Setback' },
+    m: { label: 'Marketing', tag: 'Marketing' }
+  };
+
+  var ERAS = [
+    { id: 'foundations', short: 'Foundations', from: 1945, to: 1955, title: 'Foundations', desc: 'Wartime computers, the transistor and the first serious question about whether machines could think.' },
+    { id: 'golden', short: 'Golden age', from: 1956, to: 1973, title: 'The golden age', desc: 'AI becomes a field. Early programs solve puzzles and hold conversations, and funding flows.' },
+    { id: 'winter1', short: 'Winter I', from: 1974, to: 1979, winter: true, title: 'First AI winter', desc: 'The promises of the 1960s go unmet, and governments cut funding.',
+      why: { span: '1974–80',
+        causes: ['Researchers overpromised human-level AI within 20 years', 'Programs that solved toy problems failed on real ones', 'Computers had far too little memory and speed', 'The Lighthill Report and new US rules cut grants'],
+        impact: ['Most UK university AI programs lost funding', 'DARPA moved money to short-term military projects', 'Neural network research nearly stopped'],
+        take: 'Hype outran hardware. Many ideas were sound; the machines could not run them yet.' } },
+    { id: 'expert', short: 'Expert systems', from: 1980, to: 1986, title: 'The expert systems boom', desc: 'Rule-based expert systems make money, and governments race to fund AI again.' },
+    { id: 'winter2', short: 'Winter II', from: 1987, to: 1993, winter: true, title: 'Second AI winter', desc: 'Specialized AI hardware collapses and brittle expert systems fall out of favor.',
+      why: { span: '1987–93',
+        causes: ['Cheap desktops made costly Lisp machines obsolete', 'Expert systems were brittle and expensive to update', 'DARPA cut AI spending in the late 1980s', "Japan's Fifth Generation project fell short in 1992"],
+        impact: ['Hundreds of AI companies closed or were sold', '"AI" became a label to avoid', 'Neural network pioneers kept working with little funding'],
+        take: 'Hand-written rules hit a ceiling. The next wave would learn from data instead.' } },
+    { id: 'ml', short: 'Machine learning', from: 1994, to: 2011, title: 'Quiet progress: the web, data, GPUs and the cloud', desc: 'AI rebrands as machine learning while the ingredients for deep learning come together.' },
+    { id: 'dl', short: 'Deep learning', from: 2012, to: 2016, title: 'The deep learning revolution', desc: 'Hardware finally catches up with neural network theory.' },
+    { id: 'scale', short: 'Scale', from: 2017, to: 2021, title: 'Transformers and scale', desc: "A new architecture lets models learn from most of the internet's text." },
+    { id: 'genai', short: 'Gen AI', from: 2022, to: 2026, label: '2022–today', title: 'Generative AI and agents', desc: 'Chatbots reach hundreds of millions of people, and AI agents start acting for them.' }
+  ];
+
+  // [year, category, key moment, title, description]
+  var E = [
+    [1945,'b',0,'"As We May Think"','Vannevar Bush imagines the memex, a desk-sized machine that stores and links all human knowledge.'],
+    [1946,'h',1,'ENIAC unveiled','The first general-purpose electronic computer is shown to the public in Philadelphia.'],
+    [1947,'h',0,'The transistor','Bell Labs invents the tiny switch that every later computer and AI chip is built from.'],
+    [1948,'b',0,'Information theory','Claude Shannon shows how to measure information in bits; Norbert Wiener coins "cybernetics."'],
+    [1949,'b',0,'Hebbian learning','Donald Hebb proposes that neurons that fire together wire together, the root idea of learning networks.'],
+    [1950,'b',1,'The Turing Test','Alan Turing asks "Can machines think?" and proposes the imitation game to find out.'],
+    [1951,'b',0,'SNARC','Marvin Minsky and Dean Edmonds build the first neural network machine from about 3,000 vacuum tubes.'],
+    [1952,'i',0,'UNIVAC calls the election',"A computer predicts Eisenhower's landslide on CBS election night, beating the pollsters."],
+    [1953,'h',0,'IBM 701 ships',"IBM's first commercial scientific computer; Arthur Samuel's checkers program runs on it."],
+    [1954,'b',0,'Georgetown–IBM experiment','A computer translates 60+ Russian sentences into English, setting off years of translation hype.'],
+    [1955,'b',0,'"Artificial intelligence" coined','McCarthy, Minsky, Rochester and Shannon name the field in a proposal for a summer workshop.'],
+    [1956,'b',1,'Dartmouth workshop','AI becomes a field of study; the Logic Theorist proves math theorems on its own.'],
+    [1957,'b',0,'General Problem Solver','Newell, Simon and Shaw build a program meant to solve any well-defined problem.'],
+    [1958,'b',0,'Perceptron and LISP',"Rosenblatt demos a machine that learns; McCarthy creates LISP, AI's main language for decades."],
+    [1959,'i',0,'"Machine learning" coined',"IBM's Arthur Samuel names the idea; McCarthy and Minsky found the MIT AI Lab."],
+    [1960,'b',0,'Man-Computer Symbiosis','J.C.R. Licklider argues people and computers should work as partners, not rivals.'],
+    [1961,'i',0,'Unimate','The first industrial robot joins a General Motors assembly line.'],
+    [1962,'i',0,'Checkers program wins',"Samuel's self-learning checkers program beats skilled player Robert Nealey."],
+    [1963,'p',0,'Project MAC funded','ARPA gives MIT about $2 million, starting decades of US government AI funding.'],
+    [1964,'b',0,'STUDENT',"Daniel Bobrow's program solves high-school algebra word problems written in plain English."],
+    [1965,'h',1,"Moore's Law",'Gordon Moore predicts transistors per chip will keep doubling, setting the pace of computing.'],
+    [1966,'b',0,'ELIZA',"Weizenbaum's chatbot imitates a therapist. The ALPAC report cuts machine-translation funding."],
+    [1967,'b',0,'Nearest neighbor','Cover and Hart formalize k-nearest neighbor, still used in recommendation engines today.'],
+    [1968,'p',0,'HAL 9000','"2001: A Space Odyssey" shapes how the public imagines AI; Minsky advises the film.'],
+    [1969,'s',1,'"Perceptrons"','Minsky and Papert expose limits of one-layer networks, and neural net research stalls.'],
+    [1970,'b',0,'SHRDLU',"Terry Winograd's program follows English commands in a simulated world of toy blocks."],
+    [1971,'h',0,'Intel 4004','The first commercial microprocessor puts a whole CPU on one chip.'],
+    [1972,'b',0,'MYCIN and Prolog','Stanford begins an expert system for blood infections; the Prolog logic language is created.'],
+    [1973,'s',1,'Lighthill Report','A UK review says AI failed its promises. Britain cuts funding, and the US tightens its own.'],
+    [1974,'s',0,'First AI winter begins','Funding dries up. Paul Werbos quietly describes backpropagation in his PhD thesis.'],
+    [1975,'b',0,'Genetic algorithms','John Holland shows how programs can evolve solutions by mimicking natural selection.'],
+    [1976,'b',0,'MYCIN published',"Edward Shortliffe's expert system recommends antibiotics using hundreds of if-then rules."],
+    [1977,'h',0,'Personal computers','Apple II, Commodore PET and TRS-80 bring computers into homes and small businesses.'],
+    [1978,'p',0,"Herbert Simon's Nobel",'An AI founder wins the Nobel Prize in Economics for research on decision-making.'],
+    [1979,'b',0,'BKG 9.8',"Hans Berliner's program beats the world backgammon champion, a first for a board game."],
+    [1980,'i',1,'Expert systems pay off',"DEC's XCON configures computer orders, reportedly saving tens of millions a year."],
+    [1981,'h',0,'IBM PC',"IBM's personal computer makes the PC a standard business tool."],
+    [1982,'p',0,'Fifth Generation','Japan launches a 10-year AI push; John Hopfield shows networks can store memories.'],
+    [1983,'p',0,'Strategic Computing','DARPA answers Japan with a roughly $1 billion AI program.'],
+    [1984,'s',0,'"AI winter" warning','Roger Schank and Marvin Minsky warn that hype will bring a crash; the Cyc project starts.'],
+    [1985,'i',0,'AI boom peaks','The AI market tops $1 billion a year, driven by expert systems and Lisp machines.'],
+    [1986,'b',0,'Backpropagation','Rumelhart, Hinton and Williams show multi-layer networks can learn from their mistakes.'],
+    [1987,'s',1,'Second AI winter begins','Cheap desktops wipe out the Lisp machine market in about a year.'],
+    [1988,'b',0,'Bayesian networks','Judea Pearl shows machines how to reason with probability and uncertainty.'],
+    [1989,'b',0,'Reading ZIP codes',"Yann LeCun's convolutional network reads handwritten digits at Bell Labs."],
+    [1990,'b',0,'"Elephants Don\'t Play Chess"','Rodney Brooks argues robots should learn from the real world, not hand-written symbols.'],
+    [1991,'i',0,'World Wide Web goes public','The web opens to everyone and starts building the data AI will later learn from.'],
+    [1992,'b',0,'TD-Gammon',"IBM's Gerald Tesauro trains a network to master backgammon by playing itself."],
+    [1993,'h',0,'NVIDIA founded','Jensen Huang, Chris Malachowsky and Curtis Priem start a graphics chip company.'],
+    [1994,'m',0,'First banner ad',"AT&T's clickable ad on HotWired starts measurable digital advertising."],
+    [1995,'b',0,'No Hands Across America',"CMU's Navlab 5 steers itself for about 98% of a coast-to-coast drive."],
+    [1996,'i',0,'Kasparov beats Deep Blue','The world chess champion wins the first match 4–2.'],
+    [1997,'i',1,'Deep Blue wins',"IBM's computer beats Kasparov in the rematch. LSTM networks are invented."],
+    [1998,'i',0,'Google founded',"PageRank ranks the web by its links; LeCun's LeNet-5 reads checks."],
+    [1999,'h',0,'First GPU',"NVIDIA's GeForce 256, built for games, later powers deep learning."],
+    [2000,'i',0,'ASIMO walks',"Honda's humanoid robot walks, climbs stairs and recognizes faces."],
+    [2001,'b',0,'Real-time face detection','The Viola–Jones method finds faces fast enough for everyday cameras.'],
+    [2002,'i',0,'Roomba',"iRobot's vacuum becomes the first mass-market home robot."],
+    [2003,'p',0,'CALO','DARPA funds a virtual-assistant project that later spins out Siri.'],
+    [2004,'s',0,'DARPA Grand Challenge','No self-driving car finishes the desert course; the best goes about 7 miles.'],
+    [2005,'b',0,'Stanley wins',"Stanford's self-driving car completes the 132-mile desert race."],
+    [2006,'h',1,'Cloud computing arrives','Amazon Web Services rents servers by the hour; Hinton revives deep learning.'],
+    [2007,'h',0,'CUDA and iPhone','NVIDIA opens GPUs to researchers; the iPhone puts sensors in every pocket.'],
+    [2008,'i',0,'Voice search',"Google's iPhone app brings speech recognition to mobile search."],
+    [2009,'b',0,'ImageNet',"Fei-Fei Li's team releases millions of labeled photos for training vision AI."],
+    [2010,'i',0,'DeepMind founded','Hassabis, Legg and Suleyman start the London lab; Kinect tracks bodies in real time.'],
+    [2011,'i',0,'Watson and Siri','IBM Watson wins Jeopardy!; Apple ships Siri on the iPhone 4S.'],
+    [2012,'b',1,'AlexNet','A network trained on two gaming GPUs wins ImageNet by a wide margin; deep learning takes over.'],
+    [2013,'b',0,'Word2vec and DQN',"Google turns words into meaningful numbers; DeepMind's AI learns Atari games."],
+    [2014,'i',0,'DeepMind, GANs, Alexa','Google buys DeepMind; Goodfellow invents GANs; Amazon launches Echo.'],
+    [2015,'i',0,'OpenAI founded','A nonprofit lab launches with $1 billion pledged; Google open-sources TensorFlow.'],
+    [2016,'b',1,'AlphaGo','DeepMind beats Go champion Lee Sedol 4–1.'],
+    [2017,'b',1,'The Transformer','"Attention Is All You Need" introduces the architecture behind modern chatbots.'],
+    [2018,'b',0,'GPT-1 and BERT','OpenAI and Google pretrain language models on huge amounts of text.'],
+    [2019,'p',0,'Turing Award; GPT-2',"Hinton, LeCun and Bengio honored; OpenAI stages GPT-2's release over misuse fears."],
+    [2020,'b',0,'GPT-3 and AlphaFold 2','A 175-billion-parameter language model; AI predicts protein shapes.'],
+    [2021,'i',0,'DALL·E and Copilot','Text-to-image arrives; GitHub Copilot writes code; Anthropic is founded.'],
+    [2022,'i',1,'ChatGPT','Released November 30, it reaches an estimated 100 million users in about two months.'],
+    [2023,'i',1,'The AI arms race','GPT-4, Claude, Llama and Gemini launch; Microsoft invests billions in OpenAI.'],
+    [2024,'p',0,'Nobel Prizes; EU AI Act','Hinton and Hassabis share Nobels; Europe passes the first broad AI law.'],
+    [2025,'i',0,'DeepSeek and agents',"Low-cost R1 shakes NVIDIA's stock; GPT-5 ships; AI agents enter daily work."],
+    [2026,'m',1,'Agents go shopping',"Google's Universal Commerce Protocol lets AI agents complete purchases in AI Mode and Gemini."]
+  ];
+
+  var MKT = [
+    [1994,'m',0,'First banner ad',"AT&T's clickable ad on HotWired makes advertising measurable click by click."],
+    [1998,'m',0,'"Customers also bought"','Amazon files a patent for item-to-item recommendations, now standard in e-commerce.'],
+    [2000,'m',0,'Google AdWords','Self-serve auction ads; machine learning later predicts which ads people will click.'],
+    [2006,'m',0,'Netflix Prize','$1 million for a 10% better recommendation algorithm, awarded in 2009.'],
+    [2007,'m',0,'Facebook Ads','Targeting by profile data and interests turns social networks into ad platforms.'],
+    [2012,'m',0,"Target's prediction",'Reports that Target guessed pregnancies from purchases spark a privacy debate.'],
+    [2016,'m',0,'AI in the CRM','Salesforce launches Einstein; brands start building Messenger chatbots.'],
+    [2019,'m',1,"McDonald's buys Dynamic Yield",'Over $300M to make digital drive-thru menu boards change with time, weather, traffic and trends.'],
+    [2021,'m',0,'Performance Max',"Google's AI runs one campaign across Search, YouTube, Display and more."],
+    [2023,'m',1,'Coca-Cola "Create Real Magic"','Fans make branded art with GPT-4 and DALL·E, built with OpenAI and Bain.'],
+    [2024,'m',0,'Drive-thru AI pulled',"McDonald's ends its IBM voice-ordering test after accuracy complaints."],
+    [2026,'m',1,'Agentic commerce','AI agents browse and buy for shoppers; brands optimize for AI search.']
+  ];
+
+  var START = 1945, END = 2027, SPAN = END - START;
+  var pct = function (y) { return ((y - START) / SPAN * 100) + '%'; };
+  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var on = { b: true, h: true, i: true, p: true, s: true, m: true };
+
+  // Era band
+  var band = document.getElementById('eraband');
+  ERAS.forEach(function (e) {
+    var a = document.createElement('a');
+    a.href = '#era-' + e.id;
+    a.className = 'era' + (e.winter ? ' winter' : '');
+    a.style.flexGrow = (e.to - e.from + 1);
+    a.textContent = e.short;
+    a.dataset.tip = '<b>' + esc(e.title) + '</b><span>' + (e.label || (e.from + '–' + e.to)) + '</span>' + esc(e.desc);
+    band.appendChild(a);
+  });
+
+  // Schools of thought
+  var schools = [
+    { row: 0, from: 1956, to: 1993, cls: 'sym', text: 'Symbolic AI: rules and expert systems' },
+    { row: 1, from: 1949, to: 1969, cls: 'con', text: 'Early neural nets' },
+    { row: 1, from: 1986, to: 2011, cls: 'con', text: 'Backprop, small nets' },
+    { row: 1, from: 2012, to: 2027, cls: 'con strong', text: 'Deep learning' }
+  ];
+  var sc = document.getElementById('schools');
+  sc.innerHTML = '<span class="row-lbl" style="top:0">Symbolic</span><span class="row-lbl" style="top:26px">Neural nets</span>';
+  schools.forEach(function (s) {
+    var d = document.createElement('div');
+    d.className = 'school ' + s.cls;
+    d.style.left = pct(s.from);
+    d.style.width = ((s.to - s.from) / SPAN * 100) + '%';
+    d.style.top = (s.row * 26) + 'px';
+    d.textContent = s.text;
+    d.dataset.tip = '<b>' + esc(s.text) + '</b><span>' + s.from + '–' + (s.to === 2027 ? 'today' : s.to) + '</span>';
+    sc.appendChild(d);
+  });
+
+  var ax = document.getElementById('axis');
+  for (var y = 1950; y <= 2020; y += 10) {
+    var t = document.createElement('span');
+    t.style.left = pct(y);
+    t.textContent = y;
+    ax.appendChild(t);
+  }
+
+  // Filters
+  var fl = document.getElementById('filters');
+  Object.keys(CATS).forEach(function (k) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fchip c-' + k;
+    b.setAttribute('aria-pressed', 'true');
+    b.innerHTML = '<i></i>' + esc(CATS[k].label);
+    b.addEventListener('click', function () {
+      on[k] = !on[k];
+      b.setAttribute('aria-pressed', on[k] ? 'true' : 'false');
+      render();
+    });
+    fl.appendChild(b);
+  });
+
+  // Decade jumps
+  var dc = document.getElementById('decades');
+  ['1940s','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s'].forEach(function (d) {
+    var a = document.createElement('a');
+    a.href = '#y' + (d === '1940s' ? 1945 : d.slice(0, 4));
+    a.textContent = d;
+    dc.appendChild(a);
+  });
+  var mj = document.createElement('a');
+  mj.href = '#tl-marketing'; mj.textContent = 'Marketing'; mj.className = 'mk';
+  dc.appendChild(mj);
+
+  function entry(e, withId) {
+    var c = CATS[e[1]];
+    return '<article class="entry c-' + e[1] + (e[2] ? ' key' : '') + '"' + (withId ? ' id="y' + e[0] + '"' : '') + '>' +
+      '<div class="yr">' + e[0] + '</div>' +
+      '<div><span class="cat"><i></i>' + c.tag + (e[2] ? ' · key moment' : '') + '</span>' +
+      '<h4>' + esc(e[3]) + '</h4><p>' + esc(e[4]) + '</p></div></article>';
+  }
+
+  var erasEl = document.getElementById('eras');
+  var mktEl = document.getElementById('mkt');
+  var countEl = document.getElementById('count');
+
+  function render() {
+    var html = '', shown = 0;
+    ERAS.forEach(function (era) {
+      var items = E.filter(function (e) { return e[0] >= era.from && e[0] <= era.to; });
+      var vis = items.filter(function (e) { return on[e[1]]; });
+      shown += vis.length;
+      html += '<section class="era-group' + (era.winter ? ' is-winter' : '') + '" id="era-' + era.id + '">' +
+        '<header><small>' + (era.label || (era.from + '–' + era.to)) + '</small><h3>' + esc(era.title) + '</h3><p>' + esc(era.desc) + '</p></header>';
+      if (era.why) {
+        var w = era.why;
+        html += '<div class="why"><h4>Why it happened (' + w.span + ')</h4><div class="why-cols">' +
+          '<div><b>Causes</b><ul>' + w.causes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+          '<div><b>Impact</b><ul>' + w.impact.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+          '</div><p class="take"><b>Takeaway:</b> ' + esc(w.take) + '</p></div>';
+      }
+      // keep year anchors for decade jumps even when filtered: hidden placeholders
+      html += '<div class="entries">' + items.map(function (e) {
+        return on[e[1]] ? entry(e, true) : '<span class="anchor" id="y' + e[0] + '"></span>';
+      }).join('') + (vis.length ? '' : '<p class="empty">No entries in this era match the selected filters.</p>') + '</div></section>';
+    });
+    erasEl.innerHTML = html;
+
+    var mvis = on.m ? MKT : [];
+    mktEl.innerHTML = mvis.length ? mvis.map(function (e) { return entry(e, false); }).join('') :
+      '<p class="empty">Turn on the Marketing filter to see the parallel timeline.</p>';
+    shown += mvis.length;
+    countEl.textContent = shown + ' of ' + (E.length + MKT.length) + ' entries';
+  }
+  render();
+
+  // Tooltip for era band and schools
+  var tip = document.getElementById('tip');
+  function show(el, x, y) {
+    tip.innerHTML = el.dataset.tip;
+    tip.hidden = false;
+    var r = tip.getBoundingClientRect();
+    var left = Math.min(Math.max(8, x - r.width / 2), window.innerWidth - r.width - 8);
+    tip.style.left = left + 'px';
+    tip.style.top = (y - r.height - 14) + 'px';
+  }
+  document.querySelectorAll('[data-tip]').forEach(function (el) {
+    el.addEventListener('mousemove', function (ev) { show(el, ev.clientX, ev.clientY); });
+    el.addEventListener('mouseleave', function () { tip.hidden = true; });
+    el.addEventListener('focus', function () { var r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.top); });
+    el.addEventListener('blur', function () { tip.hidden = true; });
+  });
+  window.addEventListener('scroll', function () { tip.hidden = true; }, { passive: true });
+})();
+</script>
+</body>
+</html>
