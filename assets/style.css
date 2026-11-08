@@ -385,15 +385,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .tip b { display: block; font-size: .88rem; }
 .tip span { display: block; color: #A9C7B6; font-size: .76rem; margin-bottom: 4px; }
 
-/* Homepage artifact thumbnail for timeline */
-.art-tl { background: linear-gradient(145deg, #E2ECF6, var(--accent-soft)); display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 14px; padding: 24px; }
-.art-tl .mini { display: flex; gap: 2px; height: 34px; }
-.art-tl .mini i { display: block; border-radius: 3px; background: var(--accent); }
-.art-tl .mini i:nth-child(even) { background: #6FB08E; }
-.art-tl .mini i.w { background: repeating-linear-gradient(135deg, #E7EAE6 0 4px, #C7CFC7 4px 6px); }
-.art-tl .yrs { display: flex; justify-content: space-between; font-family: "Fraunces", serif; font-weight: 600; font-size: 1.1rem; color: var(--ink); }
-.art-tl .dots { display: flex; gap: 6px; justify-content: center; }
-.art-tl .dots i { width: 10px; height: 10px; border-radius: 50%; }
 
 @media (max-width: 860px) {
   .tl-stats { grid-template-columns: 1fr 1fr; }
