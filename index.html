@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 
@@ -18,6 +18,7 @@
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#value">Value</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#artifacts">Artifacts</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -100,13 +101,58 @@
     </div>
   </section>
 
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="alt">
+    <div class="wrap">
+      <span class="eyebrow">Skills</span>
+      <h2>What I bring to the table</h2>
+      <div class="skills-grid">
+        <div class="skill-panel">
+          <h3>Technical skills</h3>
+          <ul class="skill-list">
+            <li>
+              <div class="skill-head"><span class="skill-icon" aria-hidden="true">📊</span><b>Excel</b><span class="lvl">Expert · 5/5</span></div>
+              <div class="meter" role="img" aria-label="Excel: 5 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+            </li>
+            <li>
+              <div class="skill-head"><span class="skill-icon" aria-hidden="true">🗃️</span><b>Airtable</b><span class="lvl">Advanced · 4/5</span></div>
+              <div class="meter" role="img" aria-label="Airtable: 4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+            </li>
+            <li>
+              <div class="skill-head"><span class="skill-icon" aria-hidden="true">🗄️</span><b>SQL</b><span class="lvl">Proficient · 3/5</span></div>
+              <div class="meter" role="img" aria-label="SQL: 3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            </li>
+            <li>
+              <div class="skill-head"><span class="skill-icon" aria-hidden="true">🐍</span><b>Python</b><span class="lvl">Developing · 2/5</span></div>
+              <div class="meter" role="img" aria-label="Python: 2 out of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+            </li>
+          </ul>
+          <p class="scale">Self-rated: 1 Beginner · 2 Developing · 3 Proficient · 4 Advanced · 5 Expert</p>
+          <div class="also"><small>Also work with</small><div class="tags"><span class="tag">R</span><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Claude</span><span class="tag">Mizou</span><span class="tag">GitHub Pages</span></div></div>
+        </div>
+        <div class="skill-panel">
+          <h3>Professional skills</h3>
+          <ul class="pro-list">
+            <li><span aria-hidden="true">🗂️</span>Data management &amp; database design</li>
+            <li><span aria-hidden="true">⚙️</span>Workflow automation</li>
+            <li><span aria-hidden="true">📈</span>Marketing analytics</li>
+            <li><span aria-hidden="true">📖</span>Data storytelling</li>
+            <li><span aria-hidden="true">💬</span>Prompt engineering</li>
+            <li><span aria-hidden="true">👥</span>People management</li>
+            <li><span aria-hidden="true">🤝</span>Cross-functional collaboration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ PROFESSIONAL WORK ============ -->
-  <section id="work" class="alt">
+  <section id="work">
     <div class="wrap">
       <span class="eyebrow">Selected professional work</span>
       <h2>Marketing data in practice</h2>
       <p class="lead">A sample of the industry projects behind my experience.</p>
-      <div class="grid-2">
+      <div class="grid-3">
         <article class="card">
           <span class="meta">Personalization · CPG</span>
           <h3>Recommendation System for Kraft Heinz</h3>
@@ -119,12 +165,18 @@
           <p>Manage the data and workflows that decide which content appears on restaurant digital menu boards, including file validation, inventory checks and automation that keep thousands of screens accurate.</p>
           <div class="tags"><span class="tag">Data management</span><span class="tag">Airtable</span><span class="tag">Workflow automation</span></div>
         </article>
+        <article class="card">
+          <span class="meta">Workflow Automation · QSR</span>
+          <h3>Promo Versioning Automation</h3>
+          <p>Automated a manual workflow and refined the system our team uses to track different versions of promotions, so each version is pushed to the right set of stores.</p>
+          <div class="tags"><span class="tag">Workflow automation</span><span class="tag">Version tracking</span><span class="tag">Store targeting</span></div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- ============ ARTIFACTS ============ -->
-  <section id="artifacts">
+  <section id="artifacts" class="alt">
     <div class="wrap">
       <span class="eyebrow">Graduate portfolio · MS in AI</span>
       <h2>Artifacts</h2>
@@ -161,7 +213,7 @@
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section id="contact" class="alt contact">
+  <section id="contact" class="contact">
     <div class="wrap">
       <span class="eyebrow">Contact</span>
       <h2>Let's connect</h2>

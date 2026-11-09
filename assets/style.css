@@ -398,3 +398,26 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 }
 .art-layout > main { min-width: 0; }
 .art-layout { padding-left: 24px; padding-right: 24px; }
+
+/* ============ Skills ============ */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 2.2rem; }
+.skills-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; margin-top: 2.2rem; }
+.skill-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+.skill-panel h3 { font-size: 1.2rem; margin-bottom: 18px; }
+.skill-list, .pro-list { list-style: none; padding: 0; margin: 0; }
+.skill-list li + li { margin-top: 18px; }
+.skill-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.skill-icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); font-size: 1rem; flex: none; }
+.skill-head b { font-weight: 600; }
+.skill-head .lvl { margin-left: auto; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.meter i { height: 10px; border-radius: 3px; background: var(--bg-alt); border: 1px solid var(--line); }
+.meter i.on { background: var(--accent); border-color: var(--accent); }
+.scale { margin-top: 20px; font-size: .82rem; color: var(--muted); }
+.pro-list { display: grid; gap: 10px; }
+.pro-list li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-weight: 500; font-size: .95rem; }
+.pro-list li span { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--sage-soft); flex: none; }
+@media (max-width: 960px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .skills-grid, .grid-3 { grid-template-columns: 1fr; } .skill-panel { padding: 24px; } }
+.also { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.also small { display: block; font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
