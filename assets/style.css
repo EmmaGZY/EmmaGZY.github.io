@@ -421,3 +421,4 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 @media (max-width: 860px) { .skills-grid, .grid-3 { grid-template-columns: 1fr; } .skill-panel { padding: 24px; } }
 .also { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .also small { display: block; font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.also .tags { margin-top: 0; padding-top: 0; }
