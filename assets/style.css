@@ -422,3 +422,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .also { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .also small { display: block; font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .also .tags { margin-top: 0; padding-top: 0; }
+
+/* ============ Testimonials ============ */
+.testimonial { position: relative; margin: 2.2rem 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 44px 48px 36px; box-shadow: var(--shadow); max-width: 860px; }
+.testimonial .qmark { position: absolute; top: -6px; left: 30px; font-family: "Fraunces", serif; font-size: 6rem; line-height: 1; color: var(--accent); opacity: .25; }
+.testimonial blockquote { position: relative; margin: 0; font-family: "Fraunces", serif; font-weight: 500; font-size: 1.45rem; line-height: 1.5; color: var(--ink); }
+.testimonial figcaption { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.testimonial .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-dark); font-size: .78rem; font-weight: 700; letter-spacing: .04em; }
+.testimonial figcaption b { display: block; font-size: .98rem; }
+.testimonial figcaption small { color: var(--muted); font-size: .88rem; }
+.email-line { margin-top: 14px; color: var(--muted); font-size: .95rem; }
+@media (max-width: 860px) { .testimonial { padding: 36px 26px 28px; } .testimonial blockquote { font-size: 1.2rem; } }
