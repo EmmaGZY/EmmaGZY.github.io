@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artifact 3: Neural Networks, Explained Simply — Emma Gao</title>
+  <meta name="description" content="A plain-language explainer of neural networks built around picking a restaurant, and how I would use it to guide a team through AI change.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=5">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a href="../index.html" class="brand">Emma Gao<span>.</span></a>
+      <ul>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#value">Value</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#artifacts">Artifacts</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="art-hero">
+    <div class="wrap">
+      <a href="../index.html#artifacts" class="back">← Back to all artifacts</a>
+      <span class="eyebrow" style="display:block">Artifact 03 · Communication for Learning · Leading AI Change</span>
+      <h1>Neural Networks, Explained Simply</h1>
+      <p class="lead">A plain-language explanation of neural networks built around something everyone has done: sizing up a restaurant on an unfamiliar street. It's also the kind of training material I'd use to help a team understand, trust and adopt a new AI solution.</p>
+      <div class="actions" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:1.8rem">
+        <a href="#explainer" class="btn btn-primary">Read the explainer ↓</a>
+        <a href="#change" class="btn btn-ghost">How I'd use it to lead change</a>
+      </div>
+      <div class="summary-strip">
+        <div><small>Format</small><strong>Explainer with figure</strong></div>
+        <div><small>Audience</small><strong>Non-technical teams</strong></div>
+        <div><small>Method</small><strong>Communication for learning</strong></div>
+        <div><small>Program</small><strong>MS in AI, IWU</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap art-layout">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#description">Description</a></li>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#explainer">The explainer</a></li>
+        <li><a href="#strategies">Learning strategies</a></li>
+        <li><a href="#change">Leading AI change</a></li>
+        <li><a href="#tools">Tools &amp; technologies</a></li>
+        <li><a href="#value">Value proposition</a></li>
+        <li><a href="#unique">Unique value</a></li>
+        <li><a href="#relevance">Relevance</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section class="block" id="introduction">
+        <h2><span class="n">01</span>Introduction</h2>
+        <p>Albert Einstein is credited with saying that if you can't explain something simply, you don't understand it well enough. My class was challenged to put that to the test with one of the core ideas in machine learning: the neural network.</p>
+        <p>I took the challenge seriously because it's a problem I see at work. Building an AI solution is only half the job. The other half is helping the people who'll use it understand what it does, trust it, and know when it might be wrong. If a team can't picture how a model makes decisions, even a good one is hard to adopt.</p>
+      </section>
+
+      <section class="block" id="description">
+        <h2><span class="n">02</span>Description</h2>
+        <p>This artifact is an explainer I wrote as a class discussion post, adapted here for a professional audience. It explains neural networks through an everyday experience: walking down a street of restaurants and getting a gut feeling about which one is good. It includes:</p>
+        <ul>
+          <li><strong>A one-line version</strong> for readers who only need the gist</li>
+          <li><strong>A familiar story</strong> that mirrors how neural networks learn from experience and mistakes</li>
+          <li><strong>Three simple steps</strong> showing how the network works, with a figure of clues flowing through layers</li>
+          <li><strong>A "test yourself" question</strong> that checks understanding and introduces why training data matters</li>
+          <li><strong>A change-leader lens:</strong> how I'd use this kind of explanation to guide a team through an AI rollout</li>
+        </ul>
+      </section>
+
+      <section class="block" id="objective">
+        <h2><span class="n">03</span>Objective</h2>
+        <p>My goal was to create the simplest accurate explanation of neural networks I could, using communication-for-learning strategies from the course. Specifically, I wanted to:</p>
+        <ul>
+          <li>Explain neural networks without math or jargon, while staying technically correct</li>
+          <li>Use an example that adults from any background would recognize</li>
+          <li>Help readers check their own understanding instead of just reading</li>
+          <li>Show how clear explanation supports people through technology change</li>
+        </ul>
+        <div class="callout">A neural network is a computer program that learns to make decisions by studying many examples and correcting its mistakes. Nobody writes the rules for it. It figures out the patterns on its own.</div>
+      </section>
+
+      <section class="block" id="process">
+        <h2><span class="n">04</span>Process</h2>
+        <p>I worked with Claude (Anthropic) through several rounds of prompting, testing different ways to explain the same idea before choosing one:</p>
+
+        <div class="timeline">
+          <div class="step">
+            <span class="v">Step 1</span>
+            <h3>Study the strategies</h3>
+            <div class="row"><b>What</b><span>Reviewed the lesson's communication-for-learning strategies, such as storytelling, chunking, progressive disclosure and feedback.</span></div>
+            <div class="row fix"><b>Why</b><span>The goal wasn't just a correct definition. It was an explanation people would actually learn from.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 2</span>
+            <h3>Try several angles</h3>
+            <div class="row"><b>What</b><span>Prompted for different versions: a drive-thru, a commute, a corporate setting, and an explanation for my grandma.</span></div>
+            <div class="row fix"><b>Why</b><span>Comparing versions side by side showed which analogy carried the idea of learning from experience most naturally.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 3</span>
+            <h3>Choose the restaurant</h3>
+            <div class="row"><b>What</b><span>Settled on an everyday example aimed at adults: sizing up restaurants on an unfamiliar street.</span></div>
+            <div class="row fix"><b>Why</b><span>It's an instinct most adults have built through experience, including bad meals, which mirrors how a neural network learns from its mistakes.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 4</span>
+            <h3>Structure it for learning</h3>
+            <div class="row"><b>What</b><span>Ordered the post from a one-line summary to the story to three steps, added a figure, a "test yourself" question and a one-line recap.</span></div>
+            <div class="row fix"><b>Why</b><span>Each layer lets readers stop when they have what they need, and the question turns reading into checking.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 5</span>
+            <h3>Check, cite and adapt</h3>
+            <div class="row"><b>What</b><span>Checked the explanation against Google's Machine Learning Crash Course, IBM and LeCun et al. (2015), made the final edits myself, and added a change-leader section for this portfolio.</span></div>
+            <div class="row fix"><b>Why</b><span>A simple explanation still has to be right, and the portfolio audience cares about how this skill applies at work.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="explainer">
+        <h2><span class="n">05</span>The explainer</h2>
+        <p>Here is the explainer as I wrote it.</p>
+
+        <article class="post">
+          <header class="post-head">
+            <span class="post-tag">Discussion post</span>
+            <h3>Neural Networks: Picking a Restaurant</h3>
+          </header>
+
+          <h4>The short version</h4>
+          <p>A neural network is a computer program that learns to make decisions by studying many examples and correcting its mistakes. Nobody writes the rules for it. It figures out the patterns on its own.</p>
+
+          <h4>A familiar experience</h4>
+          <p>Imagine you're traveling and walking down a street lined with restaurants. You don't have time to research them all, so you size them up quickly. Is it busy? Are the customers locals or tourists? Is the menu short and focused, or ten pages long with photos of every dish? Does it smell good from the sidewalk? Within seconds, you have a gut feeling: "That one looks good."</p>
+          <p>Nobody taught you a formula. You built that instinct over years of meals, including some disappointing ones. Every bad meal taught you something: "Never trust a menu in six languages," or "An empty place at peak dinner time is a warning sign."</p>
+          <p><strong>A neural network learns the same way, just with far more examples and much faster.</strong></p>
+
+          <h4>How it works, in 3 steps</h4>
+          <ol class="nn-steps">
+            <li><b>It takes in clues as numbers.</b> The computer can't see or smell, so each clue becomes a number: how full the room is, the average review rating, the length of the menu, the price range.</li>
+            <li><b>It combines the clues in layers.</b> The network works through the clues in stages, and each stage builds on the one before it (LeCun et al., 2015):
+              <ul>
+                <li><em>Layer 1</em> spots simple signals: "The room is busy." "The menu is short."</li>
+                <li><em>Layer 2</em> connects them into bigger patterns: "Busy with locals and a short menu usually means a place that does a few dishes really well."</li>
+                <li><em>The final layer</em> makes the decision: "Good meal, 85% likely."</li>
+              </ul>
+            </li>
+            <li><b>It learns from mistakes.</b> After each prediction, the network finds out whether the meal was actually good and adjusts how much it trusts each clue. That level of trust is called a <strong>weight</strong>. Maybe online ratings matter less than it assumed, and "full of locals" matters more. Repeating this across thousands of examples is how the network becomes accurate (Google for Developers, n.d.; Lee, 2021).</li>
+          </ol>
+
+          <figure class="nn-fig">
+            <div class="nn-scroll">
+<svg viewBox="0 0 835 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-t fig-d" class="nn-svg">
+<title id="fig-t">How a neural network picks a restaurant</title><desc id="fig-d">Four clues (how full the room is, average review rating, menu length, price range) feed into layer 1 signals (room is busy, menu is short, strong reviews), which feed layer 2 patterns (does a few dishes well, tourist trap), which feed the decision: good meal, 85% likely. Thicker lines mean higher weights. A feedback loop checks the result and adjusts the weights.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2872B"/></marker></defs>
+<text x="92" y="34" text-anchor="middle" class="nn-h">Clues (as numbers)</text>
+<text x="308" y="34" text-anchor="middle" class="nn-h">Layer 1: simple signals</text>
+<text x="524" y="34" text-anchor="middle" class="nn-h">Layer 2: bigger patterns</text>
+<text x="740" y="34" text-anchor="middle" class="nn-h">Decision</text>
+<path d="M176,85 C200.0,85 200.0,115 224,115" fill="none" stroke="#2E8B5E" stroke-width="6" stroke-opacity="0.95" stroke-linecap="round"/>
+<path d="M176,85 C200.0,85 200.0,205 224,205" fill="none" stroke="#2E8B5E" stroke-width="1" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M176,85 C200.0,85 200.0,295 224,295" fill="none" stroke="#2E8B5E" stroke-width="1.5" stroke-opacity="0.50" stroke-linecap="round"/>
+<path d="M176,165 C200.0,165 200.0,115 224,115" fill="none" stroke="#2E8B5E" stroke-width="1" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M176,165 C200.0,165 200.0,295 224,295" fill="none" stroke="#2E8B5E" stroke-width="5" stroke-opacity="0.85" stroke-linecap="round"/>
+<path d="M176,165 C200.0,165 200.0,205 224,205" fill="none" stroke="#2E8B5E" stroke-width="1" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M176,245 C200.0,245 200.0,205 224,205" fill="none" stroke="#2E8B5E" stroke-width="6" stroke-opacity="0.95" stroke-linecap="round"/>
+<path d="M176,245 C200.0,245 200.0,115 224,115" fill="none" stroke="#2E8B5E" stroke-width="1" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M176,325 C200.0,325 200.0,295 224,295" fill="none" stroke="#2E8B5E" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/>
+<path d="M176,325 C200.0,325 200.0,205 224,205" fill="none" stroke="#2E8B5E" stroke-width="1.5" stroke-opacity="0.50" stroke-linecap="round"/>
+<path d="M176,325 C200.0,325 200.0,115 224,115" fill="none" stroke="#2E8B5E" stroke-width="1" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M392,115 C416.0,115 416.0,155 440,155" fill="none" stroke="#2E8B5E" stroke-width="5" stroke-opacity="0.85" stroke-linecap="round"/>
+<path d="M392,205 C416.0,205 416.0,155 440,155" fill="none" stroke="#2E8B5E" stroke-width="6" stroke-opacity="0.95" stroke-linecap="round"/>
+<path d="M392,295 C416.0,295 416.0,155 440,155" fill="none" stroke="#2E8B5E" stroke-width="2.5" stroke-opacity="0.60" stroke-linecap="round"/>
+<path d="M392,115 C416.0,115 416.0,265 440,265" fill="none" stroke="#2E8B5E" stroke-width="1.5" stroke-opacity="0.50" stroke-linecap="round"/>
+<path d="M392,295 C416.0,295 416.0,265 440,265" fill="none" stroke="#2E8B5E" stroke-width="1" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M392,205 C416.0,205 416.0,265 440,265" fill="none" stroke="#2E8B5E" stroke-width="1" stroke-opacity="0.45" stroke-linecap="round"/>
+<path d="M608,155 C632.0,155 632.0,210 656,210" fill="none" stroke="#2E8B5E" stroke-width="6" stroke-opacity="0.95" stroke-linecap="round"/>
+<path d="M608,265 C632.0,265 632.0,210 656,210" fill="none" stroke="#2E8B5E" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/>
+<g class="nn-node"><rect x="8" y="62.0" width="168" height="46" rx="10"/><text x="92.0" y="89.5" text-anchor="middle">How full the room is</text></g>
+<g class="nn-node"><rect x="8" y="142.0" width="168" height="46" rx="10"/><text x="92.0" y="169.5" text-anchor="middle">Average review rating</text></g>
+<g class="nn-node"><rect x="8" y="222.0" width="168" height="46" rx="10"/><text x="92.0" y="249.5" text-anchor="middle">Menu length</text></g>
+<g class="nn-node"><rect x="8" y="302.0" width="168" height="46" rx="10"/><text x="92.0" y="329.5" text-anchor="middle">Price range</text></g>
+<g class="nn-node"><rect x="224" y="92.0" width="168" height="46" rx="10"/><text x="308.0" y="119.5" text-anchor="middle">Room is busy</text></g>
+<g class="nn-node"><rect x="224" y="182.0" width="168" height="46" rx="10"/><text x="308.0" y="209.5" text-anchor="middle">Menu is short</text></g>
+<g class="nn-node"><rect x="224" y="272.0" width="168" height="46" rx="10"/><text x="308.0" y="299.5" text-anchor="middle">Strong reviews</text></g>
+<g class="nn-node"><rect x="440" y="132.0" width="168" height="46" rx="10"/><text x="524.0" y="159.5" text-anchor="middle">Does a few dishes well</text></g>
+<g class="nn-node"><rect x="440" y="242.0" width="168" height="46" rx="10"/><text x="524.0" y="269.5" text-anchor="middle">Tourist trap?</text></g>
+<g class="nn-node out"><rect x="656" y="187.0" width="168" height="46" rx="10"/><text x="740.0" y="214.5" text-anchor="middle">Good meal, 85% likely</text></g>
+<path d="M740,233 L740,385 L92,385 L92,348" fill="none" stroke="#C2872B" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<rect x="252" y="371" width="330" height="28" rx="14" fill="#FBF3E6"/>
+<text x="417" y="389" text-anchor="middle" class="nn-fb">Check the result → adjust the weights → repeat</text>
+</svg>
+            </div>
+            <figcaption><b>Figure 1.</b> How a neural network "picks a restaurant." Thicker lines represent higher weights.</figcaption>
+          </figure>
+
+          <h4>Test yourself</h4>
+          <p>Your restaurant instincts were built in the U.S., where an empty restaurant at 7 p.m. is a bad sign. Then you travel to Spain, where many people eat dinner after 9 p.m. Why might your instincts suddenly steer you wrong?</p>
+          <details class="reveal">
+            <summary>Show the answer</summary>
+            <p>The patterns you learned don't fit the new situation. Neural networks have the same weakness. A model trained on data from one setting can make poor predictions in another until it learns from new examples. A neural network is only as good as the data it learned from.</p>
+          </details>
+
+          <h4>Where you already use them</h4>
+          <p>Face unlock on your phone, your email's spam filter, Netflix and Spotify recommendations, your bank flagging an unusual charge, and map apps estimating your arrival time all rely on neural networks (Lee, 2021).</p>
+
+          <h4>The whole idea in one line</h4>
+          <p class="oneline">Take in clues → combine them in layers → make a prediction → check the result → adjust the weights → repeat.</p>
+        </article>
+      </section>
+
+      <section class="block" id="strategies">
+        <h2><span class="n">06</span>Learning strategies</h2>
+        <p>Each part of the explainer uses a communication-for-learning strategy from the course:</p>
+        <div class="strat">
+          <div><b>Storytelling &amp; real-world application</b><span>Sizing up a restaurant is an instinct most adults have built through experience, which mirrors how neural networks learn.</span></div>
+          <div><b>Progressive disclosure</b><span>The post starts with a one-line version, then the familiar story, then the computer's steps.</span></div>
+          <div><b>Chunking</b><span>The core process is split into three steps.</span></div>
+          <div><b>Visual aid</b><span>Figure 1 shows how clues flow through the layers and how the network learns by adjusting weights.</span></div>
+          <div><b>Feedback &amp; reflection</b><span>The "test yourself" question lets readers check their understanding and introduces why training data matters.</span></div>
+          <div><b>Spaced repetition</b><span>"Learn from mistakes" appears in the story, the steps and the one-line recap.</span></div>
+          <div><b>Relevance</b><span>The everyday examples show readers they already use this technology.</span></div>
+        </div>
+      </section>
+
+      <section class="block" id="change">
+        <h2><span class="n">07</span>Leading AI change</h2>
+        <p>Writing this explainer made me think about my role from the perspective of an AI solution architect. The model is rarely the hardest part of an AI rollout. The hardest part is the people: analysts who want to know how it works, frontline staff who want to know what changes for them, and everyone who needs to know when to trust it. In my own work, automation projects like our promo versioning workflow change how people do their jobs every day, so I think about this a lot.</p>
+        <p>Here's how the choices in this explainer translate into how I'd guide a team through an AI change:</p>
+
+        <div class="lessons">
+          <div>
+            <span class="ln">01</span>
+            <h3>Meet people where they are</h3>
+            <p>A non-technical example works for a mixed audience, from analysts to frontline staff. In a rollout, I'd start with one shared explanation everyone can follow, then go deeper for the people who need it.</p>
+          </div>
+          <div>
+            <span class="ln">02</span>
+            <h3>Make it familiar before making it technical</h3>
+            <p>Storytelling makes an unfamiliar technology approachable. When people can connect AI to something they already do, it feels less like a black box and more like a tool.</p>
+          </div>
+          <div>
+            <span class="ln">03</span>
+            <h3>Build in feedback loops</h3>
+            <p>The "test yourself" question invites readers to check their understanding. In a workplace rollout, their answers would show me where people are still confused, so I can fix the training before it becomes a problem.</p>
+          </div>
+          <div>
+            <span class="ln">04</span>
+            <h3>Set expectations that AI needs retraining</h3>
+            <p>The Spain example shows why AI tools sometimes need retraining when conditions change. If a team expects that from the start, a model's mistake becomes a signal to update it, not a reason to stop trusting it.</p>
+          </div>
+        </div>
+
+        <h3 class="sub">How I'd use it in a rollout</h3>
+        <div class="flow">
+          <div><b>Explain</b><span>Share a simple explainer like this one before launch, so everyone starts with the same picture.</span></div>
+          <div><b>Check</b><span>Use questions like "test yourself" to find where understanding breaks down.</span></div>
+          <div><b>Listen</b><span>Collect the team's questions and concerns, and adjust the training and the rollout plan.</span></div>
+          <div><b>Retrain</b><span>When conditions change, update the model and the training material together.</span></div>
+        </div>
+      </section>
+
+      <section class="block" id="tools">
+        <h2><span class="n">08</span>Tools &amp; technologies</h2>
+        <div class="chips">
+          <div class="chip"><b>AI assistant</b>Claude (Anthropic), Opus 5.5</div>
+          <div class="chip"><b>Method</b>Iterative prompting across analogies</div>
+          <div class="chip"><b>Framework</b>Communication-for-learning strategies</div>
+          <div class="chip"><b>Sources</b>Google ML Crash Course, IBM, Nature</div>
+          <div class="chip"><b>Visual</b>Neural network diagram</div>
+          <div class="chip"><b>Portfolio</b>HTML, CSS, GitHub Pages</div>
+        </div>
+        <p style="margin-top:1rem"><strong>AI use:</strong> I used Claude to help draft and refine this explanation through several rounds of prompting. I tried several angles before settling on an everyday example aimed at adults. I chose the final example and made the final edits myself.</p>
+      </section>
+
+      <section class="block" id="value">
+        <h2><span class="n">09</span>Value proposition</h2>
+        <p>This artifact shows that I can take a technical AI concept and make it clear to people without a technical background, while keeping it accurate. My first artifact showed I can build an AI tool, and my second showed I can research and explain the field. This one shows the step that decides whether AI actually gets used: helping a team understand it well enough to adopt it.</p>
+      </section>
+
+      <section class="block" id="unique">
+        <h2><span class="n">10</span>Unique value</h2>
+        <p>I sit between the people who build data systems and the people who use them. As a Data Manager with direct reports, I work with analytics, IT and business teams, and I train people on the systems we build. That's why I designed this explanation for a mixed audience, and why I included the Spain example. It teaches the one idea non-technical teams most need to understand about AI: a model is only as good as the data it learned from, and it has to keep learning when the world changes.</p>
+      </section>
+
+      <section class="block" id="relevance">
+        <h2><span class="n">11</span>Relevance</h2>
+        <p>As more companies roll out AI tools, the gap is often not the technology but the understanding around it. The skills behind this artifact apply directly to AI adoption work:</p>
+        <ul>
+          <li>Writing training and onboarding material for new AI tools</li>
+          <li>Explaining model behavior and limitations to business stakeholders</li>
+          <li>Designing feedback loops that surface confusion early in a rollout</li>
+          <li>Setting realistic expectations about accuracy, retraining and human review</li>
+        </ul>
+      </section>
+
+      <section class="block" id="references">
+        <h2><span class="n">12</span>References</h2>
+        <ul class="refs">
+          <li>Anthropic. (2026). <em>Claude</em> (Opus 5.5) [Large language model]. <a href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></li>
+          <li>Google for Developers. (n.d.). Neural networks. <em>Machine Learning Crash Course.</em> <a href="https://developers.google.com/machine-learning/crash-course/neural-networks" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/neural-networks</a></li>
+          <li>LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. <em>Nature, 521</em>(7553), 436–444. <a href="https://doi.org/10.1038/nature14539" target="_blank" rel="noopener">https://doi.org/10.1038/nature14539</a></li>
+          <li>Lee, F. (2021). What is a neural network? <em>IBM.</em> <a href="https://www.ibm.com/topics/neural-networks" target="_blank" rel="noopener">https://www.ibm.com/topics/neural-networks</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Emma Gao</span>
+      <a href="../index.html">← Back to portfolio home</a>
+    </div>
+  </footer>
+
+</body>
+</html>

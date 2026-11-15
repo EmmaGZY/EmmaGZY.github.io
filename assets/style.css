@@ -433,3 +433,53 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .testimonial figcaption small { color: var(--muted); font-size: .88rem; }
 .email-line { margin-top: 14px; color: var(--muted); font-size: .95rem; }
 @media (max-width: 860px) { .testimonial { padding: 36px 26px 28px; } .testimonial blockquote { font-size: 1.2rem; } }
+
+/* ============ Artifact 03: neural network explainer ============ */
+.post { margin-top: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 34px 38px; box-shadow: var(--shadow); }
+.post-head { padding-bottom: 18px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.post-tag { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-dark); }
+.post-head h3 { font-size: 1.6rem; margin-top: 4px; }
+.post h4 { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.15rem; margin: 1.6rem 0 .5rem; color: var(--ink); }
+.post p + p { margin-top: .8rem; }
+.nn-steps { padding-left: 1.3rem; display: grid; gap: .8rem; }
+.nn-steps > li::marker { font-weight: 700; color: var(--accent-dark); }
+.nn-steps ul { margin-top: .5rem !important; }
+.nn-fig { margin: 1.6rem -14px 0; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 16px 12px 14px; }
+.nn-scroll { overflow-x: auto; }
+.nn-svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.nn-svg .nn-h { font: 600 14.5px Inter, sans-serif; fill: #5A6B62; letter-spacing: .02em; }
+.nn-svg .nn-node rect { fill: #fff; stroke: #B9D5C4; stroke-width: 1.5; }
+.nn-svg .nn-node text { font: 500 14px Inter, sans-serif; fill: #1C2E26; }
+.nn-svg .nn-node.out rect { fill: #2E8B5E; stroke: #2E8B5E; }
+.nn-svg .nn-node.out text { fill: #fff; font-weight: 600; font-size: 13.5px; }
+.nn-svg .nn-fb { font: 600 14px Inter, sans-serif; fill: #8A5A14; }
+.nn-fig figcaption { font-size: .88rem; color: var(--muted); margin-top: 10px; }
+.reveal { margin-top: 12px; background: var(--accent-soft); border-radius: 12px; padding: 12px 16px; }
+.reveal summary { cursor: pointer; font-weight: 600; color: var(--accent-dark); }
+.reveal p { margin-top: 8px; }
+.oneline { font-family: "Fraunces", serif; font-size: 1.15rem; color: var(--ink) !important; background: var(--sage-soft); border-radius: 12px; padding: 14px 18px; }
+.strat { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1rem; }
+.strat div { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 16px; }
+.strat b { display: block; font-size: .98rem; margin-bottom: 3px; }
+.strat span { font-size: .92rem; color: var(--muted); }
+.lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 1.2rem; }
+.lessons > div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.lessons .ln { font-size: .78rem; font-weight: 700; letter-spacing: .1em; color: var(--accent-dark); }
+.lessons h3 { font-size: 1.08rem; margin: 4px 0 6px; }
+.lessons p { font-size: .94rem; }
+.block h3.sub { font-size: 1.2rem; margin: 2rem 0 .8rem; }
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: f; }
+.flow div { position: relative; background: var(--accent-soft); padding: 16px 18px 16px 18px; border-radius: 0; }
+.flow div:first-child { border-radius: 14px 0 0 14px; }
+.flow div:last-child { border-radius: 0 14px 14px 0; }
+.flow div:nth-child(even) { background: #CFE7D7; }
+.flow b { display: block; font-family: "Fraunces", serif; font-size: 1.1rem; color: var(--ink); }
+.flow b::before { counter-increment: f; content: counter(f) ". "; color: var(--accent-dark); }
+.flow span { font-size: .88rem; color: #33463C; display: block; margin-top: 4px; }
+@media (max-width: 860px) {
+  .post { padding: 24px 20px; }
+  .strat, .lessons { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .flow div:first-child { border-radius: 14px 14px 0 0; }
+  .flow div:last-child { border-radius: 0 0 14px 14px; }
+}
