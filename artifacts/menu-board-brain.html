@@ -154,7 +154,7 @@
 
       <section class="block" id="demo">
         <h2><span class="n">05</span>Live demo</h2>
-        <p>Set the scene with the sliders, then walk through the five steps. The network starts out untrained, so at first it's only guessing.</p>
+        <p>Set the scene with the sliders, then walk through the five steps. The network has already learned from 1,200 examples. In step 4, you can wipe its memory and watch it learn from scratch.</p>
 
         <div class="mb-demo">
           <div class="mb-top">
@@ -209,7 +209,7 @@
               <h3>The menu board has to choose</h3>
               <p>The board can show one promo at a time. To learn which one fits, the network studies 1,200 past moments, each labeled with the promo that worked best. Here are a few of them:</p>
               <div class="mb-table-wrap"><table class="mb-table" id="sample-table"></table></div>
-              <p class="mb-hint">Nobody gives the network the rules behind these labels. It has to find the pattern itself. Right now it hasn't seen any examples, so the board is guessing. Try a few slider settings and watch the ✓ and ✗.</p>
+              <p class="mb-hint">Nobody gives the network the rules behind these labels. It finds the pattern itself. Try a few slider settings: the ✓ on the board shows when its pick matches the pattern in the data.</p>
             </div>
 
             <div class="mb-panel" data-panel="1" hidden>
@@ -228,10 +228,10 @@
 
             <div class="mb-panel" data-panel="3" hidden>
               <h3>Learn from mistakes</h3>
-              <p>Press <strong>Train</strong>. In each round (an <em>epoch</em>), the network guesses the promo for all 1,200 moments, measures how wrong it was (the <strong>loss</strong>), and uses backpropagation to adjust every weight a little. Watch the error fall and the lines change.</p>
+              <p>This is how the network got smart. In each round (an <em>epoch</em>), it guesses the promo for all 1,200 moments, measures how wrong it was (the <strong>loss</strong>), and uses backpropagation to adjust every weight a little. To see it happen, press <strong>Start over from scratch</strong>, check the board (it's back to guessing), then press <strong>Train</strong> and watch the error fall and the lines change.</p>
               <div class="mb-train-row">
                 <button class="btn btn-primary" id="btn-train" type="button">Train the network</button>
-                <button class="btn btn-ghost" id="btn-reset" type="button">Reset</button>
+                <button class="btn btn-ghost" id="btn-reset" type="button">Start over from scratch</button>
               </div>
               <div class="mb-stats">
                 <div><small>Epoch</small><b id="st-epoch">0 / 60</b></div>
@@ -502,6 +502,16 @@ Campus model, 5:30 p.m., 88°F, 4 cars: {'Breakfast Combo': '1%', 'Value Meal': 
 
   // ---------- state ----------
   var S;
+  function pretrain() {
+    for (var e = 1; e <= EPOCHS; e++) { S.net.epoch(DATA.train, S.shuffle); S.losses.push(S.net.evaluate(DATA.train).loss); }
+    S.trained = true; S.accMain = S.net.evaluate(DATA.test).acc;
+  }
+  function showStats() {
+    var done = S.losses.length;
+    $('st-epoch').textContent = done + ' / ' + EPOCHS;
+    $('st-train').textContent = done ? pct(S.net.evaluate(DATA.train).acc) : '—';
+    $('st-test').textContent = done ? pct(S.net.evaluate(DATA.test).acc) : '—';
+  }
   function resetState() {
     S = { net: new Net(7), trained: false, training: false, store: 'main', campusOpen: false, retrained: false,
           losses: [], accMain: null, accCampusBefore: null, accCampusAfter: null, shuffle: rng(99) };
@@ -680,8 +690,7 @@ Campus model, 5:30 p.m., 88°F, 4 cars: {'Breakfast Combo': '1%', 'Value Meal': 
   }
   $('btn-train').addEventListener('click', trainMain);
   $('btn-reset').addEventListener('click', function () {
-    resetState();
-    $('st-epoch').textContent = '0 / ' + EPOCHS; $('st-train').textContent = '—'; $('st-test').textContent = '—';
+    resetState(); showStats();
     drawLoss(); drawBars(); refreshButtons(); updateBoard();
   });
   $('btn-campus').addEventListener('click', function () {
@@ -706,7 +715,7 @@ Campus model, 5:30 p.m., 88°F, 4 cars: {'Breakfast Combo': '1%', 'Value Meal': 
   $('btn-next').addEventListener('click', function () { go(cur === panels.length - 1 ? 0 : cur + 1); });
 
   ['s-hour', 's-temp', 's-cars', 's-weekend'].forEach(function (id) { $(id).addEventListener('input', updateBoard); });
-  drawLoss(); refreshButtons(); go(0);
+  pretrain(); showStats(); drawLoss(); drawBars(); refreshButtons(); go(0);
 })();
 </script>
 </body>
