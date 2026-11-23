@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artifact 4: Menu Board Brain — Emma Gao</title>
+  <meta name="description" content="A neural network built from scratch that decides which promo a drive-thru menu board should show, based on time of day, weather and drive-thru traffic. Train it live in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a href="../index.html" class="brand">Emma Gao<span>.</span></a>
+      <ul>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#value">Value</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#artifacts">Artifacts</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="art-hero">
+    <div class="wrap">
+      <a href="../index.html#artifacts" class="back">← Back to all artifacts</a>
+      <span class="eyebrow" style="display:block">Artifact 04 · Hands-on ML · Neural Network Implementation</span>
+      <h1>Menu Board Brain</h1>
+      <p class="lead">A neural network I built from scratch that decides which promo a drive-thru menu board should show, based on the time of day, the weather and how busy the drive-thru is. You can train it yourself, right in your browser.</p>
+      <div class="actions" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:1.8rem">
+        <a href="#demo" class="btn btn-primary">Try the live demo ↓</a>
+        <a href="#code" class="btn btn-ghost">See the code</a>
+      </div>
+      <div class="summary-strip">
+        <div><small>Model</small><strong>Neural network, 5 → 8 → 4</strong></div>
+        <div><small>Built with</small><strong>Python (NumPy) &amp; JavaScript</strong></div>
+        <div><small>Data</small><strong>1,200 synthetic drive-thru moments</strong></div>
+        <div><small>Result</small><strong>95% test accuracy</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap art-layout">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#description">Description</a></li>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#demo">Live demo</a></li>
+        <li><a href="#code">Under the hood</a></li>
+        <li><a href="#results">Results &amp; limits</a></li>
+        <li><a href="#tools">Tools &amp; technologies</a></li>
+        <li><a href="#value">Value proposition</a></li>
+        <li><a href="#unique">Unique value</a></li>
+        <li><a href="#relevance">Relevance</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section class="block" id="introduction">
+        <h2><span class="n">01</span>Introduction</h2>
+        <p>My team works on digital menu boards, making sure the right content shows on restaurant screens. Most of that content follows a plan people set ahead of time: breakfast in the morning, lunch after that. But the best promo for a given moment depends on more than the clock. A hot afternoon calls for cold drinks, and a long drive-thru line calls for food that's quick to make.</p>
+        <p>In my AI timeline, one entry stood out: in 2019, McDonald's bought Dynamic Yield to make drive-thru menu boards change with the time, weather and traffic. In my last artifact, I explained how neural networks learn. For this one, I wanted to build one myself, for a question from my own field: <strong>which promo should the menu board show right now?</strong></p>
+      </section>
+
+      <section class="block" id="description">
+        <h2><span class="n">02</span>Description</h2>
+        <p>Menu Board Brain is a small neural network, written from scratch, for a fictional drive-thru restaurant called Corner Grill. It looks at four clues and chooses one of four promos:</p>
+        <div class="mb-io">
+          <div>
+            <b>Clues it looks at</b>
+            <ul>
+              <li>🕐 Time of day</li>
+              <li>🌡️ Temperature outside</li>
+              <li>🚗 Cars in the drive-thru line</li>
+              <li>📅 Weekday or weekend</li>
+            </ul>
+          </div>
+          <div>
+            <b>Promos it can choose</b>
+            <ul>
+              <li>🍳 Breakfast Combo</li>
+              <li>🍔 Value Meal</li>
+              <li>🥤 Iced Drinks</li>
+              <li>☕ Hot Coffee &amp; Pie</li>
+            </ul>
+          </div>
+        </div>
+        <p>The project has two parts: a Python version that shows every step of the math, and an interactive version on this page that trains the same kind of network live in your browser. The data is synthetic. I generated it to follow realistic patterns, so no real restaurant or company data is used.</p>
+      </section>
+
+      <section class="block" id="objective">
+        <h2><span class="n">03</span>Objective</h2>
+        <p>My goal was to move from explaining AI to building it. Specifically, I wanted to:</p>
+        <ul>
+          <li>Frame a real marketing operations decision as a machine learning problem</li>
+          <li>Build a neural network without a machine learning library, so every step is visible: forward pass, loss, backpropagation and weight updates</li>
+          <li>Measure it properly, on data it never saw, against a simple baseline</li>
+          <li>Test what happens when the model is used somewhere new, the "Spain problem" from my last artifact</li>
+          <li>Make it interactive, so a non-technical reader can see and feel how it learns</li>
+        </ul>
+        <div class="callout">A neural network doesn't get rules from us. It gets examples, makes guesses, measures how wrong they were, and adjusts. This project makes that loop something you can click through.</div>
+      </section>
+
+      <section class="block" id="process">
+        <h2><span class="n">04</span>Process</h2>
+        <div class="timeline">
+          <div class="step">
+            <span class="v">Step 1</span>
+            <h3>Frame the business problem</h3>
+            <div class="row"><b>What</b><span>Turned "what should the board show?" into a classification problem: four clues in, one of four promos out.</span></div>
+            <div class="row fix"><b>Why</b><span>A clear question and a fixed set of answers is what makes a problem learnable, and it mirrors how menu board content is actually scheduled.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 2</span>
+            <h3>Design the data</h3>
+            <div class="row"><b>What</b><span>Generated 1,200 "drive-thru moments" with realistic patterns: rush hours at breakfast, lunch and dinner, a later breakfast on weekends, and 5% of labels made random on purpose.</span></div>
+            <div class="row fix"><b>Why</b><span>Real data is messy. The random labels keep the model from ever being 100% right, just like real life.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 3</span>
+            <h3>Turn clues into numbers</h3>
+            <div class="row"><b>What</b><span>Placed the hour on a circle (sine and cosine) and scaled temperature and traffic to similar ranges.</span></div>
+            <div class="row fix"><b>Why</b><span>On a plain number line, 11 p.m. and midnight look far apart. On a clock face, they're neighbors.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 4</span>
+            <h3>Build and train the network</h3>
+            <div class="row"><b>What</b><span>Wrote the network in Python with NumPy: 5 inputs, 8 hidden neurons, 4 outputs, trained with backpropagation and the Adam optimizer.</span></div>
+            <div class="row fix"><b>Why</b><span>Building it by hand, instead of calling a library, shows I understand what happens inside.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 5</span>
+            <h3>Test it at a new store</h3>
+            <div class="row"><b>What</b><span>Opened a fictional campus store where breakfast runs until noon and lines are longer, measured the drop in accuracy, then retrained.</span></div>
+            <div class="row fix"><b>Why</b><span>Models that work in one place often fail in another. Catching and fixing that is a big part of real ML work.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 6</span>
+            <h3>Make it interactive</h3>
+            <div class="row"><b>What</b><span>Rebuilt the same network in JavaScript so it trains live on this page, with a step-by-step walkthrough.</span></div>
+            <div class="row fix"><b>Why</b><span>Seeing the weights change and the error drop makes the idea of "learning" concrete for any audience.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="demo">
+        <h2><span class="n">05</span>Live demo</h2>
+        <p>Set the scene with the sliders, then walk through the five steps. The network starts out untrained, so at first it's only guessing.</p>
+
+        <div class="mb-demo">
+          <div class="mb-top">
+            <div class="mb-controls">
+              <label class="mb-slider">
+                <span><b>🕐 Time of day</b><output id="o-hour"></output></span>
+                <input type="range" id="s-hour" min="5" max="23.75" step="0.25" value="17.5">
+              </label>
+              <label class="mb-slider">
+                <span><b>🌡️ Temperature</b><output id="o-temp"></output></span>
+                <input type="range" id="s-temp" min="20" max="98" step="1" value="88">
+              </label>
+              <label class="mb-slider">
+                <span><b>🚗 Cars in line</b><output id="o-cars"></output></span>
+                <input type="range" id="s-cars" min="0" max="15" step="1" value="4">
+              </label>
+              <label class="mb-switch">
+                <input type="checkbox" id="s-weekend">
+                <span class="track" aria-hidden="true"></span>
+                <b>📅 Weekend</b>
+              </label>
+            </div>
+
+            <div class="mb-board" aria-live="polite">
+              <div class="mb-board-head"><span>CORNER GRILL</span><span id="b-store">Main Street store</span></div>
+              <div class="mb-board-main">
+                <div class="mb-emoji" id="b-emoji">🥤</div>
+                <div>
+                  <small>Now showing</small>
+                  <div class="mb-name" id="b-name">Iced Drinks</div>
+                  <div class="mb-tag" id="b-tag"></div>
+                </div>
+              </div>
+              <div class="mb-conf"><span>Network confidence</span><div class="mb-confbar"><i id="b-confbar"></i></div><b id="b-conf">0%</b></div>
+              <div class="mb-board-foot">
+                <span class="mb-status" id="b-status">Not trained yet: guessing</span>
+                <span id="b-check"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-steps">
+            <div class="mb-tabs" role="tablist" aria-label="Demo steps">
+              <button role="tab" data-step="0">1. The choice</button>
+              <button role="tab" data-step="1">2. Clues → numbers</button>
+              <button role="tab" data-step="2">3. Forward pass</button>
+              <button role="tab" data-step="3">4. Learn from mistakes</button>
+              <button role="tab" data-step="4">5. New store</button>
+            </div>
+
+            <div class="mb-panel" data-panel="0">
+              <h3>The menu board has to choose</h3>
+              <p>The board can show one promo at a time. To learn which one fits, the network studies 1,200 past moments, each labeled with the promo that worked best. Here are a few of them:</p>
+              <div class="mb-table-wrap"><table class="mb-table" id="sample-table"></table></div>
+              <p class="mb-hint">Nobody gives the network the rules behind these labels. It has to find the pattern itself. Right now it hasn't seen any examples, so the board is guessing. Try a few slider settings and watch the ✓ and ✗.</p>
+            </div>
+
+            <div class="mb-panel" data-panel="1" hidden>
+              <h3>Clues become numbers</h3>
+              <p>A computer can't read a clock or feel the weather, so each clue becomes a number. These update as you move the sliders:</p>
+              <div class="mb-table-wrap"><table class="mb-table" id="enc-table"></table></div>
+              <p class="mb-hint">The time of day becomes two numbers that place it on a clock face. That way the network knows 11:45 p.m. and 5 a.m. are both "late."</p>
+            </div>
+
+            <div class="mb-panel" data-panel="2" hidden>
+              <h3>Clues flow forward</h3>
+              <p>The five numbers flow into 8 hidden neurons. Each neuron combines the clues using its <strong>weights</strong> and lights up green (positive) or red (negative). The output layer turns those signals into a probability for each promo, and the board shows the highest one.</p>
+              <div class="mb-net" id="net-a"></div>
+              <p class="mb-hint">Line thickness shows how strong each weight is. Green lines push a signal up; red lines push it down. Move the sliders and watch the neurons change.</p>
+            </div>
+
+            <div class="mb-panel" data-panel="3" hidden>
+              <h3>Learn from mistakes</h3>
+              <p>Press <strong>Train</strong>. In each round (an <em>epoch</em>), the network guesses the promo for all 1,200 moments, measures how wrong it was (the <strong>loss</strong>), and uses backpropagation to adjust every weight a little. Watch the error fall and the lines change.</p>
+              <div class="mb-train-row">
+                <button class="btn btn-primary" id="btn-train" type="button">Train the network</button>
+                <button class="btn btn-ghost" id="btn-reset" type="button">Reset</button>
+              </div>
+              <div class="mb-stats">
+                <div><small>Epoch</small><b id="st-epoch">0 / 60</b></div>
+                <div><small>Accuracy on training data</small><b id="st-train">—</b></div>
+                <div><small>Accuracy on new data</small><b id="st-test">—</b></div>
+              </div>
+              <div class="mb-chart">
+                <div class="mb-chart-title">Error (loss) per epoch</div>
+                <svg id="loss-chart" viewBox="0 0 560 210" role="img" aria-label="Line chart of training loss by epoch"></svg>
+              </div>
+              <div class="mb-net" id="net-b"></div>
+              <p class="mb-hint">"New data" means 400 moments the network never trained on. That's the honest test. For comparison, always showing the most common promo is right only about 39% of the time.</p>
+            </div>
+
+            <div class="mb-panel" data-panel="4" hidden>
+              <h3>New store, new patterns</h3>
+              <p>Corner Grill opens a store near a university. Students eat breakfast until noon, and the lines run longer. It's the same problem as my restaurant instincts failing in Spain: patterns learned in one place don't always fit another.</p>
+              <div class="mb-train-row">
+                <button class="btn btn-primary" id="btn-campus" type="button">Open the campus store</button>
+                <button class="btn btn-ghost" id="btn-retrain" type="button" disabled>Retrain with campus data</button>
+              </div>
+              <p class="mb-note" id="drift-note">Train the network in step 4 first, then open the campus store.</p>
+              <div class="mb-bars" id="acc-bars" aria-live="polite"></div>
+              <p class="mb-hint">After you open the campus store, the ✓ and ✗ on the board check against the campus pattern. Try 11:30 a.m. on a weekday.</p>
+            </div>
+
+            <div class="mb-nav">
+              <button class="btn btn-ghost" id="btn-prev" type="button">← Previous</button>
+              <button class="btn btn-primary" id="btn-next" type="button">Next →</button>
+            </div>
+          </div>
+        </div>
+        <p class="mb-small">The live demo generates its own synthetic data and retrains from scratch each time, so its numbers can differ slightly from the Python results below.</p>
+      </section>
+
+      <section class="block" id="code">
+        <h2><span class="n">06</span>Under the hood</h2>
+        <p>The Python version is about 150 lines, written with NumPy only. Here are the key parts, with what each one does in plain language. <a href="../code/menu_board_brain.py" target="_blank" rel="noopener">View the full code →</a></p>
+
+        <h3 class="sub">Turning clues into numbers</h3>
+        <pre class="code"><code>def encode(X):
+    hour, temp, cars, weekend = X.T
+    angle = 2 * np.pi * hour / 24      # put the hour on a clock face
+    return np.column_stack([
+        np.sin(angle), np.cos(angle),
+        (temp - 59) / 23,              # scale to a similar range
+        (cars - 6) / 4,
+        weekend,
+    ])</code></pre>
+
+        <h3 class="sub">The forward pass: clues flow through the layers</h3>
+        <pre class="code"><code>def forward(self, Z):
+    self.H = np.tanh(Z @ self.W1 + self.b1)   # 8 hidden neurons
+    logits = self.H @ self.W2 + self.b2       # a score per promo
+    e = np.exp(logits - logits.max(axis=1, keepdims=True))
+    self.P = e / e.sum(axis=1, keepdims=True) # softmax: probabilities
+    return self.P</code></pre>
+
+        <h3 class="sub">Backpropagation: learning from mistakes</h3>
+        <pre class="code"><code>def backward(self, y, lr=0.01):
+    dlogits = self.P.copy()
+    dlogits[np.arange(len(y)), y] -= 1        # how wrong was each guess?
+    dlogits /= len(y)
+    dW2 = self.H.T @ dlogits                  # blame for the output weights
+    dH = dlogits @ self.W2.T * (1 - self.H**2)  # pass the blame back a layer
+    dW1 = self.Z.T @ dH                       # blame for the input weights
+    # ...then nudge every weight against its blame (Adam optimizer)</code></pre>
+
+        <h3 class="sub">Output</h3>
+        <pre class="code out"><code>Baseline (always show Hot Coffee &amp; Pie): test accuracy 39%
+Loss: 0.63 after epoch 1 -> 0.21 after epoch 60
+Main Street store: train accuracy 96%, test accuracy 95%
+Campus store, same model: test accuracy 73%
+Campus store, after retraining on campus data: test accuracy 95%
+Campus model, 5:30 p.m., 88°F, 4 cars: {'Breakfast Combo': '1%', 'Value Meal': '3%', 'Iced Drinks': '88%', 'Hot Coffee &amp; Pie': '9%'}</code></pre>
+      </section>
+
+      <section class="block" id="results">
+        <h2><span class="n">07</span>Results &amp; limits</h2>
+        <div class="mb-results">
+          <div><b>39%</b><span>Baseline: always show the most common promo</span></div>
+          <div><b>95%</b><span>Trained network on new Main Street data</span></div>
+          <div class="warn"><b>73%</b><span>Same network at the campus store</span></div>
+          <div><b>95%</b><span>After retraining on campus data</span></div>
+        </div>
+        <p>The network learned the pattern well. Because 5% of the labels are random by design, the best any model could score is about 96%, so 95% is close to the ceiling. The bigger lesson is the campus store: the same model lost more than 20 points of accuracy when the patterns changed, and retraining on local data brought it back.</p>
+        <p><strong>What this demo doesn't do,</strong> and what a real menu board system would need:</p>
+        <ul>
+          <li><strong>Real outcome data:</strong> here, the "best promo" comes from rules I designed. A real system would learn from sales and A/B tests.</li>
+          <li><strong>Business rules and approvals:</strong> brand, legal and pricing rules decide what's allowed on screen before any model chooses.</li>
+          <li><strong>More context:</strong> menu availability, inventory, local events and regional offers all matter.</li>
+          <li><strong>Monitoring:</strong> the campus test shows why accuracy should be tracked per location after launch, not just once.</li>
+        </ul>
+      </section>
+
+      <section class="block" id="tools">
+        <h2><span class="n">08</span>Tools &amp; technologies</h2>
+        <div class="chips">
+          <div class="chip"><b>Model</b>Neural network (multilayer perceptron)</div>
+          <div class="chip"><b>Language</b>Python with NumPy</div>
+          <div class="chip"><b>Training</b>Backpropagation, Adam optimizer</div>
+          <div class="chip"><b>Evaluation</b>Train/test split, baseline, drift test</div>
+          <div class="chip"><b>Demo</b>JavaScript, SVG, HTML/CSS</div>
+          <div class="chip"><b>AI assistant</b>Claude (Anthropic)</div>
+        </div>
+        <p style="margin-top:1rem"><strong>AI use:</strong> I used Claude to help write and debug the Python and JavaScript code and build this page. The business problem comes from my work on digital menu boards. I reviewed the code, the results and every explanation on this page.</p>
+      </section>
+
+      <section class="block" id="value">
+        <h2><span class="n">09</span>Value proposition</h2>
+        <p>This artifact shows that I can go beyond explaining AI and actually implement it: frame a business problem, design the data, build and train a model, measure it honestly against a baseline, and catch where it breaks. It also shows I can make a technical system understandable, through an interactive demo that anyone on a marketing team could use.</p>
+      </section>
+
+      <section class="block" id="unique">
+        <h2><span class="n">10</span>Unique value</h2>
+        <p>I know what it takes to get the right content onto restaurant screens, so I built this model around how menu boards actually work: content changes by time of day, and the busiest moments call for different choices than the quiet ones. This artifact also completes a story across my portfolio. My <a href="ai-timeline.html">AI timeline</a> covers the history, including the shift toward AI-driven menu boards. My <a href="neural-network-explainer.html">neural network explainer</a> covers the concept. Menu Board Brain puts both into practice.</p>
+      </section>
+
+      <section class="block" id="relevance">
+        <h2><span class="n">11</span>Relevance</h2>
+        <p>Personalized, data-driven content is becoming standard in retail and restaurants, from websites to in-store screens. The skills behind this project apply directly to that work:</p>
+        <ul>
+          <li>Turning marketing decisions into problems a model can learn</li>
+          <li>Preparing features from real-world signals like time, weather and traffic</li>
+          <li>Evaluating models against baselines and monitoring them when they're rolled out to new locations</li>
+          <li>Explaining how a model makes decisions to business stakeholders</li>
+        </ul>
+      </section>
+
+      <section class="block" id="references">
+        <h2><span class="n">12</span>References</h2>
+        <ul class="refs">
+          <li>Anthropic. (2026). <em>Claude</em> (Opus 5.5) [Large language model]. <a href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></li>
+          <li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <em>Deep learning.</em> MIT Press. <a href="https://www.deeplearningbook.org" target="_blank" rel="noopener">https://www.deeplearningbook.org</a></li>
+          <li>Google for Developers. (n.d.). Neural networks. <em>Machine Learning Crash Course.</em> <a href="https://developers.google.com/machine-learning/crash-course/neural-networks" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/neural-networks</a></li>
+          <li>Kingma, D. P., &amp; Ba, J. (2015). Adam: A method for stochastic optimization. <em>International Conference on Learning Representations.</em> <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">https://arxiv.org/abs/1412.6980</a></li>
+          <li>McDonald's Corporation. (2019, March 25). McDonald's to acquire Dynamic Yield. corporate.mcdonalds.com</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Emma Gao</span>
+      <a href="../index.html">← Back to portfolio home</a>
+    </div>
+  </footer>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var PROMOS = [
+    { name: 'Breakfast Combo', emoji: '🍳', tag: 'Egg sandwich, hash browns & coffee' },
+    { name: 'Value Meal', emoji: '🍔', tag: 'Fast to make, keeps the line moving' },
+    { name: 'Iced Drinks', emoji: '🥤', tag: 'Cold drinks for a hot day' },
+    { name: 'Hot Coffee & Pie', emoji: '☕', tag: 'A warm treat for a cool, calm moment' }
+  ];
+  var IN_LABELS = ['Hour (sine)', 'Hour (cosine)', 'Temperature', 'Cars in line', 'Weekend'];
+  var NI = 5, NH = 8, NO = 4, EPOCHS = 60, RETRAIN_EPOCHS = 40;
+
+  // ---------- data ----------
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function gauss(r) { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function bestPromo(h, t, c, w, store) {
+    var bEnd = store === 'campus' ? 12 : (w ? 11 : 10.5);
+    var busy = store === 'campus' ? 6 : 9;
+    if (h < bEnd) return 0;
+    if (c >= busy) return 1;
+    if (t >= 75) return 2;
+    return 3;
+  }
+  function encode(x) {
+    var a = 2 * Math.PI * x[0] / 24;
+    return [Math.sin(a), Math.cos(a), (x[1] - 59) / 23, (x[2] - 6) / 4, x[3]];
+  }
+  function makeMoments(n, store, seed) {
+    var r = rng(seed), X = [], y = [];
+    for (var i = 0; i < n; i++) {
+      var h = 5 + 19 * r(), t = 20 + 78 * r(), w = r() < 2 / 7 ? 1 : 0;
+      var rush = 3 + 3 * Math.exp(-Math.pow(h - 8, 2) / 1.5) + 7 * Math.exp(-Math.pow(h - 12, 2) / 2) + 6 * Math.exp(-Math.pow(h - 18, 2) / 2);
+      if (store === 'campus') rush *= 1.25;
+      var c = Math.min(15, Math.max(0, Math.round(rush + 2 * gauss(r))));
+      var lab = bestPromo(h, t, c, w, store);
+      if (r() < 0.05) lab = Math.floor(r() * 4);
+      X.push([h, t, c, w]); y.push(lab);
+    }
+    return { X: X, y: y, Z: X.map(encode) };
+  }
+  var DATA = {
+    train: makeMoments(1200, 'main', 11),
+    test: makeMoments(400, 'main', 12),
+    campusTrain: makeMoments(600, 'campus', 13),
+    campusTest: makeMoments(400, 'campus', 14)
+  };
+
+  // ---------- network ----------
+  function Net(seed) {
+    var r = rng(seed), i;
+    this.W1 = new Float64Array(NI * NH); this.b1 = new Float64Array(NH);
+    this.W2 = new Float64Array(NH * NO); this.b2 = new Float64Array(NO);
+    for (i = 0; i < this.W1.length; i++) this.W1[i] = gauss(r) * Math.sqrt(1 / NI);
+    for (i = 0; i < this.W2.length; i++) this.W2[i] = gauss(r) * Math.sqrt(1 / NH);
+    this.params = [this.W1, this.b1, this.W2, this.b2];
+    this.m = this.params.map(function (p) { return new Float64Array(p.length); });
+    this.v = this.params.map(function (p) { return new Float64Array(p.length); });
+    this.t = 0;
+  }
+  Net.prototype.forward = function (z) {
+    var h = new Array(NH), p = new Array(NO), j, k, i, s, mx = -Infinity, sum = 0;
+    for (j = 0; j < NH; j++) { s = this.b1[j]; for (i = 0; i < NI; i++) s += z[i] * this.W1[i * NH + j]; h[j] = Math.tanh(s); }
+    for (k = 0; k < NO; k++) { s = this.b2[k]; for (j = 0; j < NH; j++) s += h[j] * this.W2[j * NO + k]; p[k] = s; if (s > mx) mx = s; }
+    for (k = 0; k < NO; k++) { p[k] = Math.exp(p[k] - mx); sum += p[k]; }
+    for (k = 0; k < NO; k++) p[k] /= sum;
+    return { h: h, p: p };
+  };
+  Net.prototype.step = function (Zs, ys, lr) {
+    var g = this.params.map(function (p) { return new Float64Array(p.length); });
+    var n = ys.length, b, i, j, k;
+    for (b = 0; b < n; b++) {
+      var z = Zs[b], f = this.forward(z), d = f.p.slice();
+      d[ys[b]] -= 1;
+      for (k = 0; k < NO; k++) { d[k] /= n; g[3][k] += d[k]; for (j = 0; j < NH; j++) g[2][j * NO + k] += f.h[j] * d[k]; }
+      for (j = 0; j < NH; j++) {
+        var dh = 0; for (k = 0; k < NO; k++) dh += d[k] * this.W2[j * NO + k];
+        dh *= 1 - f.h[j] * f.h[j];
+        g[1][j] += dh;
+        for (i = 0; i < NI; i++) g[0][i * NH + j] += z[i] * dh;
+      }
+    }
+    this.t++;
+    var c1 = 1 - Math.pow(0.9, this.t), c2 = 1 - Math.pow(0.999, this.t);
+    for (var q = 0; q < this.params.length; q++) {
+      var P = this.params[q], M = this.m[q], V = this.v[q], G = g[q];
+      for (i = 0; i < P.length; i++) {
+        M[i] = 0.9 * M[i] + 0.1 * G[i];
+        V[i] = 0.999 * V[i] + 0.001 * G[i] * G[i];
+        P[i] -= lr * (M[i] / c1) / (Math.sqrt(V[i] / c2) + 1e-8);
+      }
+    }
+  };
+  Net.prototype.epoch = function (data, r) {
+    var idx = data.y.map(function (_, i) { return i; }), i, tmp, j;
+    for (i = idx.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp; }
+    for (var s = 0; s < idx.length; s += 32) {
+      var batch = idx.slice(s, s + 32);
+      this.step(batch.map(function (k) { return data.Z[k]; }), batch.map(function (k) { return data.y[k]; }), 0.01);
+    }
+  };
+  Net.prototype.evaluate = function (data) {
+    var loss = 0, hits = 0;
+    for (var i = 0; i < data.y.length; i++) {
+      var p = this.forward(data.Z[i]).p, best = 0;
+      for (var k = 1; k < NO; k++) if (p[k] > p[best]) best = k;
+      if (best === data.y[i]) hits++;
+      loss -= Math.log(p[data.y[i]] + 1e-9);
+    }
+    return { loss: loss / data.y.length, acc: hits / data.y.length };
+  };
+
+  // ---------- state ----------
+  var S;
+  function resetState() {
+    S = { net: new Net(7), trained: false, training: false, store: 'main', campusOpen: false, retrained: false,
+          losses: [], accMain: null, accCampusBefore: null, accCampusAfter: null, shuffle: rng(99) };
+  }
+  resetState();
+
+  var $ = function (id) { return document.getElementById(id); };
+  var pct = function (x) { return Math.round(x * 100) + '%'; };
+  function fmtHour(h) {
+    var hh = Math.floor(h), mm = Math.round((h - hh) * 60), ap = hh >= 12 ? 'PM' : 'AM', h12 = hh % 12 || 12;
+    return h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap;
+  }
+  function moment() { return [+$('s-hour').value, +$('s-temp').value, +$('s-cars').value, $('s-weekend').checked ? 1 : 0]; }
+
+  // ---------- board ----------
+  function updateBoard() {
+    var x = moment();
+    $('o-hour').textContent = fmtHour(x[0]);
+    $('o-temp').textContent = x[1] + '°F';
+    $('o-cars').textContent = x[2] + (x[2] === 1 ? ' car' : ' cars');
+    var f = S.net.forward(encode(x)), best = 0;
+    for (var k = 1; k < NO; k++) if (f.p[k] > f.p[best]) best = k;
+    var P = PROMOS[best];
+    $('b-emoji').textContent = P.emoji; $('b-name').textContent = P.name; $('b-tag').textContent = P.tag;
+    $('b-conf').textContent = pct(f.p[best]); $('b-confbar').style.width = (f.p[best] * 100) + '%';
+    $('b-store').textContent = S.store === 'campus' ? 'Campus store' : 'Main Street store';
+    $('b-status').textContent = !S.trained ? 'Not trained yet: guessing' : S.retrained ? 'Retrained on campus data' : 'Trained on Main Street data';
+    $('b-status').className = 'mb-status' + (S.trained ? ' on' : '');
+    var truth = bestPromo(x[0], x[1], x[2], x[3], S.store);
+    $('b-check').innerHTML = truth === best ? '<span class="ok">✓ Matches the pattern in the data</span>'
+      : '<span class="bad">✗ The data says: ' + PROMOS[truth].emoji + ' ' + PROMOS[truth].name + '</span>';
+    updateEncoding(x);
+    drawNet('net-a', f); drawNet('net-b', f);
+  }
+
+  // ---------- step 1: sample table ----------
+  (function () {
+    var rows = [0, 3, 7, 12, 21, 30].map(function (i) { return [DATA.train.X[i], DATA.train.y[i]]; });
+    var html = '<thead><tr><th>Time</th><th>Temp</th><th>Cars</th><th>Day</th><th>Best promo</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var x = r[0];
+      html += '<tr><td>' + fmtHour(Math.round(x[0] * 4) / 4) + '</td><td>' + Math.round(x[1]) + '°F</td><td>' + x[2] + '</td><td>' + (x[3] ? 'Weekend' : 'Weekday') + '</td><td>' + PROMOS[r[1]].emoji + ' ' + PROMOS[r[1]].name + '</td></tr>';
+    });
+    $('sample-table').innerHTML = html + '</tbody>';
+  })();
+
+  // ---------- step 2: encoding ----------
+  function updateEncoding(x) {
+    var z = encode(x), f2 = function (v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2); };
+    $('enc-table').innerHTML = '<thead><tr><th>Clue</th><th>Your setting</th><th>What the network sees</th><th>Why</th></tr></thead><tbody>' +
+      '<tr><td>Time of day</td><td>' + fmtHour(x[0]) + '</td><td><code>' + f2(z[0]) + '</code>, <code>' + f2(z[1]) + '</code></td><td>Two numbers place the time on a clock face</td></tr>' +
+      '<tr><td>Temperature</td><td>' + x[1] + '°F</td><td><code>' + f2(z[2]) + '</code></td><td>Scaled so 59°F is 0</td></tr>' +
+      '<tr><td>Cars in line</td><td>' + x[2] + '</td><td><code>' + f2(z[3]) + '</code></td><td>Scaled so 6 cars is 0</td></tr>' +
+      '<tr><td>Weekend</td><td>' + (x[3] ? 'Yes' : 'No') + '</td><td><code>' + z[4].toFixed(0) + '</code></td><td>1 for yes, 0 for no</td></tr></tbody>';
+  }
+
+  // ---------- network diagram ----------
+  var POS = { neg: [181, 82, 59], pos: [46, 139, 94], mid: [238, 241, 236] };
+  function mix(a, b, t) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; }
+  function actColor(v) { return v >= 0 ? mix(POS.mid, POS.pos, Math.min(1, v)) : mix(POS.mid, POS.neg, Math.min(1, -v)); }
+  function drawNet(id, f) {
+    var el = $(id); if (!el || el.offsetParent === null) return;
+    var W = 700, H = 350, xi = 150, xh = 350, xo = 520;
+    var yi = function (i) { return 45 + i * 60; }, yh = function (j) { return 25 + j * 40; }, yo = function (k) { return 75 + k * 60; };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Network diagram: 5 inputs, 8 hidden neurons, 4 promo outputs. Line thickness shows weight strength.">';
+    var i, j, k, w;
+    for (i = 0; i < NI; i++) for (j = 0; j < NH; j++) {
+      w = S.net.W1[i * NH + j];
+      s += '<line x1="' + xi + '" y1="' + yi(i) + '" x2="' + xh + '" y2="' + yh(j) + '" stroke="' + (w >= 0 ? '#2E8B5E' : '#B5523B') + '" stroke-width="' + Math.min(6, 0.4 + Math.abs(w) * 1.6).toFixed(2) + '" stroke-opacity="' + Math.min(0.85, 0.15 + Math.abs(w) * 0.25).toFixed(2) + '"/>';
+    }
+    for (j = 0; j < NH; j++) for (k = 0; k < NO; k++) {
+      w = S.net.W2[j * NO + k];
+      s += '<line x1="' + xh + '" y1="' + yh(j) + '" x2="' + xo + '" y2="' + yo(k) + '" stroke="' + (w >= 0 ? '#2E8B5E' : '#B5523B') + '" stroke-width="' + Math.min(6, 0.4 + Math.abs(w) * 1.2).toFixed(2) + '" stroke-opacity="' + Math.min(0.85, 0.15 + Math.abs(w) * 0.2).toFixed(2) + '"/>';
+    }
+    var z = encode(moment());
+    for (i = 0; i < NI; i++) {
+      s += '<text x="' + (xi - 18) + '" y="' + (yi(i) + 4) + '" text-anchor="end" class="nl">' + IN_LABELS[i] + '</text>';
+      s += '<circle cx="' + xi + '" cy="' + yi(i) + '" r="11" fill="' + actColor(z[i]) + '" stroke="#9FB5A8" stroke-width="1.5"/>';
+    }
+    for (j = 0; j < NH; j++) s += '<circle cx="' + xh + '" cy="' + yh(j) + '" r="13" fill="' + actColor(f.h[j]) + '" stroke="#9FB5A8" stroke-width="1.5"><title>Hidden neuron ' + (j + 1) + ': ' + f.h[j].toFixed(2) + '</title></circle>';
+    var best = 0; for (k = 1; k < NO; k++) if (f.p[k] > f.p[best]) best = k;
+    for (k = 0; k < NO; k++) {
+      s += '<circle cx="' + xo + '" cy="' + yo(k) + '" r="13" fill="' + (k === best ? '#2E8B5E' : '#fff') + '" stroke="#2E8B5E" stroke-width="1.5"/>';
+      s += '<text x="' + (xo + 24) + '" y="' + (yo(k) - 2) + '" class="nl' + (k === best ? ' b' : '') + '">' + PROMOS[k].emoji + ' ' + PROMOS[k].name.replace('&', '&amp;') + '</text>';
+      s += '<rect x="' + (xo + 24) + '" y="' + (yo(k) + 6) + '" width="100" height="6" rx="3" fill="#E6ECE7"/>';
+      s += '<rect x="' + (xo + 24) + '" y="' + (yo(k) + 6) + '" width="' + Math.max(2, f.p[k] * 100).toFixed(1) + '" height="6" rx="3" fill="#2E8B5E"/>';
+      s += '<text x="' + (xo + 132) + '" y="' + (yo(k) + 13) + '" class="np">' + pct(f.p[k]) + '</text>';
+    }
+    s += '<text x="' + xi + '" y="' + (H - 4) + '" text-anchor="middle" class="nh">Inputs</text><text x="' + xh + '" y="' + (H - 4) + '" text-anchor="middle" class="nh">Hidden layer</text><text x="' + xo + '" y="' + (H - 4) + '" text-anchor="middle" class="nh">Promos</text>';
+    el.innerHTML = s + '</svg>';
+  }
+
+  // ---------- loss chart ----------
+  function drawLoss() {
+    var svg = $('loss-chart'), L = S.losses, W = 560, H = 210, ml = 44, mr = 14, mt = 12, mb = 30;
+    var ymax = Math.max(1.4, L.length ? Math.ceil(L[0] * 5) / 5 : 1.4);
+    var x = function (e) { return ml + (e - 1) / (EPOCHS - 1) * (W - ml - mr); };
+    var y = function (v) { return mt + (1 - v / ymax) * (H - mt - mb); };
+    var s = '', t;
+    for (t = 0; t <= ymax + 1e-9; t += 0.4) s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(t) + '" y2="' + y(t) + '" class="grid"/><text x="' + (ml - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" class="ax">' + t.toFixed(1) + '</text>';
+    [1, 15, 30, 45, 60].forEach(function (e) { s += '<text x="' + x(e) + '" y="' + (H - 8) + '" text-anchor="middle" class="ax">' + e + '</text>'; });
+    if (L.length) {
+      var d = L.map(function (v, i) { return (i ? 'L' : 'M') + x(i + 1).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
+      s += '<path d="' + d + '" fill="none" stroke="#2E8B5E" stroke-width="2" stroke-linejoin="round"/>';
+      s += '<circle cx="' + x(L.length) + '" cy="' + y(L[L.length - 1]) + '" r="4" fill="#2E8B5E" stroke="#fff" stroke-width="2"/>';
+    } else {
+      s += '<text x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle" class="ax">Press Train to start</text>';
+    }
+    s += '<g id="hover"></g><rect x="' + ml + '" y="' + mt + '" width="' + (W - ml - mr) + '" height="' + (H - mt - mb) + '" fill="transparent" id="hit"/>';
+    svg.innerHTML = s;
+    var hit = svg.querySelector('#hit'), hov = svg.querySelector('#hover'), tip = $('tip');
+    hit.addEventListener('mousemove', function (ev) {
+      if (!L.length) return;
+      var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+      var e = Math.max(1, Math.min(L.length, Math.round((px - ml) / (W - ml - mr) * (EPOCHS - 1) + 1)));
+      hov.innerHTML = '<line x1="' + x(e) + '" x2="' + x(e) + '" y1="' + mt + '" y2="' + (H - mb) + '" stroke="#9FB5A8" stroke-dasharray="3 3"/><circle cx="' + x(e) + '" cy="' + y(L[e - 1]) + '" r="5" fill="#2E8B5E" stroke="#fff" stroke-width="2"/>';
+      tip.innerHTML = '<b>Epoch ' + e + '</b>Loss ' + L[e - 1].toFixed(3);
+      tip.hidden = false;
+      var tr = tip.getBoundingClientRect();
+      tip.style.left = Math.min(window.innerWidth - tr.width - 8, Math.max(8, ev.clientX - tr.width / 2)) + 'px';
+      tip.style.top = (ev.clientY - tr.height - 14) + 'px';
+    });
+    hit.addEventListener('mouseleave', function () { hov.innerHTML = ''; tip.hidden = true; });
+  }
+
+  // ---------- accuracy bars ----------
+  function drawBars() {
+    var rows = [['Main Street store (new data)', S.accMain], ['Campus store, same network', S.accCampusBefore], ['Campus store, after retraining', S.accCampusAfter]];
+    var html = '';
+    rows.forEach(function (r, i) {
+      if (r[1] === null) return;
+      html += '<div class="bar-row' + (i === 1 ? ' drop' : '') + '"><span class="bl">' + r[0] + '</span><div class="bt"><i style="width:' + (r[1] * 100) + '%"></i></div><b>' + pct(r[1]) + '</b></div>';
+    });
+    $('acc-bars').innerHTML = html;
+  }
+
+  // ---------- training ----------
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  function setBusy(b) { S.training = b; ['btn-train', 'btn-reset', 'btn-campus', 'btn-retrain'].forEach(function (id) { $(id).disabled = b; }); if (!b) refreshButtons(); }
+  function refreshButtons() {
+    $('btn-train').textContent = S.trained ? 'Trained ✓' : 'Train the network';
+    $('btn-train').disabled = S.trained;
+    $('btn-campus').disabled = !S.trained || S.campusOpen;
+    $('btn-retrain').disabled = !S.campusOpen || S.retrained;
+    $('drift-note').textContent = !S.trained ? 'Train the network in step 4 first, then open the campus store.'
+      : !S.campusOpen ? 'Ready. The network was trained only on Main Street data.'
+      : !S.retrained ? 'Accuracy dropped. The campus store has different patterns. Retrain with 600 campus moments.'
+      : 'Retrained. Same network, new data, accuracy restored.';
+  }
+  async function trainMain() {
+    if (S.trained || S.training) return;
+    setBusy(true); S.losses = [];
+    for (var e = 1; e <= EPOCHS; e++) {
+      S.net.epoch(DATA.train, S.shuffle);
+      var tr = S.net.evaluate(DATA.train);
+      S.losses.push(tr.loss);
+      $('st-epoch').textContent = e + ' / ' + EPOCHS;
+      $('st-train').textContent = pct(tr.acc);
+      $('st-test').textContent = pct(S.net.evaluate(DATA.test).acc);
+      drawLoss(); updateBoard();
+      await sleep(35);
+    }
+    S.trained = true; S.accMain = S.net.evaluate(DATA.test).acc;
+    setBusy(false); updateBoard(); drawBars();
+  }
+  async function retrain() {
+    setBusy(true);
+    for (var e = 1; e <= RETRAIN_EPOCHS; e++) {
+      S.net.epoch(DATA.campusTrain, S.shuffle);
+      $('drift-note').textContent = 'Retraining on campus data… epoch ' + e + ' / ' + RETRAIN_EPOCHS;
+      S.accCampusAfter = S.net.evaluate(DATA.campusTest).acc;
+      drawBars(); updateBoard();
+      await sleep(35);
+    }
+    S.retrained = true; setBusy(false); updateBoard();
+  }
+  $('btn-train').addEventListener('click', trainMain);
+  $('btn-reset').addEventListener('click', function () {
+    resetState();
+    $('st-epoch').textContent = '0 / ' + EPOCHS; $('st-train').textContent = '—'; $('st-test').textContent = '—';
+    drawLoss(); drawBars(); refreshButtons(); updateBoard();
+  });
+  $('btn-campus').addEventListener('click', function () {
+    S.campusOpen = true; S.store = 'campus';
+    S.accCampusBefore = S.net.evaluate(DATA.campusTest).acc;
+    drawBars(); refreshButtons(); updateBoard();
+  });
+  $('btn-retrain').addEventListener('click', retrain);
+
+  // ---------- steps ----------
+  var cur = 0, tabs = document.querySelectorAll('.mb-tabs button'), panels = document.querySelectorAll('.mb-panel');
+  function go(n) {
+    cur = n;
+    tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === n ? 'true' : 'false'); t.classList.toggle('on', i === n); });
+    panels.forEach(function (p, i) { p.hidden = i !== n; });
+    $('btn-prev').style.visibility = n === 0 ? 'hidden' : 'visible';
+    $('btn-next').textContent = n === panels.length - 1 ? 'Back to start' : 'Next →';
+    updateBoard();
+  }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+  $('btn-prev').addEventListener('click', function () { go(Math.max(0, cur - 1)); });
+  $('btn-next').addEventListener('click', function () { go(cur === panels.length - 1 ? 0 : cur + 1); });
+
+  ['s-hour', 's-temp', 's-cars', 's-weekend'].forEach(function (id) { $(id).addEventListener('input', updateBoard); });
+  drawLoss(); refreshButtons(); go(0);
+})();
+</script>
+</body>
+</html>
