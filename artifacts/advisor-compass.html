@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artifact 5: Advisor Compass — Emma Gao</title>
+  <meta name="description" content="A machine learning build of a recommendation from my Northwestern capstone: a model that scores financial advisors' future potential, groups them by what they engage with, and recommends content for each group.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
+  <style>
+    /* ===== Artifact 05: Advisor Compass (page-specific) ===== */
+    .ac-root {
+      --s1: #008a17;  /* Digital Growth Builders */
+      --s2: #6a4ce2;  /* Relationship Veterans */
+      --s3: #1a9fc0;  /* Product Specialists */
+      --s4: #c2417a;  /* Efficiency Seekers */
+    }
+    .ac-origin { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 1.2rem; align-items: start; }
+    .ac-origin > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .ac-origin b { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+    .ac-origin p { font-size: .95rem; }
+    .ac-ladder { list-style: none; padding: 0 !important; margin-top: .6rem !important; }
+    .ac-ladder li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: .9rem; padding: 6px 0; border-top: 1px solid var(--line); margin: 0 !important; }
+    .ac-ladder li span:first-child { font-weight: 600; color: var(--ink); }
+
+    .ac-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 20px 24px 4px; }
+    .ac-presets small { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+    .ac-presets button, .ac-topics button {
+      font: inherit; font-size: .84rem; font-weight: 600; padding: 7px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer;
+    }
+    .ac-presets button:hover, .ac-topics button:hover { color: var(--ink); border-color: #C3D2C6; }
+    .ac-presets button.on, .ac-topics button.on { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+    .ac-presets button:focus-visible, .ac-topics button:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+    .ac-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 22px; padding: 16px 24px 22px; border-bottom: 1px solid var(--line); }
+    .ac-controls .mb-slider > span { font-size: .88rem; }
+    .ac-wide { grid-column: span 2; }
+    .ac-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ac-topics button { font-size: .8rem; padding: 6px 10px; }
+    .ac-lbl { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 6px; }
+
+    .ac-main { display: grid; grid-template-columns: 1fr 1.05fr; gap: 20px; padding: 22px 24px 24px; background: linear-gradient(160deg, #F3F8F1, #E8F1EB); }
+    .ac-card { background: #15241D; color: #F1F6F2; border-radius: 16px; padding: 18px 20px; border: 6px solid #2B3A33; box-shadow: 0 10px 24px rgba(21,36,29,.22); display: flex; flex-direction: column; gap: 14px; }
+    .ac-card-head { display: flex; justify-content: space-between; font-size: .7rem; letter-spacing: .16em; font-weight: 700; color: #9CCDB1; }
+    .ac-seg { display: flex; gap: 14px; align-items: center; }
+    .ac-seg-dot { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; flex: none; background: rgba(255,255,255,.08); }
+    .ac-seg small, .ac-k { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: #9CCDB1; display: block; }
+    .ac-seg-name { font-family: "Fraunces", serif; font-size: 1.45rem; font-weight: 600; line-height: 1.15; color: #fff; }
+    .ac-seg-desc { font-size: .84rem; color: #C9D8CF; margin-top: 2px; }
+    .ac-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ac-score { background: rgba(255,255,255,.06); border-radius: 12px; padding: 10px 12px; }
+    .ac-score b { display: block; font-family: "Fraunces", serif; font-size: 1.3rem; color: #fff; font-weight: 600; margin-top: 2px; }
+    .ac-score .sub { font-size: .76rem; color: #B9C9BF; }
+    .ac-meter { height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); margin-top: 8px; overflow: hidden; }
+    .ac-meter i { display: block; height: 100%; background: #6FD19B; border-radius: 3px; transition: width .2s ease; }
+    .ac-verdict { font-size: .82rem; font-weight: 600; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.08); color: #E8D6B5; }
+    .ac-verdict.same { color: #9CE0B8; }
+    .ac-plan { border-top: 1px solid rgba(255,255,255,.12); padding-top: 12px; display: grid; gap: 8px; }
+    .ac-plan div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; font-size: .85rem; color: #E4EEE7; }
+    .ac-plan div span:first-child { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #9CCDB1; padding-top: 3px; font-weight: 600; }
+    .ac-why { border-top: 1px solid rgba(255,255,255,.12); padding-top: 10px; font-size: .8rem; color: #C9D8CF; }
+    .ac-why ul { list-style: none; padding: 0 !important; margin: 6px 0 0 !important; }
+    .ac-why li { color: #E4EEE7 !important; margin: 3px 0 0 !important; font-size: .82rem; }
+    .ac-why li b { font-weight: 600; color: #fff; }
+
+    .ac-plot { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 8px; }
+    .ac-plot-title { font-size: .9rem; font-weight: 600; margin: 0 0 2px 4px; }
+    .ac-plot-sub { font-size: .78rem; color: var(--muted); margin: 0 0 8px 4px; }
+    .ac-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 6px 4px; font-size: .78rem; color: var(--ink); }
+    .ac-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .ac-plot #scatter { display: block; width: 100%; height: auto; }
+    .ac-legend svg, .ac-table svg { flex: none; }
+    .ac-plot .ax { font: 500 10.5px Inter, sans-serif; fill: #6A7A71; }
+    .ac-plot .axt { font: 600 10.5px Inter, sans-serif; fill: #4A5D53; }
+    .ac-plot .gl { stroke: #E6ECE7; stroke-width: 1; }
+    .ac-plot .cut { stroke: #A9B8AE; stroke-width: 1; stroke-dasharray: 3 4; }
+    .ac-plot .cutl { font: 600 9.5px Inter, sans-serif; fill: #8A9A90; }
+    .ac-plot .me { fill: none; stroke: #15241D; stroke-width: 2.5; }
+    .ac-plot .mel { font: 700 11px Inter, sans-serif; fill: #15241D; }
+
+    .ac-table { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 640px; }
+    .ac-table th { text-align: left; font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+    .ac-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; vertical-align: top; }
+    .ac-table td.num, .ac-table th.num { text-align: right; }
+    .ac-table .sw { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .ac-wrap { overflow-x: auto; margin-top: .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 10px; }
+
+    .ac-sil { margin-top: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 6px; max-width: 520px; }
+    .ac-sil svg { display: block; width: 100%; height: auto; }
+    .ac-sil .ax { font: 500 11px Inter, sans-serif; fill: #6A7A71; }
+    .ac-sil .val { font: 600 10.5px Inter, sans-serif; fill: #33453C; }
+    .ac-sil .gl { stroke: #E6ECE7; }
+
+    @media (max-width: 860px) {
+      .ac-origin, .ac-main { grid-template-columns: 1fr; }
+      .ac-controls { grid-template-columns: 1fr 1fr; padding: 14px 18px 18px; }
+      .ac-wide { grid-column: 1 / -1; }
+      .ac-presets { padding: 16px 18px 2px; }
+      .ac-main { padding: 18px; }
+    }
+    @media (max-width: 520px) { .ac-controls { grid-template-columns: 1fr; } .ac-scores { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="ac-root">
+
+  <nav class="nav">
+    <div class="wrap">
+      <a href="../index.html" class="brand">Emma Gao<span>.</span></a>
+      <ul>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#value">Value</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#artifacts">Artifacts</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="art-hero">
+    <div class="wrap">
+      <a href="../index.html#artifacts" class="back">← Back to all artifacts</a>
+      <span class="eyebrow" style="display:block">Artifact 05 · Hands-on ML · Segmentation &amp; Predictive Modeling</span>
+      <h1>Advisor Compass</h1>
+      <p class="lead">In my Northwestern capstone, my team recommended a smarter way to segment financial advisors. We could only recommend it. Three years and one AI program later, I built it: a model that predicts each advisor's future potential, groups advisors by what they actually engage with, and tells marketing what to send each group.</p>
+      <div class="actions" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:1.8rem">
+        <a href="#demo" class="btn btn-primary">Try the live demo ↓</a>
+        <a href="#code" class="btn btn-ghost">See the code</a>
+      </div>
+      <div class="summary-strip">
+        <div><small>Models</small><strong>Logistic regression + k-means</strong></div>
+        <div><small>Built with</small><strong>Python (scikit-learn) &amp; JavaScript</strong></div>
+        <div><small>Data</small><strong>3,000 synthetic advisors</strong></div>
+        <div><small>Result</small><strong>Finds 80% of top advisors vs. 51% by rule</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap art-layout">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#description">Description</a></li>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#demo">Live demo</a></li>
+        <li><a href="#code">Under the hood</a></li>
+        <li><a href="#results">Results &amp; limits</a></li>
+        <li><a href="#tools">Tools &amp; technologies</a></li>
+        <li><a href="#value">Value proposition</a></li>
+        <li><a href="#unique">Unique value</a></li>
+        <li><a href="#relevance">Relevance</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section class="block" id="introduction">
+        <h2><span class="n">01</span>Introduction</h2>
+        <p>In 2023, my capstone in Northwestern's Integrated Marketing Communications program was a consulting project sponsored by Prudential and its investment arm, PGIM. Our four-person team found that the two brands were working separately to win over the same customer, third-party financial advisors. It was the old story of the blind men and the elephant: one brand felt a tree, the other felt a rope, and nobody saw the whole animal.</p>
+        <p>One of our final recommendations was <strong>model-based advisor segmentation</strong>. Instead of sorting advisors by hand, a model would score them automatically and decide which content and support each one should get. We could describe that model on a slide. We had no way to build it. This artifact is me going back and building it, with what I've learned in this program.</p>
+        <div class="ac-origin">
+          <div>
+            <b>What the capstone recommended</b>
+            <p>Segments that are <em>automatic</em> (re-scored as behavior changes) and <em>independent</em> (no manual categorizing), used to send specialized content and test new offers with high-potential advisors.</p>
+          </div>
+          <div>
+            <b>The tier ladder we proposed, by years and AUM</b>
+            <ul class="ac-ladder">
+              <li><span>Superior</span><span>20+ years, $100M+ · personalized guidance</span></li>
+              <li><span>High</span><span>16–20 years, $50–100M · private events</span></li>
+              <li><span>Moderate</span><span>6–15 years, $25–50M · portfolio help</span></li>
+              <li><span>Low</span><span>1–5 years, under $25M · client education</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="description">
+        <h2><span class="n">02</span>Description</h2>
+        <p>Advisor Compass combines two models and a playbook. It looks at an advisor's practice and behavior, then answers two separate questions:</p>
+        <div class="mb-io">
+          <div>
+            <b>How much potential? (Model 1)</b>
+            <ul>
+              <li>📈 Predicts the chance an advisor lands in the top 25% of next year's sales</li>
+              <li>🧮 Logistic regression, so every factor can be explained</li>
+              <li>🎚️ Sets the service level: Superior, High, Moderate or Low</li>
+            </ul>
+          </div>
+          <div>
+            <b>What do they need? (Model 2)</b>
+            <ul>
+              <li>🧭 Groups advisors by what they read, click and attend</li>
+              <li>🔵 K-means clustering on behavior only, not size</li>
+              <li>📬 Sets the content focus and the channel</li>
+            </ul>
+          </div>
+        </div>
+        <p>The idea is that <em>how much</em> attention an advisor gets and <em>what kind</em> of content they get are separate decisions. The capstone's ladder mixed the two. Here, the potential score sets the service level and the segment sets the content.</p>
+        <p>The data is synthetic. I generated 3,000 fictional advisors with patterns based on the kinds of things our research found, such as which advisors rely on the online portal, who wants wholesaler visits and who needs help explaining products to clients. No Prudential, PGIM or client data is used anywhere in this project.</p>
+      </section>
+
+      <section class="block" id="objective">
+        <h2><span class="n">03</span>Objective</h2>
+        <p>I wanted to close the gap between recommending AI and building it. Specifically, I set out to:</p>
+        <ul>
+          <li>Turn a strategy recommendation from my capstone into a working machine learning system</li>
+          <li>Treat the capstone's hand-made tier rule as a baseline and test whether a model does better</li>
+          <li>Use both kinds of learning from this course: supervised (predicting potential) and unsupervised (finding segments)</li>
+          <li>Pick the model a marketing team can explain to a wholesaler, not just the one with the highest score</li>
+          <li>Make the results usable: a content plan for every advisor, with the reasons behind it</li>
+        </ul>
+        <div class="callout">A rule is someone's guess about who matters, frozen in time. A model is a guess that gets checked against what actually happens, and can be checked again next month.</div>
+      </section>
+
+      <section class="block" id="process">
+        <h2><span class="n">04</span>Process</h2>
+        <div class="timeline">
+          <div class="step">
+            <span class="v">Step 1</span>
+            <h3>Go back to the capstone</h3>
+            <div class="row"><b>What</b><span>Pulled out the recommendation and the tier ladder, then wrote down what a model would need to decide: who to prioritize, and what to send them.</span></div>
+            <div class="row fix"><b>Why</b><span>Starting from a real business recommendation keeps the model tied to a decision someone would actually make.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 2</span>
+            <h3>Design the data</h3>
+            <div class="row"><b>What</b><span>Generated 3,000 advisors from five hidden groups, each with its own experience, assets, growth, portal use, events and reading mix. Then simulated next year's sales.</span></div>
+            <div class="row fix"><b>Why</b><span>Real advisor data is confidential. Hidden groups give me an answer key to check the clustering against.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 3</span>
+            <h3>Turn the capstone rule into a baseline</h3>
+            <div class="row"><b>What</b><span>Coded the ladder as a rule. When experience and assets point to different tiers, it averages them and rounds down.</span></div>
+            <div class="row fix"><b>Why</b><span>A model is only worth building if it beats the simple approach a team already uses.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 4</span>
+            <h3>Model 1: predict potential</h3>
+            <div class="row"><b>What</b><span>Trained logistic regression and gradient boosting on 70% of advisors and tested both on the other 30%.</span></div>
+            <div class="row fix"><b>Why</b><span>Gradient boosting is more flexible, but it scored slightly lower here. Logistic regression won on accuracy and on explainability.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 5</span>
+            <h3>Model 2: find the segments</h3>
+            <div class="row"><b>What</b><span>Ran k-means on behavior and needs only, tried 2 to 8 segments, and picked the number with the best silhouette score.</span></div>
+            <div class="row fix"><b>Why</b><span>Leaving size and sales out means the segments describe what advisors want, not just how big they are.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 6</span>
+            <h3>Build the playbook and the demo</h3>
+            <div class="row"><b>What</b><span>Matched each segment to a content focus and channel, matched each potential tier to the capstone's service levels, and rebuilt both models in JavaScript.</span></div>
+            <div class="row fix"><b>Why</b><span>A score nobody can act on doesn't help. The demo shows the plan and the reasons behind it.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="demo">
+        <h2><span class="n">05</span>Live demo</h2>
+        <p>Pick an example advisor or build your own. The card shows what the model and the capstone rule each decide, and the plot shows where this advisor sits among 900 of the synthetic advisors.</p>
+
+        <div class="mb-demo">
+          <div class="ac-presets" role="group" aria-label="Example advisors">
+            <small>Try</small>
+            <button type="button" data-preset="0">🚀 Fast-growing advisor</button>
+            <button type="button" data-preset="1">🤝 Senior advisor</button>
+            <button type="button" data-preset="2">🛡️ Insurance specialist</button>
+            <button type="button" data-preset="3">⚙️ Portal power user</button>
+            <button type="button" data-preset="4">🌱 New advisor</button>
+          </div>
+
+          <div class="ac-controls">
+            <label class="mb-slider"><span><b>Years of experience</b><output id="o-years"></output></span><input type="range" id="i-years" min="1" max="35" step="1"></label>
+            <label class="mb-slider"><span><b>Assets under management</b><output id="o-aum"></output></span><input type="range" id="i-aum" min="0" max="100" step="0.1"></label>
+            <label class="mb-slider"><span><b>Book growth, last 12 mo.</b><output id="o-growth"></output></span><input type="range" id="i-growth" min="-5" max="40" step="1"></label>
+            <label class="mb-slider"><span><b>Portal logins per month</b><output id="o-portal"></output></span><input type="range" id="i-portal" min="0" max="30" step="1"></label>
+            <label class="mb-slider"><span><b>Webinars per year</b><output id="o-web"></output></span><input type="range" id="i-web" min="0" max="12" step="1"></label>
+            <label class="mb-slider"><span><b>Wholesaler meetings per year</b><output id="o-whl"></output></span><input type="range" id="i-whl" min="0" max="16" step="1"></label>
+            <label class="mb-slider"><span><b>Email open rate</b><output id="o-email"></output></span><input type="range" id="i-email" min="5" max="90" step="1"></label>
+            <div class="ac-wide">
+              <span class="ac-lbl">Reads most about</span>
+              <div class="ac-topics" role="group" aria-label="Reads most about">
+                <button type="button" data-topic="0">Market trends</button>
+                <button type="button" data-topic="1">Product education</button>
+                <button type="button" data-topic="2">Growing my practice</button>
+                <button type="button" data-topic="3">Tools &amp; compliance</button>
+              </div>
+              <label class="mb-switch" style="margin-top:12px"><input type="checkbox" id="i-ins"><span class="track" aria-hidden="true"></span><span>Insurance-focused practice</span></label>
+            </div>
+          </div>
+
+          <div class="ac-main">
+            <div class="ac-card" aria-live="polite">
+              <div class="ac-card-head"><span>ADVISOR COMPASS</span><span id="c-head">Model result</span></div>
+              <div class="ac-seg">
+                <div class="ac-seg-dot" id="c-dot"></div>
+                <div>
+                  <small>Segment</small>
+                  <div class="ac-seg-name" id="c-seg"></div>
+                  <div class="ac-seg-desc" id="c-desc"></div>
+                </div>
+              </div>
+              <div class="ac-scores">
+                <div class="ac-score">
+                  <span class="ac-k">Model: potential</span>
+                  <b id="c-tier"></b>
+                  <span class="sub" id="c-prob"></span>
+                  <div class="ac-meter"><i id="c-bar"></i></div>
+                </div>
+                <div class="ac-score">
+                  <span class="ac-k">Capstone rule</span>
+                  <b id="c-rule"></b>
+                  <span class="sub">from years + AUM only</span>
+                </div>
+              </div>
+              <div class="ac-verdict" id="c-verdict"></div>
+              <div class="ac-plan">
+                <div><span>Content</span><span id="p-focus"></span></div>
+                <div><span>Channel</span><span id="p-channel"></span></div>
+                <div><span>Service</span><span id="p-service"></span></div>
+              </div>
+              <div class="ac-why"><span class="ac-k">Biggest reasons for the potential score</span><ul id="c-why"></ul></div>
+            </div>
+
+            <div class="ac-plot">
+              <p class="ac-plot-title">Where this advisor sits</p>
+              <p class="ac-plot-sub">900 synthetic advisors by experience and assets. Dashed lines are the capstone rule's cut-offs.</p>
+              <div class="ac-legend" id="legend"></div>
+              <svg id="scatter" viewBox="0 0 420 410" role="img" aria-label="Scatter plot of advisors by years of experience and assets under management, colored by segment"></svg>
+            </div>
+          </div>
+        </div>
+        <p class="mb-small">The demo runs the same trained model parameters as the Python version, so its scores match the results below. Hover over any dot to see that advisor.</p>
+      </section>
+
+      <section class="block" id="code">
+        <h2><span class="n">06</span>Under the hood</h2>
+        <p>The Python version is about 240 lines, using pandas and scikit-learn. Here are the key parts, with what each one does in plain language. <a href="../code/advisor_compass.py" target="_blank" rel="noopener">View the full code →</a></p>
+
+        <h3 class="sub">The baseline: the capstone's tier rule</h3>
+        <pre class="code"><code>def rule_tier(years, aum_m):
+    exp_t = np.select([years >= 20, years >= 16, years >= 6], [3, 2, 1], 0)
+    aum_t = np.select([aum_m >= 100, aum_m >= 50, aum_m >= 25], [3, 2, 1], 0)
+    return (exp_t + aum_t) // 2      # average the two tiers, round down</code></pre>
+
+        <h3 class="sub">Model 1: two candidates, tested on advisors they never saw</h3>
+        <pre class="code"><code>logit = LogisticRegression(max_iter=1000).fit(Xtr, train.top25)
+boost = GradientBoostingClassifier(random_state=7).fit(Xtr, train.top25)
+
+def pick_top(scores):                # same number of picks as the rule
+    return scores >= np.sort(scores)[-n_pick]</code></pre>
+
+        <h3 class="sub">Model 2: let the data choose the number of segments</h3>
+        <pre class="code"><code>for k in range(2, 9):
+    km_k = KMeans(n_clusters=k, n_init=10, random_state=7).fit(Z)
+    sil[k] = silhouette_score(Z, km_k.labels_, sample_size=2000)
+best_k = max(sil, key=sil.get)     # how cleanly separated are the groups?
+ari = adjusted_rand_score(df.persona, df.segment)   # check against the answer key</code></pre>
+
+        <h3 class="sub">Output</h3>
+        <pre class="code out"><code>Advisors: 3,000 (train 2,100, test 900)
+Capstone rule (years + AUM)    AUC 0.702 | picks 306 | hit rate 38% | found 51% of top advisors
+Logistic regression            AUC 0.900 | picks 306 | hit rate 59% | found 80% of top advisors
+Gradient boosting              AUC 0.887 | picks 306 | hit rate 57% | found 78% of top advisors
+
+True top-25% advisors the rule misses, by hidden group:
+Digital Growth Builders    78
+Efficiency Seekers         16
+Product Specialists        15
+New Starters                1
+
+Silhouette score by number of segments: {2: 0.319, 3: 0.312, 4: 0.376, 5: 0.355, 6: 0.332, 7: 0.292, 8: 0.285}
+-> Best k = 4
+Agreement with the hidden groups (adjusted Rand index): 0.79  (1.0 = perfect, 0 = random)
+
+Advisor (10 yrs, $40M, +26% growth): segment = Digital Growth Builders | model: 54% chance of top 25% (High) | rule: Moderate
+Advisor (28 yrs, $140M, +3% growth): segment = Relationship Veterans | model: 38% chance of top 25% (Moderate) | rule: Superior</code></pre>
+      </section>
+
+      <section class="block" id="results">
+        <h2><span class="n">07</span>Results &amp; limits</h2>
+        <div class="mb-results">
+          <div class="warn"><b>51%</b><span>Top advisors found by the capstone rule</span></div>
+          <div><b>80%</b><span>Top advisors found by the model, same number of picks</span></div>
+          <div><b>0.90</b><span>Model AUC on new advisors (rule: 0.70)</span></div>
+          <div><b>0.79</b><span>Match between segments and hidden groups (adjusted Rand)</span></div>
+        </div>
+        <p>Given the same number of advisors to prioritize, the model found 80% of next year's top sellers, while the rule found 51%. The rule's blind spot is clear in the table below. It puts almost every senior, high-asset advisor in its top tiers, but only 38% of them turn out to be top sellers. It puts almost none of the fast-growing, digital-first advisors there, yet about one in four of them are.</p>
+
+        <div class="ac-wrap">
+          <table class="ac-table" id="profile-table" aria-label="Segment profiles"></table>
+        </div>
+
+        <h3 class="sub" style="margin-top:1.6rem">The data said four segments, not five</h3>
+        <p>I built the data from five hidden groups, but the silhouette score was highest at four. The clustering merged brand-new advisors into the Digital Growth Builders, because the two groups behave much the same online. That's a useful reminder that clustering finds what's in the data, not what I expected. Since new advisors still need basics, I added a simple business rule on top: anyone under five years also gets an onboarding track.</p>
+        <div class="ac-sil">
+          <div class="mb-chart-title">Silhouette score by number of segments (higher = cleaner groups)</div>
+          <svg id="sil" viewBox="0 0 500 190" role="img" aria-label="Bar chart of silhouette score for 2 to 8 segments; 4 segments is highest at 0.376"></svg>
+        </div>
+
+        <p style="margin-top:1.4rem"><strong>What this prototype can't tell us,</strong> and what a real rollout would need:</p>
+        <ul>
+          <li><strong>The data is designed, not observed.</strong> I built in the assumption that growth and engagement matter for future sales, so the model beating the rule shows the pipeline works. It doesn't prove real advisors behave this way. Real sales history would settle that.</li>
+          <li><strong>A human check before outreach.</strong> Wholesalers should review who gets prioritized. A score should start a conversation, not replace one.</li>
+          <li><strong>Fair support for everyone.</strong> A Low score should change the kind of help, not remove it. Every tier still gets education and content.</li>
+          <li><strong>Compliance and privacy review</strong> for any advisor communications and for how behavior data is used.</li>
+          <li><strong>Re-scoring and monitoring.</strong> "Automatic" means re-running the models monthly and checking whether the segments still hold.</li>
+        </ul>
+      </section>
+
+      <section class="block" id="tools">
+        <h2><span class="n">08</span>Tools &amp; technologies</h2>
+        <div class="chips">
+          <div class="chip"><b>Supervised model</b>Logistic regression (vs. gradient boosting)</div>
+          <div class="chip"><b>Unsupervised model</b>K-means clustering</div>
+          <div class="chip"><b>Language</b>Python with pandas &amp; scikit-learn</div>
+          <div class="chip"><b>Evaluation</b>Train/test split, AUC, hit rate, silhouette, adjusted Rand index</div>
+          <div class="chip"><b>Demo</b>JavaScript, SVG, HTML/CSS</div>
+          <div class="chip"><b>Source project</b>Northwestern IMC capstone (2023)</div>
+          <div class="chip"><b>AI assistant</b>Claude (Anthropic)</div>
+        </div>
+      </section>
+
+      <section class="block" id="value">
+        <h2><span class="n">09</span>Value proposition</h2>
+        <p>This artifact shows that I can take a marketing strategy all the way to a working model. I can frame the business question, design the data, test a model against the rule a team already uses, choose the method stakeholders can trust, and turn the output into a content plan a marketing team can act on. It also uses both halves of machine learning from this course, supervised and unsupervised, in a single system.</p>
+      </section>
+
+      <section class="block" id="unique">
+        <h2><span class="n">10</span>Unique value</h2>
+        <p>Most segmentation projects stop at the slide. I wrote the slide three years ago, so I know what the business wanted from it, and now I can build what it described. The project also continues a thread across my portfolio. <a href="menu-board-brain.html">Menu Board Brain</a> chooses the right content for the right screen. Advisor Compass chooses the right content for the right advisor. Both come from the same question that drives my work: what should this person see next, and why?</p>
+      </section>
+
+      <section class="block" id="relevance">
+        <h2><span class="n">11</span>Relevance</h2>
+        <p>Financial services, B2B software and many other industries sell through partners, such as advisors, agents, dealers or resellers. Deciding which partners to invest in and what to send them is a constant marketing question. The skills here apply directly:</p>
+        <ul>
+          <li>Account prioritization and lead scoring with explainable models</li>
+          <li>Needs-based segmentation for content personalization and account-based marketing</li>
+          <li>Testing a model against an existing business rule before replacing it</li>
+          <li>Keeping a human in the loop for decisions that affect real relationships</li>
+        </ul>
+      </section>
+
+      <section class="block" id="references">
+        <h2><span class="n">12</span>References</h2>
+        <ul class="refs">
+          <li>Anthropic. (2026). <em>Claude</em> (Opus 5.5) [Large language model]. <a href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></li>
+          <li>Gao, E., Rosas Reynoso, J. C., Cheng, J., &amp; Wang, S. (2023, August 18). <em>Harmonizing success: Empowering Prudential and PGIM by stepping on their common ground</em> [Unpublished capstone presentation]. Medill Integrated Marketing Communications, Northwestern University.</li>
+          <li>Hubert, L., &amp; Arabie, P. (1985). Comparing partitions. <em>Journal of Classification, 2</em>(1), 193–218.</li>
+          <li>Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. <em>Journal of Machine Learning Research, 12</em>, 2825–2830. <a href="https://jmlr.org/papers/v12/pedregosa11a.html" target="_blank" rel="noopener">https://jmlr.org/papers/v12/pedregosa11a.html</a></li>
+          <li>Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. <em>Journal of Computational and Applied Mathematics, 20</em>, 53–65.</li>
+          <li>Wedel, M., &amp; Kamakura, W. A. (2000). <em>Market segmentation: Conceptual and methodological foundations</em> (2nd ed.). Springer.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Emma Gao</span>
+      <a href="../index.html">← Back to portfolio home</a>
+    </div>
+  </footer>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script id="model-data" type="application/json">{"pot": {"features": ["log_aum", "log_years", "growth", "portal", "email", "webinars", "wholesaler", "insurance", "mix_0", "mix_1", "mix_2"], "mean": [3.65419, 2.3959, 10.8281, 11.6281, 0.46714, 3.85714, 5.24333, 0.42571, 0.24594, 0.26874, 0.26113], "scale": [0.96783, 0.83426, 8.65857, 7.67527, 0.15548, 3.221, 4.34493, 0.49445, 0.15749, 0.17192, 0.15422], "coef": [2.55943, -0.24632, 1.58586, 0.49148, 0.03305, -0.05788, 0.59504, 0.61194, 0.06131, -0.06969, -0.00109], "intercept": -2.16303, "cuts": [0.07517, 0.41315, 0.70608]}, "clu": {"features": ["log_years", "log_portal", "email", "log_webinars", "log_wholesaler", "insurance", "mix_0", "mix_1", "mix_2", "mix_3"], "mean": [2.394, 2.28816, 0.46651, 1.34279, 1.57474, 0.43033, 0.24575, 0.2728, 0.25836, 0.22309], "scale": [0.83086, 0.76705, 0.1537, 0.73484, 0.75873, 0.49512, 0.1568, 0.17339, 0.15378, 0.16392], "centroids": [[-0.94439, 0.34126, 0.36329, 0.92029, -0.59918, -0.23565, -0.4682, -0.17667, 0.96981, -0.27508], [1.0455, -1.47556, -1.10794, -1.02687, 1.13217, -0.25825, 1.62354, -0.72653, -0.0382, -0.74864], [0.31327, -0.18465, -0.41291, -0.11491, 0.74029, 0.8808, -0.61166, 1.59953, -0.71469, -0.43643], [0.33406, 1.06899, 0.86374, -0.4929, -0.76762, -0.12572, -0.2582, -0.41518, -1.04045, 1.66225]], "names": ["Digital Growth Builders", "Relationship Veterans", "Product Specialists", "Efficiency Seekers"]}, "profile": [{"segment_name": "Digital Growth Builders", "advisors": 1135, "years": 5.4, "aum_m": 20.3, "growth": 18.5, "portal": 12.0, "webinars": 7.0, "wholesaler": 2.0, "insurance": 0.314, "top25": 0.239, "rule_high": 0.009, "mix_0": 0.172, "mix_1": 0.242, "mix_2": 0.407, "mix_3": 0.178}, {"segment_name": "Efficiency Seekers", "advisors": 633, "years": 15.2, "aum_m": 62.8, "growth": 6.3, "portal": 22.0, "webinars": 2.0, "wholesaler": 2.0, "insurance": 0.368, "top25": 0.256, "rule_high": 0.436, "mix_0": 0.205, "mix_1": 0.201, "mix_2": 0.098, "mix_3": 0.496}, {"segment_name": "Product Specialists", "advisors": 584, "years": 15.2, "aum_m": 26.9, "growth": 9.0, "portal": 8.0, "webinars": 3.0, "wholesaler": 8.0, "insurance": 0.866, "top25": 0.123, "rule_high": 0.207, "mix_0": 0.15, "mix_1": 0.55, "mix_2": 0.148, "mix_3": 0.152}, {"segment_name": "Relationship Veterans", "advisors": 648, "years": 26.6, "aum_m": 108.1, "growth": 3.95, "portal": 2.0, "webinars": 1.0, "wholesaler": 11.0, "insurance": 0.302, "top25": 0.378, "rule_high": 0.992, "mix_0": 0.5, "mix_1": 0.147, "mix_2": 0.252, "mix_3": 0.1}], "metrics": {"results": {"Capstone rule (years + AUM)": {"auc": 0.702, "hit_rate": 0.376, "found": 0.511}, "Logistic regression": {"auc": 0.9, "hit_rate": 0.592, "found": 0.804}, "Gradient boosting": {"auc": 0.887, "hit_rate": 0.572, "found": 0.778}}, "silhouette": {"2": 0.319, "3": 0.312, "4": 0.376, "5": 0.355, "6": 0.332, "7": 0.292, "8": 0.285}, "ari": 0.787, "n_pick": 306, "n_test": 900, "threshold_k": 591.25}, "points": [[5.8, 40.2, 0, 1], [1.4, 7.5, 0, 0], [13.7, 27.6, 2, 0], [20.2, 209.3, 1, 1], [3.8, 15.6, 0, 0], [22.9, 48.8, 2, 0], [12.6, 87.4, 3, 1], [19.4, 50.5, 2, 0], [9.6, 52.7, 3, 0], [31.0, 145.6, 1, 0], [8.3, 47.8, 0, 0], [25.1, 108.1, 1, 1], [2.3, 3.7, 0, 0], [15.3, 40.5, 2, 1], [12.2, 72.1, 0, 0], [33.2, 126.9, 1, 0], [21.9, 61.4, 2, 0], [11.4, 44.9, 0, 0], [1.4, 22.8, 0, 0], [32.4, 169.5, 1, 0], [11.0, 66.4, 0, 0], [21.9, 18.8, 2, 0], [5.1, 49.9, 0, 0], [4.2, 6.4, 0, 0], [6.0, 22.8, 2, 0], [2.2, 14.3, 0, 0], [5.7, 35.0, 0, 1], [10.3, 33.6, 0, 1], [18.3, 11.1, 2, 0], [2.9, 22.3, 0, 0], [17.8, 29.1, 2, 1], [7.2, 6.1, 2, 0], [7.7, 38.6, 2, 0], [31.9, 67.9, 1, 1], [9.9, 32.0, 3, 0], [8.0, 55.5, 3, 0], [9.8, 46.9, 0, 0], [33.5, 178.6, 1, 0], [10.2, 9.5, 0, 0], [28.6, 50.2, 1, 0], [20.3, 67.4, 1, 0], [14.4, 51.4, 3, 0], [20.6, 144.4, 3, 1], [16.5, 65.9, 3, 0], [21.5, 68.5, 3, 1], [9.7, 63.3, 0, 1], [1.1, 7.0, 0, 0], [18.1, 92.0, 1, 1], [9.7, 15.3, 0, 0], [1.6, 11.4, 0, 0], [22.9, 25.9, 2, 1], [26.1, 205.6, 1, 0], [2.8, 8.5, 0, 0], [8.6, 31.0, 0, 0], [14.6, 55.5, 2, 0], [22.3, 63.2, 1, 0], [19.3, 78.6, 2, 0], [13.1, 51.8, 3, 0], [1.3, 8.1, 0, 0], [12.4, 46.1, 0, 1], [15.2, 103.4, 3, 0], [12.6, 23.0, 2, 0], [11.7, 48.3, 0, 1], [18.9, 80.7, 3, 0], [18.8, 23.2, 3, 0], [8.9, 23.8, 0, 0], [6.9, 16.5, 0, 0], [4.2, 7.1, 0, 0], [30.2, 66.8, 1, 1], [13.2, 32.0, 3, 0], [11.4, 58.6, 3, 1], [3.6, 7.8, 0, 0], [4.2, 34.5, 0, 1], [8.7, 105.7, 3, 1], [12.4, 16.2, 2, 0], [9.8, 37.0, 0, 0], [21.5, 110.8, 1, 0], [19.2, 44.7, 3, 0], [11.3, 49.6, 0, 1], [20.8, 193.0, 2, 1], [31.1, 104.0, 1, 1], [30.9, 135.7, 1, 1], [33.8, 131.5, 1, 0], [6.3, 21.1, 0, 0], [11.7, 70.0, 0, 1], [4.2, 13.7, 0, 0], [2.5, 13.7, 0, 0], [19.6, 49.2, 3, 0], [10.6, 81.0, 3, 0], [18.0, 38.0, 3, 0], [2.3, 7.0, 0, 0], [4.3, 7.7, 0, 0], [8.1, 26.1, 3, 0], [2.2, 7.1, 0, 0], [19.6, 61.5, 3, 0], [18.8, 25.2, 1, 0], [15.7, 100.4, 3, 0], [14.2, 95.2, 3, 1], [13.5, 73.2, 3, 0], [32.9, 165.2, 1, 1], [20.7, 23.6, 2, 0], [20.9, 45.4, 2, 0], [15.1, 20.3, 2, 0], [32.1, 347.0, 1, 1], [19.2, 82.6, 3, 0], [7.5, 38.4, 0, 0], [26.6, 90.3, 1, 0], [2.6, 12.0, 0, 0], [30.0, 111.3, 1, 1], [13.3, 27.3, 0, 0], [3.9, 8.7, 0, 0], [23.4, 132.8, 1, 0], [21.9, 63.4, 1, 0], [33.2, 113.4, 1, 0], [7.6, 42.9, 2, 1], [7.1, 9.6, 0, 0], [16.0, 46.8, 2, 0], [22.0, 103.2, 1, 0], [6.9, 40.7, 0, 1], [15.9, 37.9, 3, 0], [11.3, 61.4, 3, 0], [5.2, 35.3, 0, 0], [1.6, 7.2, 0, 0], [19.2, 118.8, 3, 0], [18.2, 82.8, 3, 1], [6.6, 22.4, 2, 0], [15.9, 26.9, 2, 0], [17.0, 87.6, 3, 0], [3.5, 18.1, 0, 0], [22.0, 25.6, 2, 0], [10.6, 108.1, 3, 0], [12.2, 112.8, 3, 1], [21.8, 104.7, 1, 1], [21.2, 57.7, 3, 0], [4.1, 19.1, 0, 0], [8.2, 57.4, 3, 0], [3.2, 23.1, 0, 0], [7.9, 48.0, 0, 1], [10.1, 128.9, 3, 0], [1.8, 12.7, 0, 0], [4.0, 2.2, 0, 0], [13.7, 14.8, 2, 0], [2.2, 4.6, 2, 0], [27.1, 227.6, 1, 1], [21.0, 77.3, 1, 0], [8.4, 20.6, 0, 0], [4.4, 12.9, 2, 1], [13.8, 42.4, 2, 1], [8.4, 28.2, 0, 0], [3.3, 2.8, 0, 0], [4.2, 11.7, 0, 0], [6.4, 49.1, 0, 0], [3.4, 6.2, 0, 0], [31.1, 137.5, 1, 0], [10.6, 52.3, 3, 0], [25.3, 304.4, 1, 1], [4.2, 10.5, 0, 0], [9.0, 34.9, 3, 0], [9.6, 76.3, 0, 0], [2.3, 4.7, 0, 0], [22.7, 112.0, 1, 1], [1.8, 7.9, 0, 0], [26.1, 70.7, 1, 0], [19.8, 53.8, 2, 1], [27.7, 113.9, 1, 0], [21.7, 27.6, 2, 0], [7.2, 38.9, 0, 0], [20.9, 17.3, 2, 0], [21.8, 123.8, 1, 1], [1.6, 9.3, 0, 0], [3.2, 19.2, 0, 0], [17.4, 31.9, 2, 0], [21.8, 66.4, 3, 0], [18.6, 84.9, 1, 0], [21.1, 81.9, 3, 0], [5.7, 34.6, 0, 1], [11.5, 69.0, 3, 0], [4.4, 6.3, 0, 0], [11.4, 28.6, 0, 0], [1.4, 8.3, 0, 0], [2.2, 8.9, 0, 0], [2.7, 9.4, 0, 0], [1.2, 9.5, 0, 0], [5.7, 39.7, 0, 0], [3.8, 16.4, 0, 0], [10.6, 21.3, 0, 0], [15.3, 95.6, 3, 0], [19.7, 76.6, 1, 1], [6.0, 32.7, 0, 0], [18.9, 17.5, 2, 0], [27.9, 90.8, 1, 0], [2.3, 14.3, 0, 0], [9.4, 53.8, 0, 0], [1.7, 14.4, 0, 0], [4.1, 10.9, 0, 0], [13.5, 83.4, 0, 1], [3.3, 7.7, 0, 0], [5.8, 28.2, 0, 0], [6.6, 17.9, 0, 0], [16.3, 22.4, 2, 1], [8.7, 68.0, 3, 0], [7.8, 27.6, 0, 0], [8.7, 36.8, 2, 1], [14.6, 15.3, 2, 0], [19.2, 27.1, 3, 0], [10.5, 66.3, 0, 1], [20.6, 97.0, 3, 0], [19.7, 103.4, 3, 0], [6.9, 26.7, 0, 0], [13.2, 104.7, 3, 1], [3.4, 8.1, 0, 0], [17.8, 113.3, 3, 0], [5.2, 24.4, 0, 0], [11.9, 26.6, 0, 0], [11.6, 68.8, 0, 1], [16.4, 63.9, 2, 0], [12.1, 36.3, 0, 0], [14.0, 35.0, 0, 1], [17.0, 72.6, 3, 0], [9.3, 72.2, 3, 1], [22.9, 37.6, 2, 0], [29.0, 115.4, 1, 1], [23.3, 88.1, 1, 1], [2.9, 24.2, 0, 0], [3.3, 9.5, 0, 0], [6.6, 26.2, 2, 0], [23.2, 39.1, 2, 0], [15.2, 22.6, 2, 0], [32.9, 65.6, 1, 0], [4.4, 9.2, 0, 0], [7.9, 31.7, 2, 0], [13.3, 60.7, 0, 0], [5.2, 20.9, 0, 0], [23.9, 44.9, 2, 0], [11.8, 58.2, 0, 1], [10.7, 39.5, 0, 0], [2.4, 4.2, 0, 0], [17.8, 16.8, 2, 0], [13.3, 43.1, 0, 1], [7.2, 43.8, 0, 1], [34.1, 134.0, 1, 1], [13.0, 44.0, 3, 0], [3.2, 26.7, 0, 0], [12.0, 32.5, 0, 1], [1.6, 7.5, 0, 0], [15.1, 28.7, 2, 1], [10.7, 43.3, 3, 0], [2.1, 9.9, 0, 0], [23.5, 72.7, 1, 0], [13.9, 65.7, 0, 1], [26.4, 115.0, 1, 0], [10.5, 126.7, 3, 1], [18.1, 43.7, 2, 0], [16.3, 35.7, 2, 1], [20.3, 73.8, 3, 1], [9.8, 85.7, 3, 0], [27.1, 95.0, 1, 0], [15.4, 25.2, 2, 0], [2.3, 9.9, 0, 0], [14.5, 45.0, 2, 0], [8.5, 27.8, 2, 1], [9.4, 93.2, 3, 1], [6.9, 61.2, 0, 1], [6.5, 43.7, 0, 0], [21.1, 87.1, 3, 0], [8.1, 26.4, 0, 0], [1.8, 14.0, 0, 0], [18.6, 150.7, 1, 1], [14.4, 29.1, 2, 0], [21.1, 52.8, 3, 0], [32.3, 125.5, 1, 1], [24.0, 64.1, 1, 1], [9.8, 43.4, 3, 0], [17.2, 86.0, 3, 0], [15.1, 80.6, 3, 0], [1.3, 12.0, 0, 0], [4.2, 11.5, 0, 0], [20.5, 141.4, 1, 0], [9.9, 62.0, 2, 0], [8.2, 49.6, 2, 0], [13.3, 23.0, 0, 0], [24.1, 39.9, 2, 0], [12.7, 30.9, 0, 0], [13.2, 24.0, 2, 1], [3.8, 9.2, 0, 0], [15.7, 94.3, 3, 0], [28.8, 105.2, 1, 0], [14.0, 237.0, 3, 1], [23.4, 64.5, 1, 0], [14.3, 33.6, 2, 0], [17.4, 82.4, 3, 1], [21.3, 75.1, 3, 0], [22.0, 75.4, 1, 0], [30.3, 86.9, 1, 0], [30.6, 135.2, 1, 0], [13.0, 51.6, 0, 1], [11.1, 71.4, 0, 1], [12.0, 11.7, 2, 0], [26.8, 216.0, 1, 1], [6.8, 24.7, 0, 0], [33.0, 469.9, 1, 0], [1.6, 8.0, 0, 0], [8.1, 32.5, 0, 1], [33.8, 159.1, 1, 0], [21.0, 104.6, 1, 0], [13.7, 69.5, 3, 0], [18.7, 80.2, 3, 0], [4.3, 12.8, 0, 0], [13.6, 22.3, 3, 0], [5.5, 25.4, 0, 0], [17.9, 55.8, 3, 0], [19.7, 185.2, 1, 1], [14.3, 50.0, 3, 0], [29.4, 90.2, 1, 0], [32.9, 233.2, 1, 1], [10.2, 26.0, 0, 0], [13.8, 53.6, 3, 0], [12.1, 42.1, 0, 1], [10.7, 22.5, 0, 0], [9.4, 38.2, 0, 0], [10.3, 16.9, 0, 0], [10.1, 27.4, 2, 0], [5.4, 20.9, 0, 1], [5.2, 72.1, 0, 1], [22.4, 62.5, 2, 0], [24.3, 16.5, 2, 0], [23.9, 138.1, 1, 1], [8.5, 53.7, 2, 0], [1.4, 6.4, 0, 0], [12.9, 39.3, 0, 1], [5.1, 21.4, 0, 0], [19.3, 50.1, 3, 0], [23.2, 72.3, 2, 0], [8.6, 50.0, 0, 1], [12.2, 62.2, 3, 0], [12.5, 21.0, 2, 0], [8.7, 76.1, 3, 0], [13.4, 46.3, 3, 0], [11.9, 59.8, 0, 0], [29.9, 87.9, 1, 0], [10.3, 32.1, 0, 0], [14.8, 91.8, 3, 0], [23.9, 47.0, 2, 0], [10.1, 23.2, 0, 0], [12.6, 17.1, 2, 0], [5.8, 31.7, 0, 1], [20.9, 61.7, 1, 0], [13.0, 40.5, 0, 1], [33.4, 96.5, 1, 0], [3.6, 17.3, 0, 0], [16.1, 38.4, 2, 0], [17.6, 101.9, 3, 1], [20.3, 65.8, 1, 0], [14.5, 90.1, 3, 0], [17.2, 35.6, 2, 0], [1.6, 8.5, 0, 0], [31.3, 87.2, 1, 0], [9.6, 48.8, 3, 0], [20.2, 38.1, 2, 0], [6.6, 25.9, 0, 0], [9.5, 81.6, 3, 0], [3.0, 11.2, 0, 0], [19.3, 69.2, 3, 0], [22.9, 122.5, 1, 0], [9.6, 32.5, 0, 0], [13.5, 41.7, 0, 0], [19.4, 29.5, 2, 0], [1.4, 9.0, 0, 0], [17.9, 94.2, 3, 0], [4.0, 6.6, 0, 0], [23.7, 135.7, 1, 0], [15.8, 38.8, 3, 0], [13.9, 81.6, 2, 0], [12.3, 46.6, 3, 0], [18.3, 102.9, 1, 0], [1.5, 13.2, 0, 0], [7.1, 86.0, 0, 1], [21.9, 94.5, 1, 1], [22.3, 109.9, 1, 0], [21.6, 72.8, 1, 0], [2.7, 4.9, 0, 0], [3.6, 4.4, 0, 0], [12.3, 29.7, 3, 0], [23.2, 223.3, 1, 0], [11.2, 83.9, 3, 0], [9.7, 52.9, 3, 0], [31.2, 147.8, 1, 1], [3.2, 10.9, 0, 0], [12.1, 54.0, 2, 0], [10.4, 35.1, 2, 0], [8.7, 58.2, 0, 1], [18.5, 27.1, 2, 0], [2.5, 8.3, 0, 0], [9.8, 43.4, 0, 1], [9.4, 63.2, 0, 1], [2.1, 6.6, 0, 0], [8.9, 48.1, 0, 1], [6.8, 43.8, 0, 1], [21.5, 31.8, 2, 0], [5.3, 39.8, 0, 1], [31.7, 258.5, 1, 1], [15.5, 35.7, 2, 0], [21.1, 147.8, 1, 1], [16.4, 33.1, 2, 0], [2.6, 7.5, 0, 0], [13.0, 37.0, 2, 1], [9.0, 36.6, 2, 0], [27.4, 97.6, 1, 1], [8.4, 22.2, 0, 0], [12.0, 56.6, 3, 0], [3.2, 11.6, 0, 0], [10.9, 81.1, 0, 1], [8.1, 79.2, 3, 1], [1.3, 10.7, 0, 0], [20.5, 142.9, 3, 1], [10.7, 69.7, 0, 1], [8.3, 16.1, 0, 0], [12.4, 24.1, 2, 0], [33.8, 267.6, 1, 0], [30.6, 106.0, 1, 0], [18.1, 60.2, 3, 0], [20.7, 45.7, 2, 1], [10.7, 71.5, 3, 0], [5.6, 19.4, 0, 0], [26.7, 56.6, 1, 0], [7.4, 22.5, 2, 0], [22.3, 69.7, 1, 0], [8.5, 46.3, 0, 1], [17.7, 34.1, 2, 1], [18.7, 23.4, 2, 0], [11.4, 49.1, 2, 1], [12.7, 23.7, 2, 0], [11.8, 55.3, 3, 0], [10.9, 72.4, 3, 1], [19.6, 38.0, 2, 0], [14.2, 35.3, 2, 0], [14.0, 32.8, 0, 1], [18.4, 40.3, 2, 0], [1.3, 7.4, 0, 0], [18.5, 74.3, 3, 0], [9.0, 43.1, 2, 0], [11.8, 48.3, 2, 0], [19.7, 97.7, 3, 1], [23.1, 40.0, 2, 1], [20.8, 83.5, 3, 0], [24.9, 33.8, 2, 0], [18.6, 59.4, 3, 0], [30.9, 169.3, 1, 1], [1.8, 4.9, 0, 0], [32.7, 81.7, 1, 0], [13.9, 36.3, 0, 1], [32.0, 113.9, 1, 0], [17.7, 112.1, 3, 1], [7.1, 33.3, 0, 1], [18.2, 125.6, 3, 1], [2.8, 8.0, 0, 0], [22.1, 77.7, 1, 0], [8.9, 44.8, 0, 0], [9.1, 136.6, 3, 0], [7.8, 27.5, 0, 1], [33.4, 85.1, 1, 0], [10.1, 50.7, 0, 1], [25.3, 90.9, 1, 1], [30.4, 248.0, 1, 1], [6.8, 32.0, 0, 0], [10.1, 20.1, 2, 0], [10.3, 56.6, 0, 1], [4.5, 9.2, 0, 0], [14.8, 23.2, 2, 0], [9.4, 19.0, 2, 0], [26.8, 83.0, 1, 0], [10.9, 44.8, 3, 0], [1.3, 10.5, 0, 0], [12.4, 73.9, 2, 0], [1.2, 5.4, 0, 0], [12.8, 17.6, 0, 0], [2.5, 12.4, 0, 0], [26.3, 80.0, 1, 1], [2.1, 15.2, 0, 0], [32.6, 110.4, 1, 1], [12.7, 58.6, 0, 1], [10.5, 28.1, 0, 0], [3.1, 10.4, 0, 1], [10.1, 73.9, 3, 1], [5.8, 25.8, 0, 0], [8.9, 44.7, 0, 1], [34.4, 147.0, 1, 1], [24.2, 123.1, 1, 0], [12.1, 65.7, 0, 0], [18.6, 83.5, 2, 0], [3.2, 4.6, 0, 0], [2.2, 10.5, 0, 0], [9.2, 31.8, 3, 0], [19.2, 69.0, 1, 1], [21.7, 11.7, 2, 0], [13.9, 28.8, 0, 0], [2.3, 7.1, 0, 0], [26.3, 100.2, 1, 0], [6.3, 9.2, 2, 0], [17.7, 26.3, 2, 0], [1.8, 3.3, 0, 0], [1.1, 4.8, 0, 0], [20.4, 89.0, 1, 1], [12.4, 82.2, 3, 0], [27.6, 216.8, 1, 0], [3.6, 11.3, 0, 0], [13.7, 61.8, 2, 1], [18.1, 36.0, 3, 0], [21.8, 165.3, 1, 1], [21.3, 113.6, 3, 0], [18.5, 85.3, 3, 1], [11.4, 67.3, 0, 0], [2.0, 11.7, 0, 0], [31.3, 92.5, 1, 0], [9.2, 50.7, 3, 0], [17.4, 32.5, 3, 0], [11.1, 55.5, 0, 1], [14.0, 93.5, 0, 1], [8.8, 104.5, 0, 1], [7.7, 96.7, 0, 0], [9.6, 14.6, 0, 0], [3.1, 6.6, 0, 0], [32.3, 216.7, 1, 1], [11.8, 28.6, 0, 1], [13.0, 17.5, 2, 0], [21.8, 39.2, 2, 0], [1.1, 3.7, 0, 0], [10.4, 15.9, 2, 0], [19.0, 49.1, 3, 0], [16.1, 38.3, 2, 0], [4.3, 7.0, 0, 0], [24.2, 56.5, 1, 0], [19.0, 16.8, 2, 0], [3.9, 9.3, 0, 0], [6.6, 12.5, 0, 0], [3.6, 16.0, 0, 0], [7.2, 34.7, 2, 0], [10.3, 67.7, 3, 0], [26.8, 70.2, 1, 0], [19.5, 64.3, 3, 0], [26.2, 156.1, 1, 1], [21.7, 24.0, 2, 0], [19.5, 46.7, 3, 0], [6.3, 40.5, 2, 0], [17.3, 27.0, 2, 0], [4.3, 12.3, 0, 0], [12.8, 43.6, 0, 1], [3.3, 5.3, 0, 0], [11.2, 48.1, 0, 0], [2.3, 12.6, 0, 0], [4.2, 13.9, 0, 0], [10.3, 59.2, 3, 0], [8.8, 18.9, 0, 0], [13.7, 42.0, 0, 1], [28.3, 365.5, 1, 1], [14.0, 43.1, 2, 0], [8.4, 29.4, 3, 0], [8.0, 44.9, 3, 0], [9.1, 276.8, 3, 1], [21.8, 95.1, 3, 1], [9.5, 47.5, 3, 0], [20.9, 210.6, 1, 1], [3.9, 8.6, 0, 0], [2.6, 4.2, 0, 0], [10.9, 16.0, 0, 0], [10.5, 42.4, 2, 1], [7.9, 27.7, 0, 0], [6.6, 80.7, 2, 0], [12.4, 24.8, 0, 0], [21.4, 59.7, 1, 0], [29.3, 63.1, 1, 0], [13.1, 30.3, 3, 0], [13.6, 48.2, 3, 0], [17.0, 76.4, 3, 0], [14.0, 27.3, 2, 1], [24.9, 70.3, 2, 0], [13.2, 62.3, 3, 1], [10.2, 21.0, 0, 0], [20.5, 102.2, 3, 0], [8.8, 18.7, 2, 0], [10.3, 22.3, 2, 0], [11.5, 69.4, 0, 1], [32.4, 155.8, 1, 0], [15.5, 16.5, 2, 0], [34.0, 172.1, 1, 1], [34.4, 42.1, 1, 0], [30.9, 110.3, 1, 0], [4.2, 6.3, 0, 0], [13.6, 120.7, 3, 0], [3.8, 17.5, 0, 0], [15.0, 46.8, 2, 0], [12.6, 60.5, 0, 0], [5.8, 22.8, 0, 0], [2.2, 6.4, 0, 0], [6.5, 56.7, 0, 1], [2.0, 4.6, 0, 0], [19.9, 74.6, 2, 1], [27.1, 167.9, 1, 0], [6.8, 23.8, 2, 0], [10.2, 56.3, 0, 1], [13.5, 24.9, 0, 0], [17.1, 53.8, 3, 0], [7.4, 24.7, 2, 0], [1.9, 7.6, 0, 0], [8.1, 34.3, 0, 0], [20.0, 47.3, 2, 0], [2.0, 7.2, 0, 0], [22.7, 34.9, 1, 0], [9.5, 43.9, 0, 0], [1.4, 5.9, 0, 0], [3.5, 10.9, 0, 0], [14.4, 82.2, 3, 0], [9.9, 63.4, 3, 0], [4.2, 6.6, 0, 0], [13.8, 46.4, 3, 0], [24.0, 199.8, 1, 1], [8.8, 59.2, 3, 0], [32.0, 162.8, 1, 0], [8.2, 50.8, 0, 0], [27.7, 82.2, 1, 0], [11.8, 17.1, 0, 0], [18.4, 119.9, 1, 0], [9.2, 12.3, 2, 0], [19.1, 16.2, 2, 0], [7.5, 60.5, 0, 1], [12.7, 33.9, 2, 0], [30.6, 79.5, 1, 0], [8.4, 46.5, 0, 0], [34.1, 144.5, 1, 0], [23.5, 35.3, 2, 0], [3.0, 12.2, 0, 0], [16.5, 26.8, 3, 0], [23.2, 58.0, 2, 1], [18.6, 101.1, 3, 0], [3.5, 12.9, 0, 0], [33.0, 85.8, 1, 1], [22.3, 62.1, 1, 0], [3.3, 4.2, 0, 0], [21.3, 113.2, 1, 0], [1.4, 2.7, 0, 0], [34.0, 44.4, 1, 0], [9.6, 87.3, 0, 1], [10.6, 75.7, 2, 0], [10.6, 39.0, 0, 0], [19.5, 11.8, 2, 0], [20.6, 102.1, 3, 0], [16.8, 40.8, 0, 1], [24.7, 136.0, 1, 1], [21.7, 176.8, 1, 0], [14.1, 45.3, 3, 0], [23.8, 139.9, 1, 1], [1.7, 14.3, 0, 0], [13.4, 60.6, 0, 1], [8.3, 17.1, 0, 0], [20.1, 46.6, 1, 0], [1.7, 5.0, 0, 0], [18.3, 58.1, 1, 0], [3.6, 4.9, 0, 0], [7.7, 17.2, 2, 0], [3.5, 9.7, 0, 0], [18.8, 40.6, 2, 1], [4.4, 8.3, 0, 0], [26.6, 95.3, 1, 0], [11.4, 40.4, 3, 0], [4.0, 18.1, 0, 0], [27.0, 122.5, 1, 0], [5.4, 28.2, 0, 0], [20.8, 191.0, 1, 1], [28.2, 108.3, 1, 0], [22.8, 61.3, 1, 0], [4.1, 13.8, 0, 0], [12.7, 25.3, 2, 0], [32.8, 102.1, 1, 1], [2.7, 3.0, 0, 0], [11.3, 47.2, 3, 0], [32.5, 84.8, 1, 0], [15.7, 26.4, 2, 0], [6.7, 15.9, 0, 0], [3.0, 5.0, 0, 0], [34.4, 69.9, 1, 0], [6.9, 24.3, 0, 1], [24.2, 93.6, 1, 0], [17.4, 70.4, 3, 0], [17.4, 86.9, 3, 0], [21.6, 127.2, 1, 0], [22.0, 42.0, 2, 0], [9.9, 73.4, 3, 0], [13.5, 43.4, 3, 0], [9.4, 26.5, 3, 1], [10.6, 60.9, 0, 1], [4.3, 10.4, 0, 0], [3.1, 5.4, 0, 0], [19.7, 98.3, 1, 1], [6.3, 22.0, 2, 0], [12.7, 10.9, 2, 0], [24.3, 155.0, 1, 1], [28.1, 81.0, 1, 0], [21.4, 26.5, 2, 0], [23.9, 17.5, 2, 0], [4.4, 7.3, 0, 0], [3.1, 8.6, 0, 0], [20.0, 57.9, 3, 0], [34.7, 97.4, 1, 0], [22.1, 95.4, 1, 0], [1.2, 5.5, 0, 0], [4.1, 12.1, 0, 0], [10.0, 13.0, 0, 0], [12.2, 31.0, 0, 0], [21.3, 85.6, 1, 0], [9.7, 32.0, 0, 0], [19.1, 35.1, 3, 0], [17.9, 80.6, 3, 0], [13.9, 62.2, 3, 0], [2.6, 8.5, 0, 0], [21.2, 154.9, 1, 0], [22.5, 73.8, 2, 0], [2.1, 16.5, 0, 0], [12.1, 30.6, 0, 1], [18.8, 11.9, 2, 0], [2.6, 7.4, 0, 0], [12.6, 63.8, 3, 0], [14.5, 21.9, 2, 0], [31.7, 103.1, 1, 0], [16.5, 26.3, 2, 0], [1.6, 10.5, 0, 0], [12.8, 35.2, 0, 1], [6.4, 45.8, 0, 1], [6.9, 60.1, 0, 1], [24.7, 20.4, 2, 0], [1.2, 10.2, 0, 0], [8.8, 35.8, 0, 1], [21.2, 51.9, 1, 0], [2.8, 8.5, 0, 0], [16.1, 123.9, 3, 0], [4.1, 11.7, 0, 0], [2.2, 9.1, 0, 0], [13.6, 45.4, 0, 1], [20.5, 42.4, 3, 0], [20.7, 31.8, 2, 0], [9.4, 18.7, 2, 0], [21.3, 29.2, 2, 0], [32.0, 157.2, 1, 1], [12.9, 34.4, 3, 0], [23.6, 94.5, 1, 0], [13.8, 21.6, 2, 0], [9.0, 96.8, 0, 0], [3.2, 12.3, 0, 0], [20.7, 198.9, 1, 0], [5.3, 52.7, 0, 1], [7.4, 51.6, 0, 0], [16.7, 32.9, 3, 0], [23.2, 134.0, 1, 1], [13.3, 40.5, 2, 0], [13.7, 29.3, 0, 0], [33.3, 245.7, 1, 1], [6.4, 58.4, 0, 0], [2.3, 8.7, 0, 0], [28.8, 76.3, 1, 1], [2.1, 3.3, 0, 0], [3.4, 12.5, 0, 0], [17.4, 25.4, 2, 0], [17.1, 64.4, 3, 1], [13.8, 92.6, 0, 1], [18.8, 65.3, 3, 0], [31.4, 116.1, 1, 0], [14.1, 13.6, 2, 0], [13.6, 60.7, 3, 1], [29.0, 245.4, 1, 0], [3.1, 20.0, 0, 0], [21.3, 191.7, 1, 1], [34.2, 117.9, 1, 1], [26.9, 146.8, 1, 0], [3.9, 7.1, 0, 0], [2.1, 15.8, 0, 0], [25.2, 73.4, 1, 1], [21.8, 112.0, 1, 0], [13.9, 23.9, 2, 0], [13.9, 45.5, 3, 0], [3.3, 6.0, 0, 0], [13.2, 24.2, 3, 1], [34.1, 165.8, 1, 1], [12.9, 56.8, 2, 1], [12.2, 18.0, 2, 0], [15.3, 44.0, 3, 0], [3.2, 8.9, 0, 0], [6.6, 24.0, 2, 0], [16.5, 54.6, 2, 0], [11.9, 29.6, 0, 0], [16.3, 19.0, 2, 0], [2.1, 13.2, 0, 0], [21.9, 33.9, 3, 0], [31.5, 109.1, 1, 0], [7.0, 32.0, 0, 0], [7.5, 81.3, 0, 1], [10.4, 31.4, 0, 1], [14.3, 110.4, 3, 1], [32.2, 114.9, 1, 0], [30.0, 61.0, 1, 0], [3.2, 11.7, 0, 0], [16.9, 25.3, 2, 1], [6.6, 22.7, 2, 0], [34.6, 45.7, 1, 0], [12.2, 41.4, 3, 0], [10.4, 30.2, 0, 1], [21.9, 122.0, 1, 1], [2.1, 8.4, 0, 0], [12.3, 54.4, 3, 0], [9.4, 58.1, 0, 1], [3.6, 6.5, 0, 0], [5.7, 50.8, 0, 1], [13.2, 54.9, 0, 0], [3.3, 8.5, 0, 0], [3.1, 10.5, 0, 0], [34.3, 135.4, 1, 1], [5.0, 23.1, 0, 0], [4.1, 8.5, 0, 0], [2.2, 12.1, 0, 0], [12.4, 82.2, 0, 0], [17.1, 48.0, 3, 0], [34.5, 179.1, 1, 1], [12.5, 25.9, 3, 0], [4.2, 9.8, 0, 0], [6.8, 26.0, 2, 1], [21.2, 106.4, 1, 0], [8.9, 18.9, 2, 0], [1.5, 4.6, 0, 0], [13.2, 69.3, 3, 0], [30.4, 133.5, 1, 1], [4.2, 11.9, 0, 0], [31.5, 111.4, 1, 0], [19.3, 111.2, 3, 0], [17.8, 83.8, 3, 0], [18.7, 78.8, 3, 1], [4.4, 16.7, 0, 0], [9.9, 29.0, 2, 0], [19.3, 113.5, 3, 0], [19.9, 260.9, 1, 1], [16.8, 68.3, 3, 1], [32.5, 135.6, 1, 1], [10.1, 73.6, 3, 0], [4.0, 9.5, 0, 0], [3.9, 8.1, 0, 0], [22.6, 25.1, 2, 0], [15.1, 42.2, 2, 0], [17.0, 99.8, 3, 1], [32.9, 54.5, 1, 0], [13.0, 107.4, 3, 1], [19.2, 68.2, 1, 0], [25.3, 57.6, 1, 1], [9.7, 26.5, 2, 0], [1.1, 5.4, 0, 0], [21.3, 126.2, 1, 0], [10.0, 46.2, 0, 0], [4.3, 5.6, 0, 0], [11.2, 59.5, 3, 0], [21.8, 102.2, 1, 0], [17.4, 49.8, 3, 0], [21.9, 73.5, 3, 0], [12.6, 66.4, 0, 0], [7.1, 29.5, 0, 0], [8.9, 42.0, 3, 0], [32.4, 98.6, 1, 0], [1.2, 4.1, 0, 0], [4.2, 15.9, 0, 0], [1.8, 4.0, 0, 0], [9.7, 41.2, 0, 1], [15.2, 21.7, 2, 0], [2.8, 6.8, 0, 0], [10.9, 82.1, 3, 0], [4.3, 4.9, 0, 0], [14.4, 35.2, 3, 0], [8.8, 41.2, 0, 1], [10.8, 10.7, 2, 0], [17.7, 63.3, 2, 0], [13.9, 40.5, 0, 0], [8.1, 74.0, 0, 1], [10.5, 80.2, 0, 1], [24.2, 32.0, 2, 0], [7.6, 27.3, 2, 0], [11.1, 56.4, 0, 0], [9.8, 66.6, 0, 1], [1.3, 5.5, 0, 0], [3.0, 7.5, 0, 0], [14.1, 16.5, 2, 0], [4.5, 5.9, 0, 0], [19.3, 104.7, 3, 0], [8.7, 34.6, 0, 1], [31.8, 165.1, 1, 1], [29.4, 90.4, 1, 0], [33.3, 121.2, 1, 0], [13.2, 39.0, 0, 1], [10.4, 67.3, 3, 0], [8.7, 48.4, 3, 0], [33.9, 115.9, 1, 1], [6.4, 26.1, 2, 0], [8.7, 33.7, 2, 0], [4.2, 16.0, 0, 0], [7.5, 29.8, 0, 0], [2.0, 2.9, 0, 0], [13.4, 58.9, 3, 0]]}</script>
+<script>
+(function () {
+  'use strict';
+  var M = JSON.parse(document.getElementById('model-data').textContent);
+  var TIERS = ['Low', 'Moderate', 'High', 'Superior'];
+  var TOPICS = ['Market trends', 'Product education', 'Growing my practice', 'Tools & compliance'];
+  var SERVICE = {
+    Superior: 'Personalized guidance: a named wholesaler and 1:1 planning',
+    High: 'Private conferences and events, plus early access to new offers',
+    Moderate: 'Portfolio construction help and digital planning tools',
+    Low: 'Client management education: webinars and how-to guides'
+  };
+  var SEG = {
+    'Digital Growth Builders': { color: 'var(--s1)', hex: '#008a17', shape: 'circle',
+      desc: 'Fast-growing, digital-first advisors building their book',
+      focus: 'Growing the practice: client acquisition playbooks and shareable posts',
+      channel: 'Advisor portal and a webinar series' },
+    'Relationship Veterans': { color: 'var(--s2)', hex: '#6a4ce2', shape: 'square',
+      desc: 'Senior advisors with large books who value relationships over tools',
+      focus: 'Market outlook and planning for multi-generational clients',
+      channel: 'Wholesaler visits and a quarterly market newsletter' },
+    'Product Specialists': { color: 'var(--s3)', hex: '#1a9fc0', shape: 'triangle',
+      desc: 'Mostly insurance-focused advisors who explain complex products',
+      focus: 'Client-ready explainers: illustrations, guarantees, income riders',
+      channel: 'Wholesaler case-design help and a portal explainer library' },
+    'Efficiency Seekers': { color: 'var(--s4)', hex: '#c2417a', shape: 'diamond',
+      desc: 'Established practices that live in the portal and want fewer clicks',
+      focus: 'Ease of doing business: e-forms, shortcuts and compliance updates',
+      channel: 'Portal favorites, in-app tips and a monthly email' }
+  };
+  var ORDER = ['Digital Growth Builders', 'Relationship Veterans', 'Product Specialists', 'Efficiency Seekers'];
+  var FEAT_LABEL = { log_aum: 'Assets under management', log_years: 'Years of experience', growth: 'Book growth',
+    portal: 'Portal use', email: 'Email engagement', webinars: 'Webinar attendance', wholesaler: 'Wholesaler meetings',
+    insurance: 'Insurance-focused practice', mix_0: 'Reading mix', mix_1: 'Reading mix', mix_2: 'Reading mix' };
+
+  var PRESETS = [
+    { years: 10, aum: 40, growth: 26, portal: 18, web: 7, whl: 2, email: 55, topic: 2, ins: false },
+    { years: 28, aum: 140, growth: 3, portal: 2, web: 1, whl: 12, email: 30, topic: 0, ins: false },
+    { years: 14, aum: 30, growth: 9, portal: 8, web: 3, whl: 8, email: 40, topic: 1, ins: true },
+    { years: 15, aum: 70, growth: 6, portal: 24, web: 2, whl: 2, email: 60, topic: 3, ins: false },
+    { years: 3, aum: 8, growth: 15, portal: 9, web: 8, whl: 2, email: 55, topic: 1, ins: false }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var AUM_MIN = Math.log(1), AUM_MAX = Math.log(300);
+  function aumFromSlider(t) { return Math.round(Math.exp(AUM_MIN + (AUM_MAX - AUM_MIN) * t / 100)); }
+  function sliderFromAum(a) { return Math.round((Math.log(a) - AUM_MIN) / (AUM_MAX - AUM_MIN) * 1000) / 10; }
+
+  var state = { topic: 2 };
+
+  function read() {
+    var t = state.topic, mix = [0.15, 0.15, 0.15, 0.15]; mix[t] = 0.55;
+    return {
+      years: +$('i-years').value, aum: aumFromSlider(+$('i-aum').value), growth: +$('i-growth').value,
+      portal: +$('i-portal').value, webinars: +$('i-web').value, wholesaler: +$('i-whl').value,
+      email: +$('i-email').value / 100, insurance: $('i-ins').checked ? 1 : 0, mix: mix
+    };
+  }
+
+  function features(a) {
+    return { log_aum: Math.log(a.aum), log_years: Math.log(a.years), growth: a.growth, portal: a.portal,
+      email: a.email, webinars: a.webinars, wholesaler: a.wholesaler, insurance: a.insurance,
+      mix_0: a.mix[0], mix_1: a.mix[1], mix_2: a.mix[2], mix_3: a.mix[3],
+      log_portal: Math.log1p(a.portal), log_webinars: Math.log1p(a.webinars), log_wholesaler: Math.log1p(a.wholesaler) };
+  }
+
+  function potential(f) {
+    var P = M.pot, s = P.intercept, contrib = [];
+    P.features.forEach(function (k, i) {
+      var z = (f[k] - P.mean[i]) / P.scale[i], c = z * P.coef[i];
+      s += c; contrib.push({ k: k, c: c });
+    });
+    var p = 1 / (1 + Math.exp(-s)), tier = 0;
+    P.cuts.forEach(function (c) { if (p >= c) tier++; });
+    return { p: p, tier: TIERS[tier], contrib: contrib };
+  }
+
+  function segment(f) {
+    var C = M.clu, z = C.features.map(function (k, i) { return (f[k] - C.mean[i]) / C.scale[i]; });
+    var best = 0, bd = Infinity;
+    C.centroids.forEach(function (c, j) {
+      var d = 0; for (var i = 0; i < c.length; i++) d += (c[i] - z[i]) * (c[i] - z[i]);
+      if (d < bd) { bd = d; best = j; }
+    });
+    return C.names[best];
+  }
+
+  function ruleTier(years, aum) {
+    var e = years >= 20 ? 3 : years >= 16 ? 2 : years >= 6 ? 1 : 0;
+    var a = aum >= 100 ? 3 : aum >= 50 ? 2 : aum >= 25 ? 1 : 0;
+    return TIERS[Math.floor((e + a) / 2)];
+  }
+
+  function shapePath(shape, x, y, r) {
+    if (shape === 'circle') return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"';
+    if (shape === 'square') { var q = r * 0.9; return '<rect x="' + (x - q) + '" y="' + (y - q) + '" width="' + 2 * q + '" height="' + 2 * q + '" rx="1"'; }
+    if (shape === 'triangle') { var h = r * 1.15; return '<path d="M' + x + ' ' + (y - h) + 'L' + (x + h) + ' ' + (y + h * 0.8) + 'L' + (x - h) + ' ' + (y + h * 0.8) + 'Z"'; }
+    var d = r * 1.2; return '<path d="M' + x + ' ' + (y - d) + 'L' + (x + d) + ' ' + y + 'L' + x + ' ' + (y + d) + 'L' + (x - d) + ' ' + y + 'Z"';
+  }
+  function swatch(name, size) {
+    var s = SEG[name], h = size || 12;
+    return '<svg width="' + h + '" height="' + h + '" viewBox="0 0 12 12" aria-hidden="true">' + shapePath(s.shape, 6, 6, 4.4) + ' fill="' + s.hex + '"/></svg>';
+  }
+
+  // ---------- scatter ----------
+  var W = 420, H = 410, L = 46, R = 12, T = 22, B = 40;
+  function sx(y) { return L + (y / 36) * (W - L - R); }
+  var LMIN = Math.log(1), LMAX = Math.log(400);
+  function sy(a) { return T + (1 - (Math.log(Math.max(a, 1)) - LMIN) / (LMAX - LMIN)) * (H - T - B); }
+
+  function drawBase() {
+    var s = '';
+    [1, 10, 100].forEach(function (v) { s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(v) + '" y2="' + sy(v) + '"/><text class="ax" x="' + (L - 6) + '" y="' + (sy(v) + 3.5) + '" text-anchor="end">$' + v + 'M</text>'; });
+    [0, 10, 20, 30].forEach(function (v) { s += '<text class="ax" x="' + sx(v) + '" y="' + (H - B + 15) + '" text-anchor="middle">' + v + '</text>'; });
+    s += '<text class="axt" x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">Years of experience</text>';
+    s += '<text class="axt" transform="translate(11 ' + ((T + H - B) / 2) + ') rotate(-90)" text-anchor="middle">AUM (log scale)</text>';
+    [6, 16, 20].forEach(function (v) { s += '<line class="cut" x1="' + sx(v) + '" x2="' + sx(v) + '" y1="' + T + '" y2="' + (H - B) + '"/><text class="cutl" x="' + sx(v) + '" y="' + (T - 7) + '" text-anchor="middle">' + v + ' yrs</text>'; });
+    [25, 50, 100].forEach(function (v) { s += '<line class="cut" x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(v) + '" y2="' + sy(v) + '"/>' + (v < 100 ? '<text class="cutl" x="' + (L - 6) + '" y="' + (sy(v) + 3.5) + '" text-anchor="end">$' + v + 'M</text>' : ''); });
+    var pts = '';
+    M.points.forEach(function (p, i) {
+      var name = M.clu.names[p[2]], sh = SEG[name];
+      pts += shapePath(sh.shape, +sx(p[0]).toFixed(1), +sy(p[1]).toFixed(1), 3.6) + ' fill="' + sh.hex + '" fill-opacity=".62" stroke="#fff" stroke-width=".8" data-i="' + i + '"/>';
+    });
+    return s + '<g id="pts">' + pts + '</g>';
+  }
+
+  var base = drawBase();
+  function drawMe(a) {
+    var x = sx(Math.min(a.years, 35.5)), y = sy(a.aum);
+    var lx = x > W - 110 ? x - 14 : x + 14, anchor = x > W - 110 ? 'end' : 'start';
+    $('scatter').innerHTML = base + '<circle class="me" cx="' + x + '" cy="' + y + '" r="9"/><circle cx="' + x + '" cy="' + y + '" r="3" fill="#15241D"/>'
+      + '<text class="mel" x="' + lx + '" y="' + (y + 4) + '" text-anchor="' + anchor + '" paint-order="stroke" stroke="#fff" stroke-width="3">This advisor</text>';
+  }
+
+  // legend
+  var counts = {}; M.profile.forEach(function (r) { counts[r.segment_name] = r.advisors; });
+  $('legend').innerHTML = ORDER.map(function (n) { return '<span>' + swatch(n) + n + '</span>'; }).join('');
+
+  // tooltip for scatter points
+  var tip = $('tip');
+  function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 290) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+  function hideTip() { tip.hidden = true; }
+  $('scatter').addEventListener('mousemove', function (e) {
+    var svg = $('scatter'), rect = svg.getBoundingClientRect(), k = W / rect.width;
+    var mx = (e.clientX - rect.left) * k, my = (e.clientY - rect.top) * k, best = -1, bd = 100;
+    M.points.forEach(function (p, i) { var dx = sx(p[0]) - mx, dy = sy(p[1]) - my, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } });
+    if (best < 0) return hideTip();
+    var p = M.points[best], name = M.clu.names[p[2]];
+    showTip(e, '<span>' + name + '</span><b>' + p[0].toFixed(0) + ' years · $' + (p[1] >= 10 ? p[1].toFixed(0) : p[1].toFixed(1)) + 'M AUM</b>'
+      + (p[3] ? 'Top 25% seller next year' : 'Not in the top 25% next year') + '<br>Capstone rule: ' + ruleTier(p[0], p[1]));
+  });
+  $('scatter').addEventListener('mouseleave', hideTip);
+
+  // ---------- update ----------
+  function fmtAum(a) { return '$' + a + 'M'; }
+  function update() {
+    var a = read(), f = features(a), pot = potential(f), seg = segment(f), rule = ruleTier(a.years, a.aum), S = SEG[seg];
+    $('o-years').textContent = a.years; $('o-aum').textContent = fmtAum(a.aum);
+    $('o-growth').textContent = (a.growth > 0 ? '+' : '') + a.growth + '%';
+    $('o-portal').textContent = a.portal; $('o-web').textContent = a.webinars; $('o-whl').textContent = a.wholesaler;
+    $('o-email').textContent = Math.round(a.email * 100) + '%';
+    document.querySelectorAll('.ac-topics button').forEach(function (b) { b.classList.toggle('on', +b.dataset.topic === state.topic); b.setAttribute('aria-pressed', +b.dataset.topic === state.topic); });
+
+    $('c-dot').innerHTML = swatch(seg, 30);
+    $('c-seg').textContent = seg; $('c-desc').textContent = S.desc;
+    $('c-tier').textContent = pot.tier;
+    $('c-prob').textContent = Math.round(pot.p * 100) + '% chance of top 25% next year';
+    $('c-bar').style.width = Math.max(2, pot.p * 100) + '%';
+    $('c-rule').textContent = rule;
+    var v = $('c-verdict'), ti = TIERS.indexOf(pot.tier), ri = TIERS.indexOf(rule);
+    if (ti === ri) { v.className = 'ac-verdict same'; v.textContent = '✓ The model and the capstone rule agree'; }
+    else if (ti > ri) { v.className = 'ac-verdict'; v.textContent = '↑ The model rates this advisor higher than the rule would. The rule only sees years and assets.'; }
+    else { v.className = 'ac-verdict'; v.textContent = '↓ The model rates this advisor lower than the rule would. Size alone overstates their momentum.'; }
+
+    var focus = S.focus + (a.years < 5 ? ' (plus the onboarding track for advisors under 5 years)' : '');
+    $('p-focus').textContent = focus; $('p-channel').textContent = S.channel; $('p-service').textContent = SERVICE[pot.tier];
+
+    // merge reading-mix contributions into one factor
+    var agg = {};
+    pot.contrib.forEach(function (c) { var lbl = FEAT_LABEL[c.k]; agg[lbl] = (agg[lbl] || 0) + c.c; });
+    var why = Object.keys(agg).map(function (k) { return { k: k, c: agg[k] }; })
+      .sort(function (x, y) { return Math.abs(y.c) - Math.abs(x.c); }).slice(0, 3);
+    var detail = { 'Assets under management': fmtAum(a.aum), 'Years of experience': a.years + ' yrs',
+      'Book growth': (a.growth > 0 ? '+' : '') + a.growth + '%', 'Portal use': a.portal + '/mo',
+      'Email engagement': Math.round(a.email * 100) + '%', 'Webinar attendance': a.webinars + '/yr',
+      'Wholesaler meetings': a.wholesaler + '/yr', 'Insurance-focused practice': a.insurance ? 'yes' : 'no', 'Reading mix': TOPICS[state.topic] };
+    $('c-why').innerHTML = why.map(function (w) {
+      return '<li>' + (w.c >= 0 ? '▲ raises' : '▼ lowers') + ' · <b>' + w.k + '</b> (' + detail[w.k] + ')</li>';
+    }).join('');
+    drawMe(a);
+  }
+
+  function setPreset(i) {
+    var p = PRESETS[i];
+    $('i-years').value = p.years; $('i-aum').value = sliderFromAum(p.aum); $('i-growth').value = p.growth;
+    $('i-portal').value = p.portal; $('i-web').value = p.web; $('i-whl').value = p.whl; $('i-email').value = p.email;
+    $('i-ins').checked = p.ins; state.topic = p.topic;
+    document.querySelectorAll('.ac-presets button').forEach(function (b) { b.classList.toggle('on', +b.dataset.preset === i); });
+    update();
+  }
+  function clearPreset() { document.querySelectorAll('.ac-presets button').forEach(function (b) { b.classList.remove('on'); }); }
+
+  document.querySelectorAll('.ac-controls input').forEach(function (el) { el.addEventListener('input', function () { clearPreset(); update(); }); });
+  document.querySelectorAll('.ac-topics button').forEach(function (b) { b.addEventListener('click', function () { state.topic = +b.dataset.topic; clearPreset(); update(); }); });
+  document.querySelectorAll('.ac-presets button').forEach(function (b) { b.addEventListener('click', function () { setPreset(+b.dataset.preset); }); });
+
+  // ---------- results: profile table ----------
+  var rows = ORDER.map(function (n) { return M.profile.filter(function (r) { return r.segment_name === n; })[0]; });
+  var html = '<thead><tr><th>Segment</th><th class="num">Advisors</th><th class="num">Median years</th><th class="num">Median AUM</th><th class="num">Median growth</th><th>Reads most about</th><th class="num">Rule puts in High+</th><th class="num">Actually top 25%</th></tr></thead><tbody>';
+  rows.forEach(function (r) {
+    var mix = [r.mix_0, r.mix_1, r.mix_2, r.mix_3], top = mix.indexOf(Math.max.apply(null, mix));
+    html += '<tr><td><span class="sw">' + swatch(r.segment_name) + r.segment_name + '</span></td><td class="num">' + r.advisors.toLocaleString() + '</td><td class="num">' + r.years.toFixed(0)
+      + '</td><td class="num">$' + r.aum_m.toFixed(0) + 'M</td><td class="num">' + (r.growth > 0 ? '+' : '') + r.growth.toFixed(0) + '%</td><td>' + TOPICS[top]
+      + '</td><td class="num">' + Math.round(r.rule_high * 100) + '%</td><td class="num"><b>' + Math.round(r.top25 * 100) + '%</b></td></tr>';
+  });
+  $('profile-table').innerHTML = html + '</tbody>';
+
+  // ---------- results: silhouette bars ----------
+  (function () {
+    var sil = M.metrics.silhouette, ks = Object.keys(sil), w = 500, h = 190, l = 36, r = 8, t = 18, b = 28;
+    var max = 0.4, bw = (w - l - r) / ks.length, s = '';
+    [0, 0.1, 0.2, 0.3, 0.4].forEach(function (v) { var y = t + (1 - v / max) * (h - t - b); s += '<line class="gl" x1="' + l + '" x2="' + (w - r) + '" y1="' + y + '" y2="' + y + '"/><text class="ax" x="' + (l - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v.toFixed(1) + '</text>'; });
+    ks.forEach(function (k, i) {
+      var v = sil[k], x = l + i * bw + bw * 0.22, bh = v / max * (h - t - b), y = h - b - bh, best = +k === 4, wd = bw * 0.56;
+      s += '<path d="M' + x + ' ' + (h - b) + 'V' + (y + 4) + 'Q' + x + ' ' + y + ' ' + (x + 4) + ' ' + y + 'H' + (x + wd - 4) + 'Q' + (x + wd) + ' ' + y + ' ' + (x + wd) + ' ' + (y + 4) + 'V' + (h - b) + 'Z" fill="' + (best ? '#1F6B47' : '#A8CDB6') + '" data-k="' + k + '"/>';
+      s += '<rect x="' + (l + i * bw) + '" y="' + t + '" width="' + bw + '" height="' + (h - t - b) + '" fill="transparent" data-k="' + k + '"/>';
+      s += '<text class="ax" x="' + (x + wd / 2) + '" y="' + (h - b + 16) + '" text-anchor="middle">' + k + (best ? ' ✓' : '') + '</text>';
+      if (best) s += '<text class="val" x="' + (x + wd / 2) + '" y="' + (y - 5) + '" text-anchor="middle">' + v.toFixed(3) + '</text>';
+    });
+    $('sil').innerHTML = s;
+    $('sil').addEventListener('mousemove', function (e) {
+      var k = e.target.getAttribute && e.target.getAttribute('data-k');
+      if (!k) return hideTip();
+      showTip(e, '<span>' + k + ' segments</span><b>Silhouette ' + sil[k].toFixed(3) + '</b>' + (+k === 4 ? 'Highest: chosen' : ''));
+    });
+    $('sil').addEventListener('mouseleave', hideTip);
+  })();
+
+  setPreset(0);
+})();
+</script>
+</body>
+</html>

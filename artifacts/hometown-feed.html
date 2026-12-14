@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artifact 6: Hometown Feed — Emma Gao</title>
+  <meta name="description" content="Reader personas for a local news app: clustering to find who reads what, and a cold-start model that builds a personalized home screen from sign-up answers alone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
+  <style>
+    /* ===== Artifact 06: Hometown Feed (page-specific) ===== */
+    .hf-sources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 1.1rem; }
+    .hf-sources > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .hf-sources .k { font-size: 1.4rem; }
+    .hf-sources b { display: block; font-size: .95rem; margin: 6px 0 4px; }
+    .hf-sources p { font-size: .88rem; color: var(--muted); }
+
+    .hf-demo { display: grid; grid-template-columns: 1fr 320px; gap: 26px; padding: 24px; background: linear-gradient(160deg, #F3F8F1, #E8F1EB); border-bottom: 1px solid var(--line); align-items: start; }
+    .hf-form { display: grid; gap: 15px; }
+    .hf-form h3 { font-size: 1.15rem; margin: 0; }
+    .hf-form .hint { font-size: .85rem; color: var(--muted); margin-top: -8px; }
+    .hf-q > span { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 6px; }
+    .hf-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hf-seg button { font: inherit; font-size: .82rem; font-weight: 600; padding: 6px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; }
+    .hf-seg button:hover { color: var(--ink); border-color: #C3D2C6; }
+    .hf-seg button.on { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+    .hf-seg button:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+    .hf-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+
+    .hf-phone { background: #15241D; border-radius: 38px; padding: 12px; box-shadow: 0 18px 40px rgba(21,36,29,.28); }
+    .hf-screen { background: #FBFCFA; border-radius: 28px; overflow: hidden; min-height: 600px; display: flex; flex-direction: column; }
+    .hf-status { display: flex; justify-content: space-between; font-size: .68rem; font-weight: 700; color: #33453C; padding: 10px 20px 4px; }
+    .hf-mast { padding: 6px 18px 12px; border-bottom: 1px solid #E3E9E4; }
+    .hf-mast .paper { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.25rem; color: #15241D; }
+    .hf-mast .chip { display: inline-flex; gap: 6px; align-items: center; margin-top: 6px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-size: .74rem; font-weight: 600; border: 0; }
+    .hf-feed { padding: 10px 14px 4px; flex: 1; }
+    .hf-feed .lbl { font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 4px 4px 6px; }
+    .hf-item { display: grid; grid-template-columns: 22px 1fr 44px; gap: 8px; align-items: center; padding: 7px 6px; border-radius: 10px; font-size: .83rem; }
+    .hf-item + .hf-item { border-top: 1px solid #EEF2EE; }
+    .hf-item .rank { font-weight: 700; color: var(--accent-dark); font-size: .78rem; }
+    .hf-item .name { font-weight: 600; color: #1C2E26; }
+    .hf-item .bar { height: 5px; border-radius: 3px; background: #E6EDE7; margin-top: 4px; overflow: hidden; }
+    .hf-item .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width .2s ease; }
+    .hf-item .pct { font-size: .74rem; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+    .hf-cards { padding: 4px 14px 16px; display: grid; gap: 8px; }
+    .hf-card { background: #fff; border: 1px solid #E3E9E4; border-radius: 14px; padding: 10px 12px; font-size: .78rem; color: #33453C; }
+    .hf-card b { display: block; font-size: .8rem; color: #15241D; margin-bottom: 2px; }
+
+    .hf-under { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px 24px 24px; }
+    .hf-under h4 { font-size: .9rem; margin-bottom: 8px; }
+    .hf-prob { display: grid; grid-template-columns: 150px 1fr 40px; gap: 10px; align-items: center; font-size: .84rem; padding: 4px 0; }
+    .hf-prob .bt { height: 10px; background: var(--bg-alt); border-radius: 0 4px 4px 0; overflow: hidden; }
+    .hf-prob .bt i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; transition: width .2s ease; }
+    .hf-prob.top .bt i { background: var(--accent-dark); }
+    .hf-prob b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .hf-why { list-style: none; padding: 0 !important; margin: 0 !important; }
+    .hf-why li { font-size: .88rem; padding: 6px 0; border-top: 1px solid var(--line); margin: 0 !important; }
+    .hf-why li:first-child { border-top: 0; }
+
+    .hf-heat { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: .82rem; min-width: 660px; }
+    .hf-heat th { font-size: .68rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 6px 6px; text-align: center; vertical-align: bottom; line-height: 1.25; }
+    .hf-heat th:first-child { text-align: left; }
+    .hf-heat td { padding: 9px 6px; text-align: center; border-radius: 4px; font-variant-numeric: tabular-nums; }
+    .hf-heat td:first-child { text-align: left; font-weight: 600; white-space: nowrap; background: transparent; color: var(--ink); }
+    .hf-wrap { overflow-x: auto; margin-top: .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 10px; }
+    .hf-scale { display: flex; align-items: center; gap: 8px; font-size: .76rem; color: var(--muted); margin: 8px 4px 2px; }
+    .hf-scale i { display: inline-block; width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #EEF5EF, #1F6B47); }
+
+    .hf-play { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 640px; }
+    .hf-play th { text-align: left; font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px; border-bottom: 1px solid var(--line); }
+    .hf-play td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .hf-play td:first-child { font-weight: 600; white-space: nowrap; }
+
+    @media (max-width: 860px) {
+      .hf-demo, .hf-under, .hf-sources { grid-template-columns: 1fr; }
+      .hf-demo { padding: 18px; }
+      .hf-phone { max-width: 330px; margin: 0 auto; }
+      .hf-under { padding: 18px; }
+    }
+    @media (max-width: 520px) { .hf-row2 { grid-template-columns: 1fr; } .hf-prob { grid-template-columns: 120px 1fr 38px; } }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a href="../index.html" class="brand">Emma Gao<span>.</span></a>
+      <ul>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#value">Value</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#artifacts">Artifacts</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="art-hero">
+    <div class="wrap">
+      <a href="../index.html#artifacts" class="back">← Back to all artifacts</a>
+      <span class="eyebrow" style="display:block">Artifact 06 · Hands-on ML · Personas &amp; Cold-Start Personalization</span>
+      <h1>Hometown Feed</h1>
+      <p class="lead">A local news organization wanted to move its readers into a mobile app, so it needed to know who reads what. I built reader personas from subscriber, readership and survey data, then a model that gives a brand-new app user a personalized home screen from their sign-up answers alone.</p>
+      <div class="actions" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:1.8rem">
+        <a href="#demo" class="btn btn-primary">Try the live demo ↓</a>
+        <a href="#code" class="btn btn-ghost">See the code</a>
+      </div>
+      <div class="summary-strip">
+        <div><small>Models</small><strong>K-means + multinomial logistic regression</strong></div>
+        <div><small>Built with</small><strong>Python (scikit-learn) &amp; JavaScript</strong></div>
+        <div><small>Data</small><strong>4,000 synthetic readers, 3 sources</strong></div>
+        <div><small>Result</small><strong>87% persona accuracy at sign-up</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap art-layout">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#description">Description</a></li>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#demo">Live demo</a></li>
+        <li><a href="#code">Under the hood</a></li>
+        <li><a href="#results">Results &amp; limits</a></li>
+        <li><a href="#tools">Tools &amp; technologies</a></li>
+        <li><a href="#value">Value proposition</a></li>
+        <li><a href="#unique">Unique value</a></li>
+        <li><a href="#relevance">Relevance</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section class="block" id="introduction">
+        <h2><span class="n">01</span>Introduction</h2>
+        <p>Local news is personal. The same paper serves a commuter who wants the traffic report at 6:30 a.m., a parent who checks school closings, and a longtime subscriber who reads the obituaries first. In print, everyone gets the same front page. An app doesn't have to work that way.</p>
+        <p>I worked on a project for a regional local news organization that was digitizing its product around a mobile app. The question was simple: <strong>which readers want which content, and how should the app show it to them?</strong> My job was to build a playbook from the client's data, using reader personas to decide what each type of reader sees first and when to reach them.</p>
+        <p>The client's data is confidential, so for this portfolio I rebuilt the same approach on synthetic data designed to mirror its structure. The personas, numbers and app shown here come from that rebuild, not from the client.</p>
+      </section>
+
+      <section class="block" id="description">
+        <h2><span class="n">02</span>Description</h2>
+        <p>Hometown Feed brings together three kinds of reader data, the same mix as the original project:</p>
+        <div class="hf-sources">
+          <div><span class="k">🗂️</span><b>Client data</b><p>Who the subscriber is: age, area, children at home and subscription type.</p></div>
+          <div><span class="k">📊</span><b>Readership data</b><p>How they read: sections opened, sessions per week, time of day and device.</p></div>
+          <div><span class="k">📝</span><b>Reader survey</b><p>What they want: why they read local news, favorite format, and how many alerts are too many.</p></div>
+        </div>
+        <p style="margin-top:1rem">It has two models. <strong>Clustering</strong> finds the reader personas from how people read and what they said in the survey. A <strong>predictive model</strong> then solves the app's "cold start" problem. A new user hasn't read anything yet, so the model predicts their persona from sign-up answers alone and builds their first home screen from it.</p>
+      </section>
+
+      <section class="block" id="objective">
+        <h2><span class="n">03</span>Objective</h2>
+        <p>The goal was to turn a pile of reader data into decisions an app team can build. Specifically, I wanted to:</p>
+        <ul>
+          <li>Combine client, readership and survey data into one view of each reader</li>
+          <li>Let the data define the personas with unsupervised learning, instead of writing them from assumptions</li>
+          <li>Personalize the app from day one, before any reading history exists</li>
+          <li>Test whether asking 3 survey questions at sign-up is worth the extra friction</li>
+          <li>Translate each persona into a home screen, an alert plan and a delivery time</li>
+        </ul>
+        <div class="callout">A persona is only useful if it changes what someone sees. Every persona here ends in an app decision: what goes first, when to send it, and when to stay quiet.</div>
+      </section>
+
+      <section class="block" id="process">
+        <h2><span class="n">04</span>Process</h2>
+        <div class="timeline">
+          <div class="step">
+            <span class="v">Step 1</span>
+            <h3>Join the three data sources</h3>
+            <div class="row"><b>What</b><span>Built one row per reader: profile details, reading behavior over time, and survey answers.</span></div>
+            <div class="row fix"><b>Why</b><span>Each source alone tells part of the story. Behavior shows what people do; the survey shows why.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 2</span>
+            <h3>Rebuild it with synthetic data</h3>
+            <div class="row"><b>What</b><span>Generated 4,000 readers from five hidden groups, each with its own sections, timing, device, format and alert tolerance.</span></div>
+            <div class="row fix"><b>Why</b><span>Client data can't be published. Hidden groups also give me an answer key to check the clustering.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 3</span>
+            <h3>Find the personas</h3>
+            <div class="row"><b>What</b><span>Ran k-means on reading behavior and survey answers, testing 2 to 8 groups with the silhouette score.</span></div>
+            <div class="row fix"><b>Why</b><span>Five groups separated best. I named each one only after reading its profile.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 4</span>
+            <h3>Solve the cold start</h3>
+            <div class="row"><b>What</b><span>Trained a multinomial logistic regression to predict persona from sign-up answers, once with demographics only and once with 3 survey questions added.</span></div>
+            <div class="row fix"><b>Why</b><span>This tells the app team whether the extra sign-up questions pay off.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 5</span>
+            <h3>Test the home screen, not just the label</h3>
+            <div class="row"><b>What</b><span>For each test reader, compared the 3 sections the app would put first with the 3 they actually read most, against a one-size-fits-all feed.</span></div>
+            <div class="row fix"><b>Why</b><span>Readers never see a persona label. They see a home screen, so that's what should be measured.</span></div>
+          </div>
+          <div class="step">
+            <span class="v">Step 6</span>
+            <h3>Write the playbook and build the demo</h3>
+            <div class="row"><b>What</b><span>Turned each persona into a section order, an alert plan and a delivery time, then rebuilt the model in JavaScript.</span></div>
+            <div class="row fix"><b>Why</b><span>The app team needs decisions, and the demo lets anyone see how sign-up answers become a home screen.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="demo">
+        <h2><span class="n">05</span>Live demo</h2>
+        <p>Sign up as a new reader of the <em>Riverbend Courier</em>, a fictional local paper. The phone shows the home screen the model would build for you before you've read a single story.</p>
+
+        <div class="mb-demo">
+          <div class="hf-demo">
+            <div class="hf-form">
+              <h3>Create your account</h3>
+              <p class="hint">These are the only things the app knows about you on day one.</p>
+              <div class="hf-row2">
+                <label class="mb-slider"><span><b>Your age</b><output id="o-age"></output></span><input type="range" id="i-age" min="18" max="90" step="1" value="34"></label>
+                <label class="mb-slider"><span><b>Max alerts per day</b><output id="o-alerts"></output></span><input type="range" id="i-alerts" min="0" max="5" step="1" value="3"></label>
+              </div>
+              <div class="hf-q"><span>Where do you live?</span><div class="hf-seg" data-q="area"></div></div>
+              <div class="hf-q"><span>How do you get the paper now?</span><div class="hf-seg" data-q="sub"></div></div>
+              <label class="mb-switch"><input type="checkbox" id="i-kids"><span class="track" aria-hidden="true"></span><span>Kids at home</span></label>
+              <div class="hf-q"><span>Survey · Why do you read local news?</span><div class="hf-seg" data-q="motive"></div></div>
+              <div class="hf-q"><span>Survey · What format do you prefer?</span><div class="hf-seg" data-q="fmt"></div></div>
+            </div>
+
+            <div class="hf-phone" aria-live="polite">
+              <div class="hf-screen">
+                <div class="hf-status"><span id="ph-time">6:30</span><span>●●● 5G</span></div>
+                <div class="hf-mast">
+                  <div class="paper">Riverbend Courier</div>
+                  <span class="chip" id="ph-chip"></span>
+                </div>
+                <div class="hf-feed">
+                  <div class="lbl">Your home screen</div>
+                  <div id="ph-feed"></div>
+                </div>
+                <div class="hf-cards">
+                  <div class="hf-card"><b id="ph-alert-h"></b><span id="ph-alert"></span></div>
+                  <div class="hf-card"><b id="ph-brief-h"></b><span id="ph-brief"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hf-under">
+            <div>
+              <h4>How sure the model is</h4>
+              <div id="probs"></div>
+            </div>
+            <div>
+              <h4>Answers that pointed to this persona</h4>
+              <ul class="hf-why" id="why"></ul>
+            </div>
+          </div>
+        </div>
+        <p class="mb-small">The demo uses the same trained model as the Python version. The percentages next to each section are the predicted share of your reading that section would get.</p>
+      </section>
+
+      <section class="block" id="code">
+        <h2><span class="n">06</span>Under the hood</h2>
+        <p>The Python version is about 210 lines, using pandas and scikit-learn. Here are the key parts. <a href="../code/hometown_feed.py" target="_blank" rel="noopener">View the full code →</a></p>
+
+        <h3 class="sub">Personas: cluster on behavior and survey answers</h3>
+        <pre class="code"><code>Z = StandardScaler().fit_transform(persona_features(df))   # put every feature on the same scale
+for k in range(2, 9):
+    labels = KMeans(n_clusters=k, n_init=10, random_state=11).fit_predict(Z)
+    sil[k] = silhouette_score(Z, labels, sample_size=2500)   # how cleanly separated?
+best_k = max(sil, key=sil.get)</code></pre>
+
+        <h3 class="sub">Cold start: predict the persona from sign-up answers</h3>
+        <pre class="code"><code>for label, with_survey in [("Demographics only", False),
+                           ("Demographics + 3 survey questions", True)]:
+    clf = LogisticRegression(max_iter=2000).fit(X_train, train.persona)
+    proba = clf.predict_proba(X_test)
+    rec = proba @ sec_by_persona       # blend each persona's feed by how likely it is</code></pre>
+
+        <h3 class="sub">Measure the home screen, not just the label</h3>
+        <pre class="code"><code>def feed_hits(rec_shares, actual):
+    # how many of the reader's real top 3 sections are in our top 3?
+    return np.mean([len(top3(r) &amp; top3(a)) for r, a in zip(rec_shares, actual)])</code></pre>
+
+        <h3 class="sub">Output</h3>
+        <pre class="code out"><code>Readers: 4,000
+Silhouette score by number of personas: {2: 0.197, 3: 0.206, 4: 0.245, 5: 0.285, 6: 0.268, 7: 0.245, 8: 0.241} -> best k = 5
+Agreement with the hidden groups (adjusted Rand index): 0.99
+
+Baseline: guess 'Morning Briefers' for everyone -> persona accuracy 24%
+Same feed for everyone -> 1.54 of each reader's top 3 sections
+
+Demographics only                    persona accuracy 75% | feed matches 2.18 of top 3 sections
+Demographics + 3 survey questions    persona accuracy 87% | feed matches 2.27 of top 3 sections
+-> Survey answers lift persona accuracy a lot, partly because the personas were built with them.
+   The feed test uses reading behavior only, so it's the fairer check: a smaller but real gain.
+
+New user (34, suburban, digital, 'save time', quick updates, 3 alerts/day):
+  persona: Morning Briefers 98%, Weekend Explorers 1%
+  home screen: Breaking &amp; safety > Local government > Business &amp; real estate > Food &amp; events</code></pre>
+      </section>
+
+      <section class="block" id="results">
+        <h2><span class="n">07</span>Results &amp; limits</h2>
+        <div class="mb-results">
+          <div class="warn"><b>1.54</b><span>Of a reader's top 3 sections matched by one feed for everyone</span></div>
+          <div><b>2.27</b><span>Matched by the personalized day-one home screen</span></div>
+          <div><b>87%</b><span>Persona predicted correctly from sign-up answers</span></div>
+          <div><b>75%</b><span>Same, with demographics only (no survey questions)</span></div>
+        </div>
+        <p>A personalized home screen matched about 2.3 of each reader's 3 favorite sections, compared with about 1.5 for a single feed for everyone. The app gets that before the reader has opened a story, which is the moment a new app user decides whether to come back.</p>
+
+        <h3 class="sub" style="margin-top:1.4rem">Who reads what</h3>
+        <p>Each row is a persona. Each cell is the average share of that persona's reading that goes to a section.</p>
+        <div class="hf-wrap">
+          <table class="hf-heat" id="heat" aria-label="Share of reading by persona and section"></table>
+          <div class="hf-scale">Share of reading: 0% <i></i> 50%+</div>
+        </div>
+
+        <h3 class="sub" style="margin-top:1.4rem">The app playbook</h3>
+        <div class="hf-wrap">
+          <table class="hf-play" id="play" aria-label="App playbook by persona"></table>
+        </div>
+
+        <h3 class="sub" style="margin-top:1.4rem">An honest look at the survey questions</h3>
+        <p>Adding 3 survey questions raised persona accuracy from 75% to 87%. That jump is partly built in, because I used survey answers to create the personas in the first place, so a model that sees them has a head start. The home screen test only uses reading behavior, so it's the fairer check. There, the gain is smaller (2.18 to 2.27 sections) but real. My recommendation to the app team: keep the questions, but keep it to three.</p>
+
+        <p style="margin-top:1.2rem"><strong>What this rebuild can't tell us,</strong> and what the real app would need:</p>
+        <ul>
+          <li><strong>Real readers are messier.</strong> My synthetic personas separate almost perfectly (adjusted Rand index 0.99). Real personas overlap more, so accuracy would be lower.</li>
+          <li><strong>Hand off from cold start to behavior.</strong> After a few weeks of reading, the app should rank sections from what each person actually opens, not from sign-up answers.</li>
+          <li><strong>Avoid a filter bubble.</strong> Personalization should reorder the home screen, not hide sections. Big local news, like elections or emergencies, should reach everyone.</li>
+          <li><strong>Respect alert limits and privacy.</strong> The reader's own alert setting is a hard cap, and reading data should be used only with clear consent.</li>
+          <li><strong>Prove it with an A/B test.</strong> The real measure is whether personalized users come back more often than users with the standard feed.</li>
+        </ul>
+      </section>
+
+      <section class="block" id="tools">
+        <h2><span class="n">08</span>Tools &amp; technologies</h2>
+        <div class="chips">
+          <div class="chip"><b>Unsupervised model</b>K-means clustering</div>
+          <div class="chip"><b>Supervised model</b>Multinomial logistic regression</div>
+          <div class="chip"><b>Language</b>Python with pandas &amp; scikit-learn</div>
+          <div class="chip"><b>Evaluation</b>Silhouette, adjusted Rand index, accuracy, top-3 match</div>
+          <div class="chip"><b>Data</b>Client, readership &amp; survey data (rebuilt synthetically)</div>
+          <div class="chip"><b>Demo</b>JavaScript, HTML/CSS</div>
+          <div class="chip"><b>AI assistant</b>Claude (Anthropic)</div>
+        </div>
+      </section>
+
+      <section class="block" id="value">
+        <h2><span class="n">09</span>Value proposition</h2>
+        <p>This artifact shows that I can bring several messy data sources together, let the data define the audience, and turn the result into product decisions. It also shows judgment about measurement: I tested the home screen readers would actually see, not just the model's label, and I named the place where my own setup made a result look better than it is.</p>
+      </section>
+
+      <section class="block" id="unique">
+        <h2><span class="n">10</span>Unique value</h2>
+        <p>My background is in marketing communication, so I think about personas as audiences with real habits, not just clusters on a chart. This project ties together the thread running through my portfolio. <a href="menu-board-brain.html">Menu Board Brain</a> picks the right content for a restaurant screen, <a href="advisor-compass.html">Advisor Compass</a> picks the right content for a financial advisor, and Hometown Feed picks the right stories for a reader's phone. Each time, the question is the same: who is this person, and what should they see first?</p>
+      </section>
+
+      <section class="block" id="relevance">
+        <h2><span class="n">11</span>Relevance</h2>
+        <p>Every publisher, streaming service and retail app faces the cold-start problem: new users arrive with no history, and the first session decides whether they return. The skills here carry over directly:</p>
+        <ul>
+          <li>Combining CRM, behavioral and survey data into audience personas</li>
+          <li>Designing onboarding questions that are worth the friction they add</li>
+          <li>Personalizing content and notifications while respecting user limits</li>
+          <li>Evaluating personalization by what users see, then confirming it with an A/B test</li>
+        </ul>
+      </section>
+
+      <section class="block" id="references">
+        <h2><span class="n">12</span>References</h2>
+        <ul class="refs">
+          <li>Anthropic. (2026). <em>Claude</em> (Opus 5.5) [Large language model]. <a href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></li>
+          <li>Hubert, L., &amp; Arabie, P. (1985). Comparing partitions. <em>Journal of Classification, 2</em>(1), 193–218.</li>
+          <li>Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. <em>Journal of Machine Learning Research, 12</em>, 2825–2830. <a href="https://jmlr.org/papers/v12/pedregosa11a.html" target="_blank" rel="noopener">https://jmlr.org/papers/v12/pedregosa11a.html</a></li>
+          <li>Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. <em>Journal of Computational and Applied Mathematics, 20</em>, 53–65.</li>
+          <li>Schein, A. I., Popescul, A., Ungar, L. H., &amp; Pennock, D. M. (2002). Methods and metrics for cold-start recommendations. <em>Proceedings of the 25th Annual International ACM SIGIR Conference</em>, 253–260.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Emma Gao</span>
+      <a href="../index.html">← Back to portfolio home</a>
+    </div>
+  </footer>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script id="model-data" type="application/json">{"features": ["age", "area=Urban", "area=Suburban", "area=Rural", "kids", "sub=Print", "sub=Digital", "sub=Both", "sub=Free", "motive=Stay informed", "motive=Save time", "motive=Feel connected", "motive=Find things to do", "fmt=Quick updates", "fmt=In-depth stories", "fmt=Video", "fmt=Newsletter", "alerts"], "mean": [45.07107, 0.35143, 0.47571, 0.17286, 0.35107, 0.1375, 0.36357, 0.21464, 0.28429, 0.37643, 0.145, 0.23821, 0.24036, 0.36036, 0.23286, 0.15786, 0.24893, 1.85679], "scale": [16.49726, 0.47742, 0.49941, 0.37812, 0.47731, 0.34437, 0.48103, 0.41057, 0.45107, 0.48449, 0.3521, 0.42599, 0.4273, 0.4801, 0.42265, 0.36461, 0.43239, 1.39073], "classes": ["Civic Watchdogs", "Community Keepers", "Morning Briefers", "School-Run Parents", "Weekend Explorers"], "coef": [[2.56746, 0.13594, -0.16217, 0.04256, -0.45255, 0.00592, 0.1001, 0.22698, -0.31786, 0.49306, -0.21119, -0.01483, -0.37025, -0.42701, 0.65401, -0.11147, -0.07115, -0.72324], [5.78794, -0.2864, -0.15193, 0.56227, -0.58123, 0.76256, -0.37554, 0.3788, -0.5265, -0.12672, 0.15742, 0.42798, -0.4127, -0.20236, 0.20675, -0.31416, 0.28751, -1.2257], [-2.37387, -0.02529, 0.20093, -0.23345, 0.06911, -0.15363, 0.18845, -0.21089, 0.10828, 0.42852, 0.40443, -0.55185, -0.26897, 0.48191, -0.42024, -0.12884, -0.01568, 2.0767], [-0.63966, -0.37848, 0.30813, 0.0709, 1.59348, -0.26496, 0.06325, 0.03128, 0.10637, -0.28968, -0.39565, 0.1843, 0.47074, 0.0089, -0.25069, 0.09897, 0.1517, 0.18542], [-5.34187, 0.55423, -0.19496, -0.44228, -0.6288, -0.34989, 0.02374, -0.42617, 0.62971, -0.50518, 0.04499, -0.0456, 0.58118, 0.13857, -0.18983, 0.45549, -0.35238, -0.31319]], "intercept": [1.67683, -3.30119, 0.89513, 2.08078, -1.35155], "personas": ["Civic Watchdogs", "Community Keepers", "Morning Briefers", "School-Run Parents", "Weekend Explorers"], "sections": ["Breaking & safety", "Local government", "Schools & family", "High school sports", "Food & events", "Business & real estate", "Obituaries & community"], "sec_by_persona": [[0.1367, 0.3831, 0.06, 0.0299, 0.051, 0.2632, 0.0761], [0.102, 0.1407, 0.0509, 0.1571, 0.0807, 0.0393, 0.4293], [0.321, 0.1809, 0.0709, 0.0496, 0.1192, 0.1595, 0.0988], [0.1229, 0.0801, 0.3442, 0.224, 0.1261, 0.0413, 0.0615], [0.1232, 0.04, 0.0315, 0.0572, 0.5483, 0.1486, 0.0513]], "profile": [{"persona": "Civic Watchdogs", "readers": 769, "median_age": 58.0, "kids": 0.139, "mobile": 0.353, "sessions": 6.962, "alerts": 1.044, "morning": 0.454, "evening": 0.349, "weekend": 0.197, "sec_0": 0.137, "sec_1": 0.383, "sec_2": 0.06, "sec_3": 0.03, "sec_4": 0.051, "sec_5": 0.263, "sec_6": 0.076}, {"persona": "Community Keepers", "readers": 669, "median_age": 71.0, "kids": 0.043, "mobile": 0.25, "sessions": 4.764, "alerts": 0.664, "morning": 0.64, "evening": 0.201, "weekend": 0.159, "sec_0": 0.102, "sec_1": 0.141, "sec_2": 0.051, "sec_3": 0.157, "sec_4": 0.081, "sec_5": 0.039, "sec_6": 0.429}, {"persona": "Morning Briefers", "readers": 955, "median_age": 35.0, "kids": 0.335, "mobile": 0.848, "sessions": 9.019, "alerts": 3.468, "morning": 0.6, "evening": 0.198, "weekend": 0.201, "sec_0": 0.321, "sec_1": 0.181, "sec_2": 0.071, "sec_3": 0.05, "sec_4": 0.119, "sec_5": 0.159, "sec_6": 0.099}, {"persona": "School-Run Parents", "readers": 879, "median_age": 41.0, "kids": 0.944, "mobile": 0.751, "sessions": 6.011, "alerts": 1.998, "morning": 0.298, "evening": 0.5, "weekend": 0.202, "sec_0": 0.123, "sec_1": 0.08, "sec_2": 0.344, "sec_3": 0.224, "sec_4": 0.126, "sec_5": 0.041, "sec_6": 0.062}, {"persona": "Weekend Explorers", "readers": 728, "median_age": 27.0, "kids": 0.125, "mobile": 0.922, "sessions": 3.018, "alerts": 1.503, "morning": 0.144, "evening": 0.447, "weekend": 0.409, "sec_0": 0.123, "sec_1": 0.04, "sec_2": 0.031, "sec_3": 0.057, "sec_4": 0.548, "sec_5": 0.149, "sec_6": 0.051}], "popular": [0.1694, 0.1652, 0.1183, 0.1035, 0.1793, 0.1314, 0.1329], "metrics": {"silhouette": {"2": 0.197, "3": 0.206, "4": 0.245, "5": 0.285, "6": 0.268, "7": 0.245, "8": 0.241}, "ari": 0.994, "results": {"Same feed for everyone": {"accuracy": null, "feed_hits": 1.54}, "Demographics only": {"accuracy": 0.752, "feed_hits": 2.18}, "Demographics + 3 survey questions": {"accuracy": 0.873, "feed_hits": 2.27}}, "majority_acc": 0.238, "n_test": 1200}}</script>
+<script>
+(function () {
+  'use strict';
+  var M = JSON.parse(document.getElementById('model-data').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var OPTIONS = {
+    area: ['Urban', 'Suburban', 'Rural'],
+    sub: ['Print', 'Digital', 'Both', 'Free'],
+    motive: ['Stay informed', 'Save time', 'Feel connected', 'Find things to do'],
+    fmt: ['Quick updates', 'In-depth stories', 'Video', 'Newsletter']
+  };
+  var SUB_LABEL = { Print: 'Print', Digital: 'Digital', Both: 'Print + digital', Free: "I don't pay" };
+  var QLABEL = { area: 'Lives', sub: 'Subscription', motive: 'Reads to', fmt: 'Prefers', kids: 'Kids at home', age: 'Age', alerts: 'Alerts per day' };
+  var state = { area: 'Suburban', sub: 'Digital', motive: 'Save time', fmt: 'Quick updates' };
+
+  var PLAY = {
+    'Morning Briefers': { emoji: '☕', time: '6:30', alertTopics: 'breaking news, traffic and weather', brief: '"Today in 5" briefing at 6:30 a.m.', format: 'Quick updates first', why: 'Commuters who want the essentials fast' },
+    'School-Run Parents': { emoji: '🎒', time: '7:15', alertTopics: 'school closings and game results', brief: 'Family weekend guide every Thursday at 7 p.m.', format: 'Newsletter-style roundups', why: 'Parents planning around school and sports' },
+    'Civic Watchdogs': { emoji: '🏛️', time: '7:45', alertTopics: 'council votes and big development news', brief: '"City Hall Weekly" in-depth newsletter on Mondays', format: 'In-depth stories and explainers', why: 'Readers who track how the town is run' },
+    'Weekend Explorers': { emoji: '🌮', time: '6:10', alertTopics: 'new openings and weekend events', brief: '"Weekend Picks" with short videos every Thursday at 5 p.m.', format: 'Video and quick lists', why: 'Young readers looking for things to do' },
+    'Community Keepers': { emoji: '🕊️', time: '6:45', alertTopics: 'community notices', brief: 'Morning edition with obituaries and community news at 6 a.m.', format: 'Newsletter and full stories, larger text', why: 'Longtime readers who value community ties' }
+  };
+
+  // build segmented controls
+  document.querySelectorAll('.hf-seg').forEach(function (g) {
+    var q = g.dataset.q;
+    g.setAttribute('role', 'group');
+    g.innerHTML = OPTIONS[q].map(function (v) { return '<button type="button" data-v="' + v + '">' + (q === 'sub' ? SUB_LABEL[v] : v) + '</button>'; }).join('');
+    g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; state[q] = b.dataset.v; update(); });
+  });
+
+  function features() {
+    var f = { age: +$('i-age').value, kids: $('i-kids').checked ? 1 : 0, alerts: +$('i-alerts').value };
+    Object.keys(OPTIONS).forEach(function (q) { OPTIONS[q].forEach(function (v) { f[q + '=' + v] = state[q] === v ? 1 : 0; }); });
+    return f;
+  }
+
+  function predict(f) {
+    var z = M.features.map(function (k, i) { return (f[k] - M.mean[i]) / M.scale[i]; });
+    var logits = M.coef.map(function (row, c) { var s = M.intercept[c]; row.forEach(function (w, i) { s += w * z[i]; }); return s; });
+    var mx = Math.max.apply(null, logits), ex = logits.map(function (l) { return Math.exp(l - mx); }), sum = ex.reduce(function (a, b) { return a + b; }, 0);
+    var p = ex.map(function (e) { return e / sum; });
+    return { p: p, z: z };
+  }
+
+  function pct(x) { return Math.round(x * 100) + '%'; }
+
+  function update() {
+    var f = features(), r = predict(f), probs = {};
+    M.classes.forEach(function (c, i) { probs[c] = r.p[i]; });
+    $('o-age').textContent = f.age; $('o-alerts').textContent = f.alerts;
+    document.querySelectorAll('.hf-seg').forEach(function (g) {
+      g.querySelectorAll('button').forEach(function (b) { var on = state[g.dataset.q] === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    });
+
+    var ranked = M.classes.slice().sort(function (a, b) { return probs[b] - probs[a]; });
+    var top = ranked[0], P = PLAY[top];
+
+    // feed = persona section profiles blended by probability
+    var feed = M.sections.map(function (s, j) { var v = 0; M.personas.forEach(function (pn, k) { v += probs[pn] * M.sec_by_persona[k][j]; }); return { s: s, v: v }; });
+    feed.sort(function (a, b) { return b.v - a.v; });
+    var mx = feed[0].v;
+    $('ph-feed').innerHTML = feed.map(function (it, i) {
+      return '<div class="hf-item"><span class="rank">' + (i + 1) + '</span><div><div class="name">' + it.s.replace('&', '&amp;') + '</div><div class="bar"><i style="width:' + (it.v / mx * 100) + '%"></i></div></div><span class="pct">' + pct(it.v) + '</span></div>';
+    }).join('');
+    $('ph-chip').textContent = P.emoji + ' ' + top + ' · ' + pct(probs[top]) + ' match';
+    $('ph-time').textContent = P.time;
+    if (f.alerts === 0) { $('ph-alert-h').textContent = '🔕 No push alerts'; $('ph-alert').textContent = 'You said none, so news waits for you in a daily digest.'; }
+    else { $('ph-alert-h').textContent = '🔔 Up to ' + f.alerts + ' alert' + (f.alerts > 1 ? 's' : '') + ' a day'; $('ph-alert').textContent = 'Only for ' + P.alertTopics + '. Your limit is never exceeded.'; }
+    $('ph-brief-h').textContent = '📬 ' + P.format; $('ph-brief').textContent = P.brief;
+
+    $('probs').innerHTML = ranked.map(function (c, i) {
+      return '<div class="hf-prob' + (i === 0 ? ' top' : '') + '"><span>' + PLAY[c].emoji + ' ' + c + '</span><div class="bt"><i style="width:' + (probs[c] * 100) + '%"></i></div><b>' + pct(probs[c]) + '</b></div>';
+    }).join('');
+
+    // which answers pushed toward the top persona (relative to the average persona)
+    var ci = M.classes.indexOf(top), contrib = {};
+    M.features.forEach(function (k, i) {
+      if (k.indexOf('=') > -1 && f[k] !== 1) return;            // only the options actually chosen
+      var avg = 0; M.coef.forEach(function (row) { avg += row[i]; }); avg /= M.coef.length;
+      var c = (M.coef[ci][i] - avg) * r.z[i], q = k.split('=')[0], label;
+      if (k.indexOf('=') > -1) label = QLABEL[q] + ': ' + (q === 'sub' ? SUB_LABEL[k.split('=')[1]] : k.split('=')[1]);
+      else if (k === 'kids') label = f.kids ? 'Kids at home' : 'No kids at home';
+      else if (k === 'age') label = 'Age ' + f.age;
+      else label = f.alerts + ' alert' + (f.alerts === 1 ? '' : 's') + ' a day feels OK';
+      contrib[label] = (contrib[label] || 0) + c;
+    });
+    var why = Object.keys(contrib).map(function (k) { return { k: k, c: contrib[k] }; }).filter(function (w) { return w.c > 0.05; })
+      .sort(function (a, b) { return b.c - a.c; }).slice(0, 4);
+    $('why').innerHTML = why.length ? why.map(function (w) { return '<li>▲ ' + w.k.replace('&', '&amp;') + '</li>'; }).join('')
+      : '<li>No single answer stands out. The model is weighing them together.</li>';
+  }
+
+  ['i-age', 'i-alerts', 'i-kids'].forEach(function (id) { $(id).addEventListener('input', update); });
+
+  // ---------- results: heatmap ----------
+  var tip = $('tip');
+  function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
+  function shade(v) {
+    var t = Math.min(v / 0.5, 1), c0 = [238, 245, 239], c1 = [31, 107, 71];
+    return 'rgb(' + lerp(c0[0], c1[0], t) + ',' + lerp(c0[1], c1[1], t) + ',' + lerp(c0[2], c1[2], t) + ')';
+  }
+  var order = ['Morning Briefers', 'School-Run Parents', 'Civic Watchdogs', 'Weekend Explorers', 'Community Keepers'];
+  var prof = {}; M.profile.forEach(function (r) { prof[r.persona] = r; });
+  var h = '<thead><tr><th>Persona</th>' + M.sections.map(function (s) { return '<th>' + s.replace('&', '&amp;') + '</th>'; }).join('') + '</tr></thead><tbody>';
+  order.forEach(function (pn) {
+    var r = prof[pn];
+    h += '<tr><td>' + PLAY[pn].emoji + ' ' + pn + '</td>';
+    M.sections.forEach(function (s, j) {
+      var v = r['sec_' + j];
+      h += '<td style="background:' + shade(v) + ';color:' + (v > 0.27 ? '#fff' : '#1C2E26') + (v > 0.27 ? ';font-weight:600' : '') + '" data-p="' + pn + '" data-s="' + s + '" data-v="' + v + '">' + pct(v) + '</td>';
+    });
+    h += '</tr>';
+  });
+  $('heat').innerHTML = h + '</tbody>';
+  $('heat').addEventListener('mousemove', function (e) {
+    var td = e.target.closest('td[data-v]');
+    if (!td) { tip.hidden = true; return; }
+    tip.innerHTML = '<span>' + td.dataset.p + '</span><b>' + td.dataset.s + '</b>' + pct(+td.dataset.v) + ' of their reading';
+    tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 290) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+  });
+  $('heat').addEventListener('mouseleave', function () { tip.hidden = true; });
+
+  // ---------- results: playbook ----------
+  var pb = '<thead><tr><th>Persona</th><th>Who they are</th><th>Home screen leads with</th><th>Alerts</th><th>Scheduled touch</th></tr></thead><tbody>';
+  order.forEach(function (pn) {
+    var r = prof[pn], j = M.personas.indexOf(pn), secs = M.sec_by_persona[j].map(function (v, i) { return { v: v, s: M.sections[i] }; }).sort(function (a, b) { return b.v - a.v; });
+    pb += '<tr><td>' + PLAY[pn].emoji + ' ' + pn + '</td><td>' + PLAY[pn].why + ', median age ' + Math.round(r.median_age) + ', ' + pct(r.mobile) + ' on mobile</td><td>'
+      + secs.slice(0, 2).map(function (x) { return x.s.replace('&', '&amp;'); }).join(', ') + '</td><td>~' + r.alerts.toFixed(1) + ' a day OK; ' + PLAY[pn].alertTopics + '</td><td>' + PLAY[pn].brief + '</td></tr>';
+  });
+  $('play').innerHTML = pb + '</tbody>';
+
+  update();
+})();
+</script>
+</body>
+</html>
