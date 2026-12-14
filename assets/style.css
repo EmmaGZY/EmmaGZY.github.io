@@ -584,3 +584,12 @@ pre.code.out { background: #F1F4EF; color: #1C2E26; border: 1px solid var(--line
   .bar-row .bl { grid-column: 1 / -1; }
   .mb-name { font-size: 1.4rem; }
 }
+
+/* ============ Justified body text ============ */
+.block p, .block li, .step .row span,
+.about-grid > div > p, .artifact-card p {
+  text-align: justify;
+  -webkit-hyphens: auto; hyphens: auto;
+}
+/* References keep a ragged edge so long links don't stretch the spacing */
+.block .refs li { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
